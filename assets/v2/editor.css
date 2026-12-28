@@ -1,17 +1,85 @@
-.editor-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-top:0;font-size:12px}
-.editor-tools label{display:flex;align-items:center;gap:7px;color:var(--muted)}
-.editor-tools select{max-width:260px;min-height:32px;border:1px solid var(--border);border-radius:4px;background:var(--surface);color:var(--ink);padding:5px 8px}
-.editor-tools button{font-size:12px;padding:7px 10px}
-.editor-tools .editor-snap-toggle{gap:6px;color:var(--ink);white-space:nowrap}
-.editor-snap-toggle input{width:14px;height:14px;margin:0;accent-color:var(--accent)}
-#editor-snap-status{display:inline-block;width:190px;max-width:100%;height:20px;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);vertical-align:middle;font-size:11px}
+/* Keep the diagram palette separate from the editor's focus colour. */
+body{--focus-line:#0063c4;--muted:#52677e;--accent:#006b9e}
+body[data-theme=dark]{--focus-line:#60d4ff}
+.book-header{height:60px;padding:0 24px}
+.shell{grid-template-columns:212px minmax(0,1fr);min-height:calc(100vh - 60px)}
+.sidebar{padding:22px 12px}
+.scene-tab{padding:10px 8px;gap:9px}
+.scene-tab.active{border-color:transparent;background:var(--accent-soft);box-shadow:inset 3px 0 var(--accent)}
+.scene-tab small{font-size:11px}.readout dd,.statusbar{font-size:12px}
+.main{padding:20px 24px 32px}
+.intro{margin-bottom:16px}
+.intro h1{font-size:24px}
+.intro p{font-size:13px;margin-top:4px}
+.toolbar,.editor-tools{padding:10px 12px;gap:8px}
+.toolbar button,.palette-picker,.editor-tools,.editor-hint,#flow-filter,.export-group{font-size:12px}
+.toolbar button,.editor-tools button,.editor-hint button{padding:7px 10px;white-space:nowrap;min-height:32px}
+.toolbar-left,.toolbar-right,.export-group,.editor-tools,.editor-tools label,.editor-history,
+.selection-line,.selection-info,.edit-feedback,#node-controls,#node-controls label,.route-controls,.route-controls label{
+  display:flex;align-items:center;gap:7px
+}
+.toolbar-left,.toolbar-right,.editor-tools,.editor-history{flex-wrap:wrap}
+.export-group,.editor-tools label,#node-controls label,.route-controls label{color:var(--muted);white-space:nowrap}
+.export-group button{color:var(--ink)}
+.toolbar #save-html{background:var(--accent);color:var(--surface);border-color:var(--accent);font-weight:600}
+.toolbar #save-html:hover{filter:brightness(1.1)}
+#edit,#legend-toggle[aria-expanded=true]{color:var(--accent);border-color:currentColor;font-weight:600}
+#edit[aria-pressed=true],#legend-toggle[aria-expanded=true]{background:var(--accent-soft)}
+#play:disabled,.motion-reduced:empty{display:none}
+#legend-detail{border:1px solid var(--border);border-bottom:0}
+#legend-detail div,#legend-detail span{display:flex;align-items:center}
+#legend-detail div{gap:6px 24px;flex-wrap:wrap;padding:8px 14px;font-size:13px}
+#legend-detail [data-theme=dark]{background:#0b182a;color:#e7f0ff}
+#legend-detail [data-theme=light]{background:white;color:#1e293b}
+#legend-detail span{gap:6px}
+#legend-detail svg{width:40px;height:24px;flex:none}
+.editor-tools,.editor-hint{background:var(--surface);border:1px solid var(--border);border-bottom:0}
+.editor-tools{gap:8px 16px}
+.editor-tools select,.editor-hint select{min-width:0;min-height:32px;padding:4px 7px;border:1px solid var(--border);border-radius:5px;color:var(--ink);background:var(--surface)}
+#editor-selection{width:clamp(180px,18vw,300px)}
+.editor-snap-toggle input{width:15px;height:15px;margin:0;accent-color:var(--accent)}
+#editor-snap-status{color:var(--muted);width:154px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 #editor-snap-status[data-active=true]{color:var(--accent)}
-.editor-history,.route-controls{display:flex;align-items:center;gap:6px}
-.editor-hint{padding:10px 14px;background:var(--surface);border:1px solid var(--border);border-top:0;color:var(--muted);font-size:12px;line-height:1.6}
-.editor-hint p{margin:0}.editor-hint #editor-context{margin-bottom:4px}
-#editor-validation{font-weight:600;color:var(--ink)}#editor-validation[data-state=draft]{color:var(--ink)}
-#editor-findings{margin:8px 0 0;padding-left:20px;max-height:120px;overflow:auto}
-#edit[aria-pressed=true]{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}
+.editor-history{margin-left:auto}
+.editor-hint{padding:8px 14px 10px;background:var(--nav);box-shadow:inset 3px 0 var(--focus-line)}
+.selection-line,.edit-feedback{justify-content:space-between}
+.selection-line{min-height:32px}
+.selection-info{min-width:0;gap:12px;font-size:14px}
+#selection-kind{font-size:12px;font-weight:600;color:var(--focus-line);white-space:nowrap}
+#selection-id{color:var(--muted);font:12px Consolas,monospace}
+#selection-title,#selection-id,#editor-context{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#related-edges{width:144px}
+#node-controls,.route-controls{flex:none}
+.edit-feedback{margin-top:4px;line-height:20px;color:var(--muted)}
+#editor-context{margin:0}
+#editor-validation{white-space:nowrap}
+#editor-validation[data-state=draft]{color:#a4490b;font-weight:600}
+[data-theme=dark] #editor-validation[data-state=draft]{color:#ffc085}
+#editor-findings{margin:6px 0 0;padding-left:18px;max-height:90px;overflow:auto}
+@media(min-width:1101px) and (max-width:1380px){
+  .toolbar button{padding:6px 7px}.toolbar-left,.toolbar-right{gap:5px}.view-label{display:none}
+}
+@media(max-width:1100px){
+  .shell{grid-template-columns:174px minmax(0,1fr)}
+  .main{padding:16px}.sidebar{padding:16px 8px}.scene-tab small{font-size:10px}
+  .editor-tools{gap:6px 10px}.editor-history{margin-left:0}
+}
+@media(max-width:700px){
+  .book-header{padding:0 14px}.sidebar{padding:12px 12px 0}.main{padding:16px 12px}
+  .toolbar,.editor-tools{padding:8px}.toolbar button,.editor-tools button,.editor-hint button{padding:6px 8px}
+  .toolbar-right,.toolbar-left{gap:5px}.tool-divider{display:none}
+  .toolbar-left .segmented button{padding:5px 6px}.palette-picker{gap:3px}.palette-picker select{padding:4px;max-width:78px}
+  .toolbar-left{width:100%}#edit{margin-left:auto}.toolbar button{font-size:11px}
+  #editor-snap-status{width:120px}
+  .selection-line{min-height:61px;justify-content:flex-start}
+  .editor-tools .object-picker{width:100%}#editor-selection{flex:1}
+  .selection-line,.edit-feedback{align-items:flex-start;flex-direction:column;gap:4px}
+  .selection-info{max-width:100%;gap:7px;min-height:25px}
+  #node-controls,.route-controls{flex-wrap:wrap;max-width:100%}#related-edges{width:124px}
+  #editor-context{max-width:100%}.editor-hint{padding:8px 10px}
+  .statusbar{font-size:11px}
+}
+
 .drawing.is-editing{touch-action:none;user-select:none}
 .is-editing .node,.is-editing .region,.is-editing .annotation,.is-editing .junction,.is-editing [data-edge-label]{cursor:move}
 .is-editing .node-label{cursor:grab}.is-editing .connection{cursor:pointer}
@@ -26,6 +94,8 @@
 .editor-overlay .edit-snap-guide{fill:none;stroke:var(--accent);stroke-width:1;stroke-dasharray:3 3;opacity:.75;vector-effect:non-scaling-stroke}
 .editor-overlay .edit-snap-point{fill:var(--accent);stroke:var(--surface);stroke-width:1.5;vector-effect:non-scaling-stroke}
 .editor-overlay .edit-ring-caption{font:11px "IBM Plex Sans","Microsoft YaHei",sans-serif;fill:var(--ink)}
-.is-editing .editor-selected>.node-disc{stroke:var(--accent);stroke-width:3.5}
-.is-editing .editor-selected .note-frame,.is-editing .node-label.editor-selected rect{stroke:var(--accent);stroke-width:1.5}
-@media(max-width:700px){.editor-tools{gap:8px;padding:10px}.editor-tools label:first-child{width:100%}.editor-tools select{max-width:210px}.editor-history{flex-wrap:wrap}.editor-hint{font-size:12px}.route-controls{flex-wrap:wrap}}
+.edit-focus-ring{fill:none;stroke:var(--focus-line);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.edit-route-halo{fill:none;stroke:var(--focus-line);stroke-linecap:round;stroke-linejoin:round;opacity:.28;pointer-events:none}
+.is-editing .connection:hover:not(.editor-selected) .connection-hit{stroke:var(--focus-line);stroke-width:10;stroke-opacity:.13}
+.is-editing .node:hover>.node-disc{stroke-width:3.5}
+.editor-overlay .edit-selection-bounds,.editor-overlay .edit-handle{stroke:var(--focus-line)}

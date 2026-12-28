@@ -5,17 +5,48 @@
   const params=new URLSearchParams(location.hash.slice(1)||new URLSearchParams(data.viewState||{}).toString()),initial=new Map(scenes.map(s=>[s.id,TopologyEdit.clone(s)]));
   let editor=null;
   const state={scene:scenes.find(s=>s.id===params.get('scene'))||scenes[0],theme:params.get('theme')==='dark'?'dark':'light',view:params.get('view')==='engineering'?'engineering':'overview',compare:false,flow:(scenes.find(s=>s.id===params.get('scene'))||scenes[0]).default_flow||'all',playing:false,zoom:1};
+  const requestedFlow=params.get('flow');
+  if(requestedFlow==='all'||state.scene.flows?.some(f=>f.id===requestedFlow))state.flow=requestedFlow;
   const notify=message=>{q('#toast').textContent=message;clearTimeout(notify.timer);notify.timer=setTimeout(()=>q('#toast').textContent='',3500)};
   function stopMotion(){drawing.querySelectorAll('svg.topology-v2').forEach(svg=>{svg.pauseAnimations?.();svg.classList.remove('is-playing')});state.playing=false;q('#play').textContent='播放业务流';q('#motion-status').textContent='静态呈现';}
   function staticSvg(){return TopologyScene.render(state.scene,{assets,theme:state.theme,view:state.view,flow:state.flow,motion:false,prefix:'export-'+state.scene.id+'-'+state.view+'-'+state.theme})}
   function download(name,type,content){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-  function updateHash(){const p=new URLSearchParams({scene:state.scene.id,view:state.view,theme:state.theme});history.replaceState(null,'','#'+p)}
+  function updateHash(){const p=new URLSearchParams({scene:state.scene.id,view:state.view,theme:state.theme,flow:state.flow});history.replaceState(null,'','#'+p)}
+  // Magnify the rendered keys, including custom dashes and theme colours.
+  function showLegend(open){
+    const panel=q('#legend-detail'),toggle=q('#legend-toggle');
+    const labels=drawing.querySelectorAll('svg.topology-v2 .legend-text');
+    toggle.hidden=!labels.length;
+    panel.hidden=!open||toggle.hidden;
+    toggle.setAttribute('aria-expanded',String(!panel.hidden));
+    panel.replaceChildren();
+    if(panel.hidden)return;
+    const groups=state.compare?drawing.querySelectorAll('svg.topology-v2'):[drawing.querySelector('svg.topology-v2')];
+    for(const svg of groups){
+      const row=document.createElement('div');
+      row.dataset.theme=svg.dataset.theme;
+      if(state.compare)row.append(svg.dataset.theme==='dark'?'深色':'浅色');
+      for(const label of svg.querySelectorAll('.legend-text')){
+        const key=label.previousElementSibling;
+        if(!key)continue;
+        const item=document.createElement('span'),icon=document.createElementNS(svg.namespaceURI,'svg');
+        const x=Number(label.getAttribute('x')),y=Number(label.getAttribute('y'));
+        icon.setAttribute('viewBox',[x-46,y-16,40,24].join(' '));
+        icon.setAttribute('aria-hidden','true');
+        icon.append(key.cloneNode(true));
+        item.append(icon,label.textContent);
+        row.append(item);
+      }
+      panel.append(row);
+    }
+  }
+  q('#legend-toggle').addEventListener('click',()=>showLegend(q('#legend-detail').hidden));
   function render(options={}){
     stopMotion();
     document.body.dataset.theme=state.theme;
     if(!state.scene.views?.[state.view])state.view='overview';
     q('#scene-name').textContent=state.scene.name;q('#scene-description').textContent=state.scene.subtitle;
-    q('#scene-counter').textContent=state.scene.number+' / '+(state.scene.id==='connections'?'CONNECTIONS':state.scene.composition_example?'MIXED STUDY':String(scenes.filter(s=>!s.composition_example&&s.id!=='connections').length).padStart(2,'0')+' COMPOSITIONS');
+    q('#scene-counter').textContent=(state.scene.number||String(scenes.indexOf(state.scene)+1).padStart(2,'0'))+' / '+(state.scene.id==='connections'?'CONNECTIONS':state.scene.composition_example?'MIXED STUDY':String(scenes.filter(s=>!s.composition_example&&s.id!=='connections').length).padStart(2,'0')+' COMPOSITIONS');
     q('#scene-eyebrow').textContent=state.scene.id==='connections'?'LINE LANGUAGE / SIX EXPRESSIONS':(state.scene.stage==='visual-specimen'?'COMPOSITION STUDY / ':'NETWORK TOPOLOGY / ')+state.scene.family;
     document.querySelectorAll('.scene-tab').forEach(b=>{b.classList.toggle('active',b.dataset.scene===state.scene.id);b.setAttribute('aria-current',b.dataset.scene===state.scene.id?'page':'false')});
     q('#view-controls').hidden=!state.scene.views?.engineering;
@@ -25,6 +56,10 @@
     const themes=state.compare?['light','dark']:[state.theme];
     drawing.classList.toggle('compare',state.compare);
     drawing.innerHTML=themes.map(theme=>(state.compare?`<div class="compare-frame" style="--diagram:${TopologyScene.PALETTES[theme].paper};--muted:${TopologyScene.PALETTES[theme].muted}"><div class="frame-label">${theme==='light'?'LIGHT / 浅色':'DARK / 深色'}</div>`:'')+TopologyScene.render(state.scene,{assets,theme,view:state.view,flow:state.flow,embedFonts:false,prefix:'book-'+state.scene.id+'-'+state.view+'-'+theme})+(state.compare?'</div>':'')).join('');
+    showLegend(!q('#legend-detail').hidden);
+    const scope=[state.view==='overview'?'方案总览':'工程详图',state.theme==='light'?'浅色':'深色',
+      select.hidden?'':select.selectedOptions[0]?.textContent].filter(Boolean).join(' · ');
+    for(const format of ['svg','png'])q('#export-'+format).title='导出静态 '+format.toUpperCase()+' · '+scope;
     q('#theme').textContent=state.theme==='light'?'深色主题':'浅色主题';q('#compare').setAttribute('aria-pressed',String(state.compare));
     q('#icon-palette').value=state.scene.icon_palette||TopologyScene.iconPalettes.default;
     q('#read').textContent=state.scene.read||'';q('#meaning').textContent=state.scene.meaning||'';q('#focus').textContent=state.scene.focus||'';
@@ -54,9 +89,14 @@
   q('#export-json').addEventListener('click',()=>{editor.check();download(state.scene.id+'-model.json','application/json;charset=utf-8',JSON.stringify(state.scene,null,2));notify('已生成含当前修改的模型 JSON。')});
   q('#save-html').addEventListener('click',()=>{
     editor.cancelGesture();editor.check();
-    const copy=document.documentElement.cloneNode(true),viewState={scene:state.scene.id,view:state.view,theme:state.theme};
+    const copy=document.documentElement.cloneNode(true),viewState={scene:state.scene.id,view:state.view,theme:state.theme,flow:state.flow};
     const bundle=JSON.stringify({scenes,assets,viewState}).replace(/[<>&]/g,c=>({'<':'\\u003c','>':'\\u003e','&':'\\u0026'}[c]));
     copy.querySelector('#design-data').textContent=bundle;copy.querySelector('#drawing').replaceChildren();copy.querySelector('#toast').textContent='';
+    copy.querySelector('#legend-detail').replaceChildren();
+    copy.querySelector('#editor-tools').hidden=true;
+    copy.querySelector('#editor-hint').hidden=true;
+    copy.querySelector('#editor-selection').replaceChildren();
+    copy.querySelector('#related-edges').replaceChildren();
     copy.querySelector('#import-json').removeAttribute('value');
     download(state.scene.id+'-editable.html','text/html;charset=utf-8','<!doctype html>\n'+copy.outerHTML);
     notify('已生成可编辑 HTML；保存文件后，重新打开可继续编辑。');
@@ -76,9 +116,10 @@
     }catch(error){notify('导入失败：'+error.message)}finally{event.target.value='';}
   });
   q('#export-png').addEventListener('click',async()=>{
-    await document.fonts.ready;
+    const filename=state.scene.id+'-'+state.view+'-'+state.theme+'.png';
     const svg=staticSvg(),image=new Image(),url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'})),current=TopologyScene.resolve(state.scene,state.view);
-    image.onload=()=>{try{const c=document.createElement('canvas');c.width=current.width||1600;c.height=current.height||1000;c.getContext('2d').drawImage(image,0,0,c.width,c.height);c.toBlob(blob=>{if(blob){download(state.scene.id+'-'+state.view+'-'+state.theme+'.png','image/png',blob);notify('已生成当前视图的静态 PNG。')}else notify('PNG 生成失败，请先导出 SVG。')},'image/png')}catch(error){notify('PNG 生成失败：'+error.message)}finally{URL.revokeObjectURL(url)}};
+    await document.fonts.ready;
+    image.onload=()=>{try{const c=document.createElement('canvas');c.width=current.width||1600;c.height=current.height||1000;c.getContext('2d').drawImage(image,0,0,c.width,c.height);c.toBlob(blob=>{if(blob){download(filename,'image/png',blob);notify('已生成当前视图的静态 PNG。')}else notify('PNG 生成失败，请先导出 SVG。')},'image/png')}catch(error){notify('PNG 生成失败：'+error.message)}finally{URL.revokeObjectURL(url)}};
     image.onerror=()=>{URL.revokeObjectURL(url);notify('PNG 图形加载失败，请导出 SVG。')};image.src=url;
   });
   reduced.addEventListener?.('change',render);

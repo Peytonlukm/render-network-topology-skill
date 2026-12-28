@@ -52,4 +52,4 @@ python scripts/render_topology.py examples/network-topology.json --output output
 
 [技能许可](LICENSE)允许使用、修改和免费分享原版及修改版，也允许商业拓扑成品交付与收费在线服务；未经授权，不得有偿分发或转售原版或修改版技能。此前旧许可授予的有效权利不因许可更新而自动撤销。具体范围以许可全文为准。IBM Plex Sans 单独遵循 [SIL OFL 1.1](assets/fonts/IBMPlexSans-LICENSE.txt)。
 
-当前版本 2.1.1 更新了技能许可；功能与变更记录见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本 2.2.0 支持从设备定位关联线路、展开图例，并在重新打开 HTML 时恢复业务筛选。详见[变更记录](CHANGELOG.md)。

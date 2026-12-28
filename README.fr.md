@@ -54,4 +54,4 @@ python scripts/render_topology.py examples/network-topology.json --output output
 
 La [licence de la compétence](LICENSE) autorise l'utilisation, la modification et le partage gratuit des versions originale et modifiée, ainsi que la livraison commerciale de topologies et les services hébergés payants. La distribution payante ou la revente de la compétence originale ou modifiée nécessite une autorisation écrite. Les droits valides déjà accordés par une licence antérieure ne sont pas automatiquement révoqués lors d'une mise à jour. Consultez le texte intégral pour les détails. IBM Plex Sans est soumis séparément à la [SIL OFL 1.1](assets/fonts/IBMPlexSans-LICENSE.txt).
 
-La version 2.1.1 met à jour la licence de la compétence ; consultez [CHANGELOG.md](CHANGELOG.md) pour l'historique des fonctionnalités et des modifications.
+La version 2.2.0 permet de retrouver les liaisons d’un équipement, de déplier la légende et de restaurer le filtre de flux à la réouverture du fichier HTML. Voir le [journal des modifications](CHANGELOG.md).

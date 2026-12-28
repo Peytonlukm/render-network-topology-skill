@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.2.0 — 2026-12-28
+
+- Inspect selected devices and links in a stable toolbar. Jump from a device to a connected base link by endpoint names and ID.
+- Highlight the selected object without changing its stored status or line style. Keep selection guides out of static exports.
+- Expand the current legend in either theme. Use the same default and custom dash patterns for links and legend keys.
+- Restore the selected business flow when reopening an editable workbook. Keep the design guide available offline and capture the PNG filename with its view.
+- Keep V2 model IDs, aggregate members, overlay references and the legacy Python format compatible.
+
 ## 2.1.1 — 2026-11-05
 
 - Prohibit paid distribution of both the original and modified skill under the updated license.

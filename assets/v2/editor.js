@@ -3,11 +3,11 @@
   const S=root.TopologyScene,M=root.TopologyEdit,P=root.TopologySnap,NS='http://www.w3.org/2000/svg';
   function create(api){
     const q=s=>document.querySelector(s),drawing=api.drawing,histories=new Map();
-    let enabled=false,selection=null,gesture=null,snapFeedback=null,heldAlt=false,heldShift=false,context='',lastError='',checkedFindings=[];
+    let lastCheck=null,enabled=false,selection=null,gesture=null,snapFeedback=null,heldAlt=false,heldShift=false,context='',lastError='',checkedFindings=[];
     const current=()=>S.resolve(api.scene(),api.view());
     const svg=()=>drawing.querySelector('svg.topology-v2');
     const history=()=>{const id=api.scene().id;if(!histories.has(id))histories.set(id,{undo:[],redo:[]});return histories.get(id);};
-    function replace(scene){api.replace(scene);api.render();}
+    function replace(scene){lastCheck=null;api.replace(scene);api.render();}
     function commit(before,view){
       if(JSON.stringify(api.scene())===JSON.stringify(before))return;
       const h=history();h.undo.push({scene:before,view});if(h.undo.length>80)h.undo.shift();h.redo=[];
@@ -33,6 +33,75 @@
       }
       selection={kind,id,index};refresh();
     }
+    const isLocked=item=>!!(item?.locked||item?.position_locked);
+    const types={node:'设备','node-label':'设备名称',edge:'线路','edge-label':'线路标签',group:'区域',junction:'接点',ring:'环网',annotation:'说明'};
+    const semantics={physical:'物理',logical:'逻辑',management:'管理',business:'业务',aggregate:'汇总'};
+    const terms=new Map(Object.entries({primary:'主用',standby:'备用',backup:'备用',heartbeat:'心跳',peer:'对等',
+      redundant:'冗余',blocked:'阻塞',failure:'中断',conceptual:'示意',uncertain:'待确认',pending:'待确认'}));
+    const describe=value=>terms.get(value)||value;
+    const name=item=>item?.full_label||item?.label||item?.title||item?.id;
+    function edgeName(e,map){
+      const endpoint=id=>name(map.get(id))||id;
+      return endpoint(e.source)+(e.direction?' → ':' — ')+endpoint(e.target);
+    }
+    function updateSelection(m){
+      const sel=q('#editor-selection'),map=M.objects(m),kind=selection?.kind,id=selection?.id;
+      const edges=m.edges.filter(e=>!e.flow||e.flow===q('#flow-filter').value||q('#flow-filter').value==='all');
+      const items={node:m.nodes,group:m.groups,ring:m.rings,edge:edges,junction:m.junctions,annotation:m.annotations};
+      const edgeOption=e=>[edgeName(e,map),e.label,e.id].filter(Boolean).join('  ·  ');
+      sel.replaceChildren(new Option('在图上点击，或从列表选择',''));
+      for(const [key,list] of Object.entries(items)){
+        if(!list.length)continue;
+        const group=document.createElement('optgroup');group.label=types[key];
+        list.forEach((n,i)=>{
+          const caption=key==='edge'?edgeOption(n):name(n)||'说明 '+(i+1);
+          group.append(new Option(caption,key+'|'+(key==='annotation'?i:n.id)));
+        });
+        sel.append(group);
+      }
+      const ownerKind=kind?.replace('-label','');
+      const item=kind==='annotation'?m.annotations[selection.index]:items[ownerKind]?.find(n=>n.id===id);
+      if(selection&&!item)selection=null;
+      if(item&&kind!==ownerKind)sel.append(new Option(types[kind]+' · '+(item.label||item.id),kind+'|'+id));
+      sel.value=selection?kind+'|'+(kind==='annotation'?selection.index:id):'';
+      const node=kind==='node'&&item,edge=kind==='edge'&&item;
+      const locked=isLocked(item),ring=edge?.geometry==='ring';
+      q('#node-controls').hidden=!node;
+      q('#node-palette').disabled=!node||locked;
+      q('#node-palette').value=node?.icon_palette||'inherit';
+      const related=q('#related-edges');
+      const links=node?edges.filter(e=>!e.base_edge&&(e.source===id||e.target===id)):[];
+      related.replaceChildren(new Option('关联线路 ('+links.length+')',''),...links.map(e=>new Option(edgeOption(e),e.id)));
+      related.disabled=!links.length;
+      q('#route-controls').hidden=!edge;
+      q('#route-geometry').disabled=q('#route-reset').disabled=!edge||locked||ring;
+      if(edge)q('#route-geometry').value=edge.geometry;
+      let caption='选择设备或线路',hint='拖动对象调整布局，名称和线路标签可单独移动。';
+      if(item){
+        caption=ownerKind==='edge'?edgeName(item,map):name(item)||'说明 '+(selection.index+1);
+        hint='拖动或用方向键移动 · Shift 精调 1 px · Alt 暂停吸附';
+        if(edge){
+          const facts=[semantics[edge.semantics]||edge.semantics||'物理',edge.label,
+            edge.members?.length?edge.members.length+' 个成员':'',describe(edge.role),
+            edge.status!=='normal'?describe(edge.status):'',edge.certainty!=='actual'?describe(edge.certainty):''].filter(Boolean);
+          hint=facts.join(' · ')+'　'+(ring?'共用环段，移动环网或环上设备调整路径。':
+            edge.geometry==='curve'?'拖动控制点调整弧度。':edge.geometry==='line'?'选用折线或曲线可增加控制点。':'拖动中间控制点调整走线。');
+        }
+        if(locked)hint='对象已锁定，无法调整。';
+      }
+      q('#selection-kind').textContent=item?types[kind]:'布局';
+      q('#selection-title').textContent=caption;
+      q('#selection-title').title=caption;
+      q('#selection-id').textContent=item?.id||'';
+      q('#selection-id').title=item?.id||'';
+      q('#editor-context').textContent=hint;
+      q('#editor-context').title=edge&&Array.isArray(edge.members)?hint+'　'+edge.members.join(' / '):hint;
+    }
+    q('#related-edges').addEventListener('change',event=>{
+      if(event.target.value)choose('edge',event.target.value);
+    });
+
+
     function refresh(){
       const root=svg();if(!root)return;
       drawing.classList.toggle('is-editing',enabled);q('#edit').setAttribute('aria-pressed',String(enabled));q('#edit').textContent=enabled?'完成编辑':'编辑';
@@ -40,16 +109,11 @@
       const snapStatus=q('#editor-snap-status');snapStatus.textContent=snapFeedback?.label?'吸附 · '+snapFeedback.label:q('#editor-snap').checked?(gesture&&(heldAlt||gesture.last?.altKey)?'吸附已暂停':'靠近吸附 · Alt 暂停'):'自由定位';snapStatus.dataset.active=String(!!snapFeedback?.label);
       q('#editor-undo').disabled=!history().undo.length;q('#editor-redo').disabled=!history().redo.length;
       q('#compare').disabled=enabled;q('#play').disabled=enabled||!drawing.querySelector('animateMotion')||matchMedia('(prefers-reduced-motion:reduce)').matches;
-      root.querySelectorAll('.editor-overlay,.connection-hit').forEach(n=>n.remove());root.querySelectorAll('.editor-selected').forEach(n=>n.classList.remove('editor-selected'));
+      root.querySelectorAll('.editor-overlay,.connection-hit,.edit-route-halo').forEach(n=>n.remove());root.querySelectorAll('.editor-selected').forEach(n=>n.classList.remove('editor-selected'));
       if(!enabled)return;
       root.setAttribute('tabindex','0');root.setAttribute('aria-label','可编辑拓扑，选择对象后可用方向键微调');
-      const m=current(),sel=q('#editor-selection');
-      if(!gesture){sel.replaceChildren(new Option('点击图上对象，或从这里选择',''));
-      for(const [kind,label,items] of [['node','设备',m.nodes],['group','区域',m.groups],['ring','环网',m.rings],['edge','线路',m.edges],['junction','接点',m.junctions],['annotation','说明',m.annotations]]){
-        if(!items.length)continue;const group=document.createElement('optgroup');group.label=label;
-        items.forEach((n,i)=>group.append(new Option(n.label||n.title||n.id||'说明 '+(i+1),kind+'|'+(n.id||i))));sel.append(group);
-      }
-      sel.value=selection?selection.kind+'|'+(selection.kind==='annotation'?selection.index:selection.id):'';}
+      const m=current();
+      if(!gesture)updateSelection(m);
       root.querySelectorAll('.connection').forEach(g=>{const p=g.querySelector('.connection-main');if(p)g.prepend(element('path',{d:p.getAttribute('d'),class:'connection-hit'}));});
       const overlay=element('g',{class:'editor-overlay','aria-hidden':'true'});root.append(overlay);
       for(const r of m.rings){
@@ -59,8 +123,19 @@
       let selected,edge=null;
       if(selection){
         const escaped=CSS.escape(selection.id||'');
-        selected=selection.kind==='node'?root.querySelector('[data-node-id="'+escaped+'"]'):selection.kind==='node-label'?root.querySelector('[data-node-id="'+escaped+'"] .node-label'):selection.kind==='group'?root.querySelector('[data-region-id="'+escaped+'"]'):selection.kind==='edge'?root.querySelector('[data-edge-id="'+escaped+'"]'):selection.kind==='edge-label'?root.querySelector('[data-edge-label="'+escaped+'"]'):selection.kind==='annotation'?root.querySelector('[data-annotation-index="'+selection.index+'"]'):null;
+        selected=selection.kind==='node'?root.querySelector('[data-node-id="'+escaped+'"]'):selection.kind==='node-label'?root.querySelector('[data-node-id="'+escaped+'"] .node-label'):selection.kind==='group'?root.querySelector('[data-region-id="'+escaped+'"]'):selection.kind==='edge'?root.querySelector('[data-edge-id="'+escaped+'"]'):selection.kind==='edge-label'?root.querySelector('[data-edge-label="'+escaped+'"]'):selection.kind==='junction'?root.querySelector('[data-junction-id="'+escaped+'"]'):selection.kind==='annotation'?root.querySelector('[data-annotation-index="'+selection.index+'"]'):null;
         selected?.classList.add('editor-selected');
+        if(selected&&selection.kind==='node'){
+          const n=m.nodes.find(n=>n.id===selection.id);
+          overlay.append(element('circle',{cx:n.x,cy:n.y,r:Number(selected.dataset.radius)+8,class:'edit-focus-ring'}));
+        }
+        if(selected&&selection.kind==='junction'){
+          overlay.append(element('circle',{cx:selected.getAttribute('cx'),cy:selected.getAttribute('cy'),r:12,class:'edit-focus-ring'}));
+        }
+        if(selected&&['node-label','edge-label','annotation'].includes(selection.kind)){
+          const box=bounds(selected);
+          overlay.append(element('rect',{x:box.x-4,y:box.y-4,width:box.w+8,height:box.h+8,rx:4,class:'edit-selection-bounds'}));
+        }
         if(selection.kind==='group'){
           const g=m.groups.find(g=>g.id===selection.id);if(g)overlay.append(element('rect',{x:g.x,y:g.y,width:g.w,height:g.h,rx:4,class:'edit-selection-bounds'}));
         }
@@ -69,10 +144,19 @@
         }
         if(selection.kind==='edge'){
           edge=m.edges.find(e=>e.id===selection.id);
-          if(edge&&edge.geometry!=='ring'&&!edge.locked){
+          if(selected){
+            // Draw behind the original stroke so dashes, direction and status remain visible.
+            const main=selected.querySelector('.connection-main');
+            if(main){
+              const halo=element('path',{d:main.getAttribute('d'),class:'edit-route-halo',
+                'stroke-width':Number(main.getAttribute('stroke-width'))+12});
+              selected.prepend(halo);
+            }
+          }
+          if(edge&&edge.geometry!=='ring'&&!isLocked(edge)){
             const geo=M.edgeGeometry(edge,m),map=M.objects(m);
             for(const [end,p] of [['source',geo.points[0]],['target',geo.points.at(-1)]]){
-              const owner=map.get(edge[end]);if(owner&&owner.w==null&&owner.kind!=='junction')handle(overlay,'anchor',edge.id,p.x,p.y,{'data-end':end});
+              const owner=map.get(edge[end]);if(owner&&!isLocked(owner)&&owner.w==null&&owner.kind!=='junction')handle(overlay,'anchor',edge.id,p.x,p.y,{'data-end':end});
             }
             if(edge.geometry==='curve'){
               for(const [i,p] of geo.points.slice(1,3).entries()){
@@ -97,23 +181,19 @@
         overlay.setAttribute('data-snap-active',snapFeedback.label);
         for(const g of snapFeedback.guides)overlay.append(g.type==='point'?element('circle',{cx:g.x,cy:g.y,r:4/scale,class:'edit-snap-point'}):element('line',{x1:g.x1,y1:g.y1,x2:g.x2,y2:g.y2,class:'edit-snap-guide'}));
       }
-      if(!gesture){q('#route-controls').hidden=!edge;q('#route-geometry').disabled=!edge||edge.locked||edge.geometry==='ring';q('#route-reset').disabled=!edge||edge.locked||edge.geometry==='ring';
-      const node=selection?.kind==='node'?m.nodes.find(n=>n.id===selection.id):null;
-      q('#node-palette').disabled=!node||node.locked;q('#node-palette').value=node?.icon_palette||'inherit';
-      if(edge)q('#route-geometry').value=edge.geometry;
-      q('#editor-context').textContent=edge?.geometry==='ring'?'环段沿共同骨架；可拖动节点、环网和线旁标签。':selection?'方向键移动，Shift 精调；靠近参考位置轻吸附，Alt 暂停吸附。':'拖动设备、区域或说明；名称和线旁标签可单独定位，Alt 暂停吸附。';
-      const validation=m.edit_validation;
-      q('#editor-validation').textContent=validation?.status==='draft'?'编辑待修 · '+(validation.findings?.length||0)+' 项':validation?.status==='checked'?'当前布局检查通过':'修改按当前视图保存';
+      if(!gesture){
+      const validation=lastCheck||m.edit_validation;
+      q('#editor-validation').textContent=validation?.status==='draft'?'编辑待修 · '+(validation.findings?.length||0)+' 项':validation?.status==='checked'?'当前布局检查通过':'当前视图 · 尚未检查';
       q('#editor-validation').dataset.state=validation?.status||'initial';
       const findings=q('#editor-findings');findings.replaceChildren();
       if(validation?.status==='draft')for(const message of (validation.findings||[]).slice(0,5)){const li=document.createElement('li');li.textContent=message;findings.append(li);}
       findings.hidden=!findings.children.length;}
     }
     function afterRender(){
-      const next=api.scene().id+'|'+api.view();if(next!==context){context=next;selection=null;checkedFindings=[];}
+      const next=api.scene().id+'|'+api.view();if(next!==context){context=next;lastCheck=null;selection=null;checkedFindings=[];}
       refresh();
     }
-    function toggle(){cancelGesture();enabled=!enabled;selection=null;if(enabled)api.singleView();api.render();if(enabled)api.notify('已进入编辑。修改后请保存可编辑 HTML 或模型 JSON。');}
+    function toggle(){cancelGesture();enabled=!enabled;selection=null;if(enabled)api.singleView();api.render();}
     function cancelGesture(){if(!gesture)return;const old=gesture.before;gesture=null;snapFeedback=null;replace(old);}
     function opFor(g,p,event){
       const step=event.shiftKey||heldShift?1:Number(q('#editor-grid').value),dx=p.x-g.start.x,dy=p.y-g.start.y;
@@ -197,6 +277,7 @@
       });
       for(const ids of M.crossings(m))add('独立线路 '+ids+' 存在交叉或重叠，请调整走廊。');
       checkedFindings=findings;
+      lastCheck={status:findings.length?'draft':'checked',findings};
       if(m.coordinates==='manual'||api.scene().editor_version){const scene=M.clone(api.scene()),target=M.materialize(scene,api.view());target.edit_validation={status:findings.length?'draft':'checked',findings};scene.views[api.view()].edit_validation=target.edit_validation;api.replace(scene);}
       api.render();return findings;
     }

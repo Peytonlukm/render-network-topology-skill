@@ -57,5 +57,20 @@ test('Locked descendants, rings, invalid JSON and injected styles are rejected w
   for(const mutate of [s=>s.edges[0].target='missing',s=>s.edges[0].width='2\" onload=\"x',s=>s.edges[0].color='url(https://example.com)',s=>s.nodes[0].x='1',s=>s.groups.push({id:'bad',x:0,y:0,w:100,h:100,parent:'bad'})]){const copy=Edit.clone(by('layered'));mutate(copy);assert.throws(()=>Edit.validateImport(copy));}
   assert.throws(()=>Edit.validateImport({canvas:{},nodes:[],edges:[]}),/V2/);
 });
+test('Static legend keys follow physical, logical, management and custom link strokes',()=>{
+  const scene=JSON.parse(fs.readFileSync(path.join(SKILL,'examples/v2-minimal.json'),'utf8'));
+  const edge=scene.edges[0];
+  for(const theme of ['light','dark']){
+    for(const [semantics,dash,expected] of [['physical',null,null],['logical',null,'7 6'],['management',null,'1 6'],['logical','8 3','8 3']]){
+      const style=dash?{semantics,dash}:{semantics};
+      scene.edges[0]={...edge,...style};
+      scene.legend=[{...style,label:semantics}];
+      const svg=Scene.render(scene,{theme,motion:false});
+      const link=svg.match(/<path class="connection-main"[^>]*>/)[0];
+      const key=svg.match(/<g class="legend">(<path [^>]*>)/)[1];
+      for(const path of [link,key])assert.equal(path.match(/stroke-dasharray="([^"]+)"/)?.[1]??null,expected);
+    }
+  }
+});
 const report={passed:true,checks,scope:'Geometry and model invariants; actual pointer gestures, history and file reopen are verified separately.'};
 fs.writeFileSync(path.join(root,'outputs/Topology_V2_Design/verification/editor-model-checks.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({passed:true,checks:checks.length}));

@@ -54,4 +54,4 @@ python scripts/render_topology.py examples/network-topology.json --output output
 
 La [licencia de la habilidad](LICENSE) permite usar, modificar y compartir gratuitamente las versiones original y modificada, así como entregar topologías comercialmente y ofrecer servicios alojados de pago. La distribución de pago o reventa de la habilidad original o modificada requiere autorización por escrito. Los derechos válidos concedidos bajo una licencia anterior no se revocan automáticamente al actualizarla. Consulta la licencia completa para conocer los detalles. IBM Plex Sans se rige por separado por la [SIL OFL 1.1](assets/fonts/IBMPlexSans-LICENSE.txt).
 
-La versión 2.1.1 actualiza la licencia de la habilidad; consulta [CHANGELOG.md](CHANGELOG.md) para ver el historial de funcionalidades y cambios.
+La versión 2.2.0 permite pasar de un dispositivo a sus enlaces, desplegar la leyenda y recuperar el filtro de flujo al volver a abrir el HTML. Consulta el [historial de cambios](CHANGELOG.md).

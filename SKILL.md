@@ -1,6 +1,8 @@
 ---
 name: render-network-topology
 description: Create or revise offline network topology diagrams with bundled vector icons, six icon palettes, semantic connections, mixed compositions, light/dark themes, browser layout editing, editable HTML save, and SVG/PNG/JSON export. Use for network, infrastructure, ring, data-center, and network-path diagrams or converting descriptions and sketches into topology models.
+metadata:
+  version: "2.2.0"
 ---
 
 # Render Network Topology
@@ -36,9 +38,9 @@ Start in view mode; click **编辑** for editing. Move devices and names, nested
 
 Light snapping is enabled by default: 5 CSS pixels to acquire, 8 to release. Endpoints have eight compass ports; regions and rings have centers, axes and key points. Device alignment uses the circle, independent of bottom labels. Peer circle centers take priority over weaker guides. Alt bypasses magnets; Shift gives 1px steps. Temporary guides never enter exports or model data.
 
-Whole-diagram palette is in the main toolbar; selected-device palette is in the edit toolbar. Palette edits support undo/redo and persist through HTML/JSON save and import. Layout and node palette overrides belong to the current view; the whole-diagram default is shared across views. Undo history is per scene. JSON import is validated data only, using bundled resources.
+Use **图例** for a readable key. Select a device and use **关联线路** to find a base edge by endpoints and ID. Whole-diagram palette is in the main toolbar; selected-device palette is in the edit toolbar. Palette edits support undo/redo and persist through HTML/JSON save and import. Layout and node palette overrides belong to the current view; the whole-diagram default is shared across views. Undo history is per scene. JSON import is validated data only, using bundled resources.
 
-**保存 HTML** keeps the whole workbook editable and reopens in view mode. **保存模型** keeps the full current scene and all views. **导入模型** replaces an existing scene with the same ID or adds a new one. **检查布局** is a bounded check; it does not certify all design rules or perform general rerouting.
+**保存 HTML** keeps the whole workbook editable and reopens in view mode with the saved scene, view, theme and flow filter. **保存模型** keeps the full current scene and all views. **导入模型** replaces an existing scene with the same ID or adds a new one. **检查布局** is a bounded check; it does not certify all design rules or perform general rerouting.
 
 ## Legacy model
 

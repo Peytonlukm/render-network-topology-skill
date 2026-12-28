@@ -12,9 +12,15 @@ def require(ok,name):
     checks.append(name)
 front=(skill/'SKILL.md').read_text(encoding='utf-8').split('---',2)
 require(len(front)==3 and not front[0].strip(),'Skill has delimited frontmatter')
-metadata=dict(line.split(':',1) for line in front[1].strip().splitlines())
+fields,section,details=front[1].strip().partition('\nmetadata:\n')
+metadata=dict(line.split(':',1) for line in fields.splitlines())
 require(set(metadata)=={'name','description'} and metadata['name'].strip()=='render-network-topology','Portable skill metadata has canonical name and description')
 require(20<len(metadata['description'].strip())<1024,'Skill description length is valid')
+version=(skill/'VERSION').read_text(encoding='utf-8').strip()
+require(section and f'  version: "{version}"' in details.splitlines(),
+        'Skill metadata matches VERSION')
+require((skill/'CHANGELOG.md').read_text(encoding='utf-8').split('## ',1)[1].startswith(version+' — '),
+        'Latest changelog entry matches VERSION')
 interface={}
 for line in (skill/'agents/openai.yaml').read_text(encoding='utf-8').splitlines()[1:]:
     key,value=line.strip().split(':',1);interface[key]=json.loads(value.strip())

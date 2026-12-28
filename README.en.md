@@ -54,4 +54,4 @@ python scripts/render_topology.py examples/network-topology.json --output output
 
 The [skill license](LICENSE) allows use, modification and free sharing of the original and modified versions, as well as commercial topology deliverables and paid hosted services. Paid distribution or resale of the original or modified skill requires written authorization. Valid rights granted under an earlier license are not automatically revoked by an update. See the full license for details. IBM Plex Sans is separately licensed under [SIL OFL 1.1](assets/fonts/IBMPlexSans-LICENSE.txt).
 
-Version 2.1.1 updates the skill license; see [CHANGELOG.md](CHANGELOG.md) for the feature and change history.
+Version 2.2.0 adds navigation from devices to connected links, an expandable legend and saved flow filters in editable HTML. See the [changelog](CHANGELOG.md).

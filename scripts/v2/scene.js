@@ -255,6 +255,11 @@
       .replaceAll('Consolas,monospace','"IBM Plex Sans",sans-serif').replaceAll('.topology-v2', `[id="${prefix}-root"]`);
   }
 
+  function dashPattern(item){
+    if(typeof item.dash==='string'&&item.dash)return item.dash;
+    if(item.semantics==='management')return '1 6';
+    return item.semantics==='logical'||item.dash===true?'7 6':'';
+  }
   function render(scene, options={}) {
     const theme=options.theme||'light',p=PALETTES[theme],view=options.view||'overview';
     const m=resolve(scene,view),prefix=(options.prefix||`${scene.id}-${view}-${theme}`).replace(/[^a-zA-Z0-9_-]/g,'-');
@@ -286,7 +291,7 @@
       if(e.base_edge&&!base)throw Error('Business overlay requires an existing base edge.');
       const geo=geometry(base||e,objects),stroke=e.status==='failure'?p.failure:color(e.color||'line'),
         weight=e.width||(e.role==='primary'?2.6:e.role==='redundant'?1.5:1.8),
-        dash=e.dash||(e.semantics==='logical'?'7 6':e.semantics==='management'?'1 6':'');
+        dash=dashPattern(e);
       const marker=`${prefix}-arrow-${i}`;
       markers+=`<marker id="${marker}" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="${stroke}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>`;
       const arrow=e.direction?` marker-end="url(#${marker})"`:'';
@@ -364,11 +369,11 @@
     const ly=height-58;
     let lx=64;
     (m.legend||[]).forEach(item=>{
-      const c=color(item.color||'line');
+      const c=color(item.color||'line'),dash=dashPattern(item);
       if(item.type==='area')legend+=`<rect x="${lx}" y="${ly-10}" width="26" height="15" rx="3" fill="${p.zone}" stroke="${c}"/>`;
       else if(item.type==='junction')legend+=`<circle cx="${lx+14}" cy="${ly-2}" r="4" fill="${c}"/>`;
       else if(item.type==='state')legend+=`<circle cx="${lx+16}" cy="${ly-2}" r="6" fill="${p.paper}" stroke="${c}" stroke-width="2"/>`;
-      else legend+=`<path d="M ${lx} ${ly-2} H ${lx+32}" fill="none" stroke="${c}" stroke-width="${item.type==='pipe'?7:2}" ${item.dash?`stroke-dasharray="${item.semantics==='management'?'1 6':'7 6'}"`:''}/>`;
+      else legend+=`<path d="M ${lx} ${ly-2} H ${lx+32}" fill="none" stroke="${c}" stroke-width="${item.type==='pipe'?7:2}" stroke-linecap="round" ${dash?`stroke-dasharray="${esc(dash)}"`:''}/>`;
       legend+=text(lx+42,ly+2,item.label,'legend-text');lx+=textWidth(item.label,TYPE.legend)+91;
     });
     const meta=options.includeHeader===false?'':text(64,56,m.title,'diagram-title')+
