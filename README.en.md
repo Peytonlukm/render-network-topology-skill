@@ -14,20 +14,20 @@ Download and extract the complete skill folder, then use `SKILL.md` with an agen
 
 ```sh
 node tools/build_topology_v2_design.js --output outputs/samples
-node tools/build_topology_v2_design.js --model examples/v2-minimal.json --output outputs/my-topology
+node tools/build_topology_v2_design.js --model examples/v3-phase34-workbench.json --preset high-density-card --layout smart --output outputs/my-topology
 ```
 
 Open `index.html` in the output folder. It contains all required resources and can be copied to another computer for offline use. Optionally, place the skill folder in your agent's own skills directory. Codex interface information is in `agents/openai.yaml`; other agents can read `SKILL.md` directly.
 
 ## Capabilities
 
-- Eight composition types: layered, hub-and-spoke, dual-center, ring, grid, nested regions, swimlanes, and unconnected capability maps. Rings, sites, regions and devices can be combined.
-- Connections can express physical, logical and management relationships, as well as primary/standby roles and failure states. Styles include rounded orthogonal lines, straight lines, curves, pipes, multicolor service paths and illustrative packets.
-- Six icon palettes: ocean blue, teal, violet, warm copper, graphite and categorical multicolor. Choose a diagram-wide default, then give selected devices their own palette or restore inheritance. Each palette supports both themes.
-- Edit positions, labels, regions, rings, junctions and line control points offline. Use light snapping, locking, undo and redo; save editable HTML and complete models, and import models with validation.
-- Device alignment follows the icon disc independently of label length. Ring segments share one elliptical skeleton; external branches have separate junctions.
+- Eight composition families plus mixed layouts and nested C4 hierarchy domains (`groups[].parent`).
+- 7 visual style presets, 6 light/dark icon palettes, and 33 canonical vector icons (including 18 calibrated P0 AI/Optical/SASE/Cloud-Native symbols), plus 6 semantic network planes, cross-boundary nodes, ISA-101 quiet mode, and `exportSafe` static export contrast compensation.
+- 4 zero-dependency offline routing modes (`curated`, `smart` obstacle-avoidance with crossing hops, `bus` trunk aggregation, `octilinear` 0°/45°/90° corridors), optional build-time `--layout elk|elk-strict` hook (never bundling `elkjs` into HTML), 4-state anti-hairball decluttering, and `>= 10` health-ring auto-clustering.
+- 5 lossless same-JSON projections (`hop-path`, EIA-310 `rack`, `sankey`, radial `chord`, and `exploded-25d` Z-stack) with strict no-fabrication fallbacks whenever telemetry, bandwidth, or physical rack metadata is omitted.
+- Offline troubleshooting workbench drawer: cross-projection path/blast/upstream slicing, single-edge forward/reverse Flows step playback, semantic Dual-JSON Diff, `< 55%` coarse LOD preserving abnormal labels, C4 drill-down breadcrumbs, draggable `viewBox`-aware MiniMap, full-projection Binding-safe structural editing with unified Undo/Redo, URL snapshot persistence, and Draft 2020-12 JSON Schema (`assets/topology-v3.schema.json`).
 
-Diagrams are static by default. Service animation is illustrative: colors, widths and packet counts do not represent measurements. The editor adjusts layout and palettes; add or remove actual devices and links by editing the JSON model. Sample coordinates are curated; no general automatic layout is claimed.
+Diagrams are static by default. Unmeasured telemetry or rack metadata is never fabricated; demo specimens with synthetic metrics explicitly set `synthetic: true` and disclose it. Every generated offline HTML workbook stays under 1 MB with zero external runtime requests.
 
 ## Models, standards and verification
 
@@ -39,6 +39,10 @@ node tools/verify_topology_v2_editor.js
 node tools/verify_topology_v2_snapping.js
 node tools/verify_topology_v2_palettes.js
 node tools/verify_topology_v2_standard.js
+node tools/verify_topology_v3_phase31.js
+node tools/verify_topology_v3_phase32.js
+node tools/verify_topology_v3_phase33.js
+node tools/verify_topology_v3_phase34.js
 python tools/verify_generic_package.py
 ```
 
@@ -54,4 +58,4 @@ python scripts/render_topology.py examples/network-topology.json --output output
 
 The [skill license](LICENSE) allows use, modification and free sharing of the original and modified versions, as well as commercial topology deliverables and paid hosted services. Paid distribution or resale of the original or modified skill requires written authorization. Valid rights granted under an earlier license are not automatically revoked by an update. See the full license for details. IBM Plex Sans is separately licensed under [SIL OFL 1.1](assets/fonts/IBMPlexSans-LICENSE.txt).
 
-Version 2.2.0 adds navigation from devices to connected links, an expandable legend and saved flow filters in editable HTML. See the [changelog](CHANGELOG.md).
+Version 3.0.0 delivers the full v3 visual preset engine, multi-plane filtering, smart routing and clustering, 5 lossless dedicated projections, and the offline troubleshooting workbench while remaining 100% compatible with `schema_version: 2` (v2.0–v2.2) and legacy Python models. See the [changelog](CHANGELOG.md).

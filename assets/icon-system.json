@@ -12,7 +12,25 @@
     "cloud": "cloud",
     "rack": "facilities",
     "ups": "facilities",
-    "laptop": "endpoint"
+    "laptop": "endpoint",
+    "ai-gpu-node": "compute",
+    "nvlink-switch": "network",
+    "dpu-supernic": "compute",
+    "ai-pod-cluster": "compute",
+    "ocs-optical-switch": "network",
+    "dwdm-roadm": "network",
+    "sase-pop": "security",
+    "ztna-broker": "security",
+    "app-connector": "security",
+    "derp-relay": "network",
+    "waf-api-gw": "security",
+    "k8s-cluster": "compute",
+    "service-mesh-proxy": "compute",
+    "ebpf-telemetry": "compute",
+    "sdwan-edge": "network",
+    "cdn-edge-pop": "cloud",
+    "object-storage": "storage",
+    "vector-db": "storage"
   },
   "deployments": {
     "ha": {

@@ -1,0 +1,129 @@
+{
+  "schema_version": 2,
+  "standards_version": "1.0",
+  "icon_revision": "vector-v1",
+  "stage": "visual-specimen",
+  "coordinates": "curated",
+  "id": "v3-phase32-routing-cluster",
+  "number": "32",
+  "family": "智能路由与防毛线球",
+  "name": "Phase 3.2 综合样板 · Spine-Leaf 总线与云原生自动聚类",
+  "title": "Spine-Leaf 高扇出总线 × 云原生四态去线聚类架构（Phase 3.2）",
+  "subtitle": "展示 U06 固定坐标避障绕线、U07 度>6 总线聚合、U08 八向锁角走廊、U09/#37 四态去线降噪与 ≥10 节点圆周健康环自动聚类。",
+  "description": "面向 Topology Skill v3 Phase 3.2 的综合验收样板：可一键切换智能避障/总线聚合/八向锁角，点击集群卡可展开 12 个工作节点。",
+  "icon_palette": "ocean",
+  "style_preset": "cloud-native-quiet",
+  "routing_mode": "smart",
+  "auto_cluster": true,
+  "width": 1600,
+  "height": 1000,
+  "read": "左侧为 2×8 Spine-Leaf 高扇出织网（每台 Spine 下联 8 台 Leaf，自动触发总线主干），右侧为包含 12 个同类工作节点的云原生服务域（自动折叠为带圆周健康环的集群卡，点击可展开）。",
+  "meaning": "包含关系转为虚线嵌套框、托管关系收进悬停提示、循环调用标虚线、未插桩服务虚线外框；正常节点无绿点，异常节点在所有缩放级别强制保留标签。",
+  "focus": "Spine 节点已设置 pinned=true 坐标钉住，运行智能重排或 --layout elk 时不破坏心智位置；仅携带示例参数的 DWDM 链路展示时延/距离。",
+  "viewNote": "颜色与线宽表达类别与状态；聚合集群卡严格按真实成员健康计数绘制圆周比例环",
+  "groups": [
+    {
+      "id": "fabric-zone",
+      "label": "Spine-Leaf 高扇出数据中心织网（双 Spine × 8 Leaf）",
+      "tag": "BUS FABRIC",
+      "semantics": "network",
+      "x": 64,
+      "y": 130,
+      "w": 760,
+      "h": 680
+    },
+    {
+      "id": "k8s-ns",
+      "label": "云原生服务域（≥10 同类自动聚类）",
+      "tag": "CLOUD NATIVE",
+      "semantics": "compute",
+      "x": 884,
+      "y": 130,
+      "w": 652,
+      "h": 680
+    }
+  ],
+  "nodes": [
+    { "id": "spine-1", "type": "nvlink-switch", "label": "Spine-01", "meta": "8 Leaf · Pinned", "group": "fabric-zone", "pinned": true, "deployment": "mlag", "labelOffset": [-114, -66], "x": 270, "y": 240 },
+    { "id": "spine-2", "type": "nvlink-switch", "label": "Spine-02", "meta": "8 Leaf · Pinned", "group": "fabric-zone", "pinned": true, "deployment": "mlag", "labelOffset": [-114, -66], "x": 610, "y": 240 },
+    { "id": "leaf-1", "type": "core-switch", "label": "Leaf-01", "group": "fabric-zone", "compact": true, "stacked_card": true, "x": 115, "y": 520 },
+    { "id": "leaf-2", "type": "core-switch", "label": "Leaf-02", "group": "fabric-zone", "compact": true, "stacked_card": true, "x": 208, "y": 520 },
+    { "id": "leaf-3", "type": "core-switch", "label": "Leaf-03", "group": "fabric-zone", "compact": true, "stacked_card": true, "x": 301, "y": 520 },
+    { "id": "leaf-4", "type": "core-switch", "label": "Leaf-04", "group": "fabric-zone", "compact": true, "stacked_card": true, "x": 394, "y": 520 },
+    { "id": "leaf-5", "type": "core-switch", "label": "Leaf-05", "group": "fabric-zone", "compact": true, "stacked_card": true, "x": 487, "y": 520 },
+    { "id": "leaf-6", "type": "core-switch", "label": "Leaf-06", "group": "fabric-zone", "compact": true, "stacked_card": true, "x": 580, "y": 520 },
+    { "id": "leaf-7", "type": "core-switch", "label": "Leaf-07", "group": "fabric-zone", "compact": true, "stacked_card": true, "x": 673, "y": 520 },
+    { "id": "leaf-8", "type": "core-switch", "label": "Leaf-08", "group": "fabric-zone", "compact": true, "stacked_card": true, "x": 766, "y": 520 },
+    { "id": "dwdm-west", "type": "dwdm-roadm", "label": "城域光传", "meta": "DWDM", "group": "fabric-zone", "pinned": true, "compact": true, "x": 440, "y": 720 },
+
+    { "id": "k8s-ctrl", "type": "k8s-cluster", "label": "K8s 控制平面", "meta": "Control Manager", "group": "k8s-ns", "pinned": true, "plane": "control", "x": 1210, "y": 230 },
+    { "id": "api-ingress", "type": "waf-api-gw", "label": "服务网格入口", "meta": "Ingress GW", "group": "k8s-ns", "pinned": true, "sla": "99.95%", "x": 1000, "y": 430 },
+    { "id": "legacy-auth", "type": "server", "label": "遗留鉴权库", "meta": "未插桩服务", "group": "k8s-ns", "pinned": true, "instrumented": false, "compact": true, "x": 1410, "y": 720 },
+
+    { "id": "pod-01", "type": "service-mesh-proxy", "label": "Worker-01", "group": "k8s-ns", "cluster_key": "worker-pod", "cluster_label": "推理工作节点组", "compact": true, "status": "normal", "stacked_card": true, "x": 960, "y": 549 },
+    { "id": "pod-02", "type": "service-mesh-proxy", "label": "Worker-02", "group": "k8s-ns", "cluster_key": "worker-pod", "cluster_label": "推理工作节点组", "compact": true, "status": "normal", "stacked_card": true, "x": 1070, "y": 549 },
+    { "id": "pod-03", "type": "service-mesh-proxy", "label": "Worker-03", "group": "k8s-ns", "cluster_key": "worker-pod", "cluster_label": "推理工作节点组", "compact": true, "status": "normal", "stacked_card": true, "x": 1180, "y": 549 },
+    { "id": "pod-04", "type": "service-mesh-proxy", "label": "Worker-04", "group": "k8s-ns", "cluster_key": "worker-pod", "cluster_label": "推理工作节点组", "compact": true, "status": "normal", "stacked_card": true, "x": 1290, "y": 549 },
+    { "id": "pod-05", "type": "service-mesh-proxy", "label": "Worker-05", "group": "k8s-ns", "cluster_key": "worker-pod", "cluster_label": "推理工作节点组", "compact": true, "status": "warning", "stacked_card": true, "x": 960, "y": 649 },
+    { "id": "pod-06", "type": "service-mesh-proxy", "label": "Worker-06", "group": "k8s-ns", "cluster_key": "worker-pod", "cluster_label": "推理工作节点组", "compact": true, "status": "normal", "stacked_card": true, "x": 1070, "y": 649 },
+    { "id": "pod-07", "type": "service-mesh-proxy", "label": "Worker-07", "group": "k8s-ns", "cluster_key": "worker-pod", "cluster_label": "推理工作节点组", "compact": true, "status": "normal", "stacked_card": true, "x": 1180, "y": 649 },
+    { "id": "pod-08", "type": "service-mesh-proxy", "label": "Worker-08", "group": "k8s-ns", "cluster_key": "worker-pod", "cluster_label": "推理工作节点组", "compact": true, "status": "normal", "stacked_card": true, "x": 1290, "y": 649 },
+    { "id": "pod-09", "type": "service-mesh-proxy", "label": "Worker-09", "group": "k8s-ns", "cluster_key": "worker-pod", "cluster_label": "推理工作节点组", "compact": true, "status": "failure", "stacked_card": true, "x": 960, "y": 749 },
+    { "id": "pod-10", "type": "service-mesh-proxy", "label": "Worker-10", "group": "k8s-ns", "cluster_key": "worker-pod", "cluster_label": "推理工作节点组", "compact": true, "status": "normal", "stacked_card": true, "x": 1070, "y": 749 },
+    { "id": "pod-11", "type": "service-mesh-proxy", "label": "Worker-11", "group": "k8s-ns", "cluster_key": "worker-pod", "cluster_label": "推理工作节点组", "compact": true, "status": "normal", "stacked_card": true, "x": 1180, "y": 749 },
+    { "id": "pod-12", "type": "service-mesh-proxy", "label": "Worker-12", "group": "k8s-ns", "cluster_key": "worker-pod", "cluster_label": "推理工作节点组", "compact": true, "status": "normal", "stacked_card": true, "x": 1290, "y": 749 }
+  ],
+  "edges": [
+    { "id": "s1-l1", "source": "spine-1", "target": "leaf-1", "semantics": "physical", "certainty": "actual", "plane": "scale-out", "geometry": "orthogonal" },
+    { "id": "s1-l2", "source": "spine-1", "target": "leaf-2", "semantics": "physical", "certainty": "actual", "plane": "scale-out", "geometry": "orthogonal" },
+    { "id": "s1-l3", "source": "spine-1", "target": "leaf-3", "semantics": "physical", "certainty": "actual", "plane": "scale-out", "geometry": "orthogonal" },
+    { "id": "s1-l4", "source": "spine-1", "target": "leaf-4", "semantics": "physical", "certainty": "actual", "plane": "scale-out", "geometry": "orthogonal" },
+    { "id": "s1-l5", "source": "spine-1", "target": "leaf-5", "semantics": "physical", "certainty": "actual", "plane": "scale-out", "geometry": "orthogonal" },
+    { "id": "s1-l6", "source": "spine-1", "target": "leaf-6", "semantics": "physical", "certainty": "actual", "plane": "scale-out", "geometry": "orthogonal" },
+    { "id": "s1-l7", "source": "spine-1", "target": "leaf-7", "semantics": "physical", "certainty": "actual", "plane": "scale-out", "geometry": "orthogonal" },
+    { "id": "s1-l8", "source": "spine-1", "target": "leaf-8", "semantics": "physical", "certainty": "actual", "plane": "scale-out", "geometry": "orthogonal" },
+
+    { "id": "s2-l1", "source": "spine-2", "target": "leaf-1", "semantics": "physical", "certainty": "actual", "plane": "scale-out", "geometry": "orthogonal" },
+    { "id": "s2-l2", "source": "spine-2", "target": "leaf-2", "semantics": "physical", "certainty": "actual", "plane": "scale-out", "geometry": "orthogonal" },
+    { "id": "s2-l3", "source": "spine-2", "target": "leaf-3", "semantics": "physical", "certainty": "actual", "plane": "scale-out", "geometry": "orthogonal" },
+    { "id": "s2-l4", "source": "spine-2", "target": "leaf-4", "semantics": "physical", "certainty": "actual", "plane": "scale-out", "geometry": "orthogonal" },
+    { "id": "s2-l5", "source": "spine-2", "target": "leaf-5", "semantics": "physical", "certainty": "actual", "plane": "scale-out", "geometry": "orthogonal" },
+    { "id": "s2-l6", "source": "spine-2", "target": "leaf-6", "semantics": "physical", "certainty": "actual", "plane": "scale-out", "geometry": "orthogonal" },
+    { "id": "s2-l7", "source": "spine-2", "target": "leaf-7", "semantics": "physical", "certainty": "actual", "plane": "scale-out", "geometry": "orthogonal" },
+    { "id": "s2-l8", "source": "spine-2", "target": "leaf-8", "semantics": "physical", "certainty": "actual", "plane": "scale-out", "geometry": "orthogonal" },
+
+    { "id": "dwdm-to-ing", "source": "dwdm-west", "target": "api-ingress", "semantics": "physical", "certainty": "actual", "plane": "data", "geometry": "orthogonal", "label": "波道干线", "synthetic": true, "latency_ms": 4.2, "distance_km": 180 },
+    { "id": "spine2-to-ing", "source": "spine-2", "target": "api-ingress", "semantics": "physical", "certainty": "actual", "plane": "data", "geometry": "orthogonal", "label": "东西向干线" },
+
+    { "id": "ing-pod1", "source": "api-ingress", "target": "pod-01", "semantics": "logical", "certainty": "actual", "relation": "calls", "direction": true, "geometry": "orthogonal" },
+    { "id": "ing-pod5", "source": "api-ingress", "target": "pod-05", "semantics": "logical", "certainty": "actual", "relation": "calls", "direction": true, "status": "warning", "geometry": "orthogonal" },
+    { "id": "ing-pod9", "source": "api-ingress", "target": "pod-09", "semantics": "logical", "certainty": "actual", "relation": "calls", "direction": true, "status": "failure", "geometry": "orthogonal" },
+    { "id": "pod-to-auth", "source": "pod-01", "target": "legacy-auth", "semantics": "logical", "certainty": "actual", "relation": "calls", "direction": true, "geometry": "orthogonal" },
+    { "id": "auth-callback", "source": "legacy-auth", "target": "api-ingress", "semantics": "logical", "certainty": "actual", "relation": "calls", "cyclic": true, "direction": true, "geometry": "orthogonal", "label": "循环校验" },
+
+    { "id": "rel-contains-1", "source": "k8s-ctrl", "target": "api-ingress", "semantics": "management", "certainty": "actual", "relation": "contains", "geometry": "orthogonal" },
+    { "id": "rel-mgmt-1", "source": "api-ingress", "target": "k8s-ctrl", "semantics": "management", "certainty": "actual", "relation": "managed-by", "plane": "control", "geometry": "orthogonal" },
+    { "id": "rel-mgmt-2", "source": "pod-01", "target": "k8s-ctrl", "semantics": "management", "certainty": "actual", "relation": "managed-by", "plane": "control", "geometry": "orthogonal" },
+    { "id": "rel-mgmt-3", "source": "pod-05", "target": "k8s-ctrl", "semantics": "management", "certainty": "actual", "relation": "managed-by", "plane": "control", "geometry": "orthogonal" }
+  ],
+  "junctions": [],
+  "rings": [],
+  "annotations": [
+    {
+      "x": 64,
+      "y": 820,
+      "w": 760,
+      "title": "智能路由与防毛线球说明",
+      "lines": [
+        "每台 Spine 各有 8 条下联。总线上的圆点表示接入，跨线弧表示经过。",
+        "健康环按成员数分段。交互版支持展开卡片和单独收起。"
+      ]
+    }
+  ],
+  "legend": [
+    { "plane": "scale-out", "label": "Spine-Leaf 总线织网" },
+    { "plane": "data", "label": "跨区数据干线" },
+    { "semantics": "logical", "label": "调用 / 循环虚线" },
+    { "type": "area", "semantics": "management", "label": "四态去线虚线包含域" }
+  ]
+}

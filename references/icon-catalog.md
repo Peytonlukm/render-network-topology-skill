@@ -4,7 +4,12 @@ Use the most specific role supported by the supplied facts. The bundled symbols 
 
 ## Detailed family
 
-`assets/icon-system.json` maps 12 roles to semantic categories: `router`, `core-switch`, `firewall`, `zero-trust-gateway`, `server`, `virtual-machine`, `virtual-switch`, `storage`, `cloud`, `rack`, `ups`, `laptop`. The matching symbols are in `topology-icons.svg`. Other roles use the bundled outline family in `device-icons.svg`; do not invent a product identity to select an icon.
+`assets/icon-system.json` maps **30 detailed bundled symbols** (12 classic v2 network/DC roles plus 18 calibrated P0 AI/Optical/SASE/Cloud-Native roles) in `assets/topology-icons.svg`, paired with 3 neutral outline roles (`wireless-ap`, `kubernetes`, `internet`) in `assets/device-icons.svg`, forming **33 canonical icon types** synchronized with `assets/topology-v3.schema.json`:
+
+- **Classic network / security / compute / DC (12 detailed + 3 outline)**: `router`, `core-switch`, `virtual-switch`, `wireless-ap`, `firewall`, `zero-trust-gateway`, `server`, `virtual-machine`, `kubernetes`, `storage`, `rack`, `ups`, `internet`, `cloud`, `laptop`.
+- **P0 AI / Optical / SASE / Cloud-Native anti-homogenization roles (18 detailed)**: `ai-gpu-node`, `nvlink-switch`, `dpu-supernic`, `ai-pod-cluster`, `ocs-optical-switch`, `dwdm-roadm`, `sase-pop`, `ztna-broker`, `app-connector`, `derp-relay`, `waf-api-gw`, `k8s-cluster`, `service-mesh-proxy`, `ebpf-telemetry`, `sdwan-edge`, `cdn-edge-pop`, `object-storage`, `vector-db`.
+
+Do not invent a product identity to select an icon. Every detailed symbol carries measured `data-ink-bounds` and `data-ink-padding` calibrated against the 64×64 grid.
 
 Ordinary circles are 84px in diameter, compact circles 64px, with 2.4px borders. Untagged visible ink is about 61.8% of diameter. A lower deployment pill reserves a separate slot: glyph ink is 41.5px / compact 26px, y=-14; pill inset 5px, height 28px / compact 26px. `tag-metrics.json` contains measured symbol and font bounds.
 

@@ -1,0 +1,423 @@
+{
+  "schema_version": 2,
+  "standards_version": "1.0",
+  "icon_revision": "vector-v1",
+  "stage": "visual-specimen",
+  "coordinates": "curated",
+  "id": "v3-phase31-ai-zerotrust",
+  "number": "31",
+  "family": "AI 智算与双平面",
+  "name": "Phase 3.1 综合样板 · AI 智算四平面与零信任边界",
+  "title": "AI 智算集群四平面 × 零信任双平面架构（Phase 3.1）",
+  "subtitle": "展示 6 套 2D 视觉皮肤、AI 四平面与控制面图层开关、骑线/跨区锚点、斜杠束/差分对、ISA-101 静默与显式标注的示例遥测。",
+  "description": "面向 Topology Skill v3 Phase 3.1 的综合验收样板：同一拓扑 JSON 无损切换 6 套风格皮肤与 ISA-101 降噪态。",
+  "icon_palette": "ocean",
+  "style_preset": "dual-plane-split",
+  "width": 1600,
+  "height": 1000,
+  "read": "顶部为轻量化控制面与 eBPF 采集带，主体由左至右依次为 SASE 边缘域、双可用区智算织网及存储光传域；可通过上方平面芯片与风格下拉框实时切换。",
+  "meaning": "物理数据面实线、控制面虚线、管理面点线；Scale-Up / Scale-Out / Storage / Mgmt / Control 严格分面；带斜杠线表示聚合束，双实线带短耦合杠表示 LACP/RoCE 双活对。",
+  "focus": "WAF/API 网关骑在安全域右边界，Mesh 网关横跨 AZ-A 与 AZ-B；未配置指标的节点绝不生成虚假 Sparkline 或 KPI。",
+  "viewNote": "颜色与线宽表达类别与平面；仅标记示例的节点展示示范微折线/KPI",
+  "groups": [
+    {
+      "id": "ctrl-band",
+      "label": "控制与遥测平面（Control & eBPF Plane）",
+      "note": "支持顶栏一键隐藏或淡化控制面",
+      "tag": "CONTROL PLANE",
+      "semantics": "administrative",
+      "plane": "control",
+      "dashed": true,
+      "x": 64,
+      "y": 118,
+      "w": 1472,
+      "h": 144
+    },
+    {
+      "id": "edge-sec",
+      "label": "SASE / 零信任边缘域",
+      "tag": "SECURITY",
+      "semantics": "security",
+      "x": 64,
+      "y": 300,
+      "w": 300,
+      "h": 540
+    },
+    {
+      "id": "az-a",
+      "label": "AZ-A · 智算训练单元",
+      "tag": "COMPUTE A",
+      "semantics": "compute",
+      "x": 448,
+      "y": 300,
+      "w": 330,
+      "h": 540
+    },
+    {
+      "id": "az-b",
+      "label": "AZ-B · 推理与服务网格",
+      "tag": "COMPUTE B",
+      "semantics": "compute",
+      "x": 850,
+      "y": 300,
+      "w": 330,
+      "h": 540
+    },
+    {
+      "id": "storage-opt",
+      "label": "共享存储与光传输域",
+      "tag": "STG / OPT",
+      "semantics": "storage",
+      "x": 1244,
+      "y": 300,
+      "w": 292,
+      "h": 540
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ztna-broker",
+      "type": "ztna-broker",
+      "label": "ZTNA 策略交换台",
+      "meta": "Policy / mTLS",
+      "group": "ctrl-band",
+      "plane": "control",
+      "x": 530,
+      "y": 172
+    },
+    {
+      "id": "ebpf-ctrl",
+      "type": "ebpf-telemetry",
+      "label": "eBPF 遥测控制面",
+      "meta": "Hubble / OOB",
+      "group": "ctrl-band",
+      "plane": "control",
+      "x": 1060,
+      "labelOffset": [120, -65],
+      "y": 172
+    },
+    {
+      "id": "sase-pop",
+      "type": "sase-pop",
+      "label": "SASE 边缘节点",
+      "meta": "Anycast PoP",
+      "group": "edge-sec",
+      "x": 190,
+      "y": 430
+    },
+    {
+      "id": "derp-relay",
+      "type": "derp-relay",
+      "label": "DERP 中继回退",
+      "meta": "Mesh Fallback",
+      "group": "edge-sec",
+      "compact": true,
+      "x": 190,
+      "y": 690
+    },
+    {
+      "id": "waf-gw",
+      "type": "waf-api-gw",
+      "label": "WAF / API 网关",
+      "meta": "骑线边界锚点",
+      "group": "edge-sec",
+      "boundary_mode": "straddle",
+      "focus": true,
+      "x": 364,
+      "y": 540
+    },
+    {
+      "id": "mesh-alb",
+      "type": "service-mesh-proxy",
+      "label": "双区服务网格入口",
+      "meta": "跨 AZ-A / AZ-B",
+      "boundary_mode": "cross-zone",
+      "span_groups": ["az-a", "az-b"],
+      "deployment": "ha",
+      "x": 814,
+      "y": 395
+    },
+    {
+      "id": "nvlink-a",
+      "type": "nvlink-switch",
+      "label": "NVLink Switch",
+      "meta": "Scale-Up 域",
+      "group": "az-a",
+      "deployment": "mlag",
+      "x": 617,
+      "labelOffset": [0, -162],
+      "y": 540
+    },
+    {
+      "id": "gpu-a",
+      "type": "ai-gpu-node",
+      "label": "GPU 计算节点",
+      "meta": "8×HBM3e",
+      "group": "az-a",
+      "status": "warning",
+      "x": 535,
+      "y": 710,
+      "sparkline": {
+        "label": "热负载",
+        "values": [42, 46, 51, 58, 63, 71, 79, 86],
+        "unit": "%",
+        "normalRange": [30, 75],
+        "synthetic": true
+      },
+      "kpis": [
+        { "label": "GPU", "value": "86%", "status": "warning", "synthetic": true },
+        { "label": "Temp", "value": "79°C", "status": "warning", "synthetic": true },
+        { "label": "Drop", "value": "0", "status": "normal", "synthetic": true }
+      ]
+    },
+    {
+      "id": "dpu-a",
+      "type": "dpu-supernic",
+      "label": "SuperNIC / DPU",
+      "meta": "无遥测字段",
+      "group": "az-a",
+      "compact": true,
+      "x": 706,
+      "y": 710
+    },
+    {
+      "id": "ocs-b",
+      "type": "ocs-optical-switch",
+      "label": "OCS 光电路交换",
+      "meta": "3D MEMS",
+      "group": "az-b",
+      "x": 1015,
+      "labelOffset": [-90, 0],
+      "y": 540
+    },
+    {
+      "id": "k8s-b",
+      "type": "k8s-cluster",
+      "label": "K8s 推理集群",
+      "meta": "vLLM Serving",
+      "group": "az-b",
+      "deployment": "cluster",
+      "x": 1015,
+      "y": 710,
+      "sparkline": {
+        "label": "P95",
+        "values": [18, 20, 19, 22, 21, 20, 19, 21],
+        "unit": "ms",
+        "normalRange": [10, 35],
+        "synthetic": true
+      },
+      "kpis": [
+        { "label": "P95", "value": "21ms", "status": "normal", "synthetic": true },
+        { "label": "Err", "value": "0.01%", "status": "normal", "synthetic": true }
+      ]
+    },
+    {
+      "id": "obj-store",
+      "type": "object-storage",
+      "label": "高性能对象存储",
+      "meta": "Checkpoint",
+      "group": "storage-opt",
+      "x": 1390,
+      "y": 430
+    },
+    {
+      "id": "vec-db",
+      "type": "vector-db",
+      "label": "向量检索库",
+      "meta": "主副本告警",
+      "group": "storage-opt",
+      "status": "failure",
+      "x": 1390,
+      "y": 600,
+      "kpis": [
+        { "label": "Sync", "value": "FAIL", "status": "failure", "synthetic": true }
+      ]
+    },
+    {
+      "id": "dwdm-1",
+      "type": "dwdm-roadm",
+      "label": "DWDM 光传节点",
+      "meta": "跨城波道",
+      "group": "storage-opt",
+      "compact": true,
+      "x": 1390,
+      "y": 760
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-ctrl-waf",
+      "source": "ztna-broker",
+      "target": "waf-gw",
+      "semantics": "logical",
+      "certainty": "actual",
+      "plane": "control",
+      "direction": true,
+      "geometry": "orthogonal",
+      "source_anchor": "left",
+      "target_anchor": "top",
+      "via": [[364, 172]],
+      "label": "策略下发",
+      "labelAt": [410, 354]
+    },
+    {
+      "id": "e-ctrl-mesh",
+      "source": "ztna-broker",
+      "target": "mesh-alb",
+      "semantics": "logical",
+      "certainty": "actual",
+      "plane": "control",
+      "direction": true,
+      "geometry": "orthogonal",
+      "source_anchor": "right",
+      "target_anchor": "top",
+      "via": [[814, 172]]
+    },
+    {
+      "id": "e-mgmt-dpu",
+      "source": "ebpf-ctrl",
+      "target": "dpu-a",
+      "semantics": "management",
+      "certainty": "actual",
+      "plane": "mgmt",
+      "geometry": "orthogonal",
+      "source_anchor": "bottom",
+      "target_anchor": "top",
+      "via": [[1060, 282], [706, 282]]
+    },
+    {
+      "id": "e-data-sase",
+      "source": "sase-pop",
+      "target": "waf-gw",
+      "semantics": "physical",
+      "certainty": "actual",
+      "plane": "data",
+      "geometry": "orthogonal",
+      "source_anchor": "right",
+      "target_anchor": "top-left"
+    },
+    {
+      "id": "e-data-derp",
+      "source": "derp-relay",
+      "target": "waf-gw",
+      "semantics": "logical",
+      "certainty": "actual",
+      "plane": "data",
+      "geometry": "orthogonal",
+      "source_anchor": "right",
+      "target_anchor": "bottom-left"
+    },
+    {
+      "id": "e-data-mesh",
+      "source": "waf-gw",
+      "target": "mesh-alb",
+      "semantics": "physical",
+      "certainty": "actual",
+      "plane": "data",
+      "geometry": "orthogonal",
+      "source_anchor": "right",
+      "target_anchor": "left",
+      "via": [[465, 540], [465, 395]]
+    },
+    {
+      "id": "e-scaleup-nv",
+      "source": "gpu-a",
+      "target": "nvlink-a",
+      "semantics": "aggregate",
+      "certainty": "actual",
+      "plane": "scale-up",
+      "presentation": "slash-bundle",
+      "bundle_count": 8,
+      "slash_at": 0.29,
+      "bundle_label": "/8×NVLink",
+      "geometry": "orthogonal",
+      "source_anchor": "top",
+      "target_anchor": "left",
+      "via": [[535, 540]]
+    },
+    {
+      "id": "e-scaleout-roce",
+      "source": "nvlink-a",
+      "target": "ocs-b",
+      "semantics": "physical",
+      "certainty": "actual",
+      "plane": "scale-out",
+      "presentation": "differential",
+      "geometry": "line",
+      "source_anchor": "right",
+      "target_anchor": "left",
+      "label": "RoCEv2 双活"
+    },
+    {
+      "id": "e-scaleout-k8s",
+      "source": "ocs-b",
+      "target": "k8s-b",
+      "semantics": "physical",
+      "certainty": "actual",
+      "plane": "scale-out",
+      "geometry": "line",
+      "source_anchor": "bottom",
+      "target_anchor": "top"
+    },
+    {
+      "id": "e-store-obj",
+      "source": "ocs-b",
+      "target": "obj-store",
+      "semantics": "aggregate",
+      "certainty": "actual",
+      "plane": "storage",
+      "presentation": "slash-bundle",
+      "bundle_count": 4,
+      "bundle_label": "/4×400G",
+      "geometry": "orthogonal",
+      "source_anchor": "top",
+      "via": [[1015, 430]],
+      "target_anchor": "left"
+    },
+    {
+      "id": "e-store-vec",
+      "source": "k8s-b",
+      "target": "vec-db",
+      "semantics": "physical",
+      "certainty": "actual",
+      "plane": "storage",
+      "status": "failure",
+      "state_label": "同步中断",
+      "geometry": "orthogonal",
+      "source_anchor": "right",
+      "target_anchor": "left"
+    },
+    {
+      "id": "e-opt-dwdm",
+      "source": "ocs-b",
+      "target": "dwdm-1",
+      "semantics": "physical",
+      "certainty": "actual",
+      "plane": "scale-out",
+      "geometry": "orthogonal",
+      "source_anchor": "right",
+      "target_anchor": "left",
+      "via": [[1150, 540], [1150, 760]]
+    }
+  ],
+  "junctions": [],
+  "rings": [],
+  "annotations": [
+    {
+      "x": 64,
+      "y": 846,
+      "w": 1100,
+      "title": "事实诚实性说明",
+      "lines": [
+        "本样板中仅 GPU / K8s / 向量库携带显式 synthetic=true 示例指标；SuperNIC 等节点无指标字段，渲染器保持空白，绝不伪造趋势或数值。"
+      ]
+    }
+  ],
+  "legend": [
+    { "plane": "scale-up", "type": "slash", "label": "Scale-Up 聚合束" },
+    { "plane": "scale-out", "type": "differential", "label": "Scale-Out 双活对" },
+    { "plane": "storage", "label": "Storage 存储面" },
+    { "plane": "control", "semantics": "logical", "label": "Control 控制面" },
+    { "plane": "mgmt", "semantics": "management", "label": "OOB 管理面" }
+  ]
+}

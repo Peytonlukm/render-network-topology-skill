@@ -100,3 +100,45 @@
 根字段 `icon_palette` 是整图默认值，可选 `ocean`、`forest`、`violet`、`copper`、`graphite`、`categories`。节点的同名字段覆盖默认值；删除节点字段可恢复继承。整图设置共享到各视图；节点修改通过当前视图的节点数组保存。编辑器中使用“整体配色”和“选中配色”，可撤销／重做；颜色修改不会改变坐标、端点、状态或实际连通关系。
 
 HTML 保存包含整个工作簿；JSON 保存包含当前场景和所有视图；SVG／PNG 使用当前视图和主题的实际配色。`node.accent` 是显式自定义重点色，优先于配色中的 accent。导入旧 JSON 时缺省配色为 ocean，未识别的配色 ID 拒绝导入并说明原因。
+
+
+## V3.0.0 升级规范（风格引擎、智能走线、多投影视图与专业工作台）
+
+日期：2026-12-30。产品版本 `3.0.0` 继续保持规范模型版本 `schema_version: 2` 向后兼容超集，所有 v2.0–v2.2 既有模型零迁移通过校验与回归；所有离线工作簿单文件保持在 1 MB 以内、零外部 CDN/运行时请求、绝不将 `elkjs` 打包进 HTML。
+
+### 1. 风格引擎、多平面、跨界锚点与 ISA-101（Phase 3.1：`U01–U05-lite`）
+
+- **7 套风格皮肤**（`style_preset`，定义于 `assets/style-presets.json`，与 6 套 `icon_palette` 解耦）：`precision-disc`（默认 v2.2 圆盘）、`whitepaper-flat`、`high-density-card`、`risograph-duotone`（仅浅色纸底，深色请求自动优雅回退）、`spatial-glass`（`exportSafe` 自动切为实体半透明回退）、`dual-plane-split`（控制/数据面分离）、`cloud-native-quiet`（云原生降噪与自动聚类）。
+- **6 类语义平面**（`plane`：`scale-up`、`scale-out`、`storage`、`mgmt`、`control`、`data`）：存在平面标注时自动呈现工具栏平面切换条，支持隐藏或 14% 淡化留影与一键显隐控制面。
+- **跨界锚点与聚合语法**：`boundary_mode`（`straddle` / `cross-zone`）与 `span_groups[]` 表达跨区域设备；`presentation: "slash-bundle"`（`bundle_count`、`members[]`）与 `differential` 表达差分/聚合束；`isa101_mode: true` 将正常设备降至静默灰阶并高亮预警/故障；`sparkline` / `kpis` 为严格可选字段，缺失时不渲染。
+- **静态导出防丢边补偿**：`staticSvg()` 与独立 SVG/PNG 构建默认开启 `exportSafe: true`，对细线和玻璃/微弱边框做对比度与线宽补偿，同时剥离全部编辑器与工作台覆盖层。
+
+### 2. 智能走线与防毛线球聚类（Phase 3.2：`U06–U09`、`#37`）
+
+- **4 种离线零依赖走线模式**（`routing_mode`）：`curated`（人工精排）、`smart`（内置正交避障 + 半圆跨线桥）、`bus`（节点度数超阈值时自动汇流为共享总线并分离多端口间距）、`octilinear`（严格 0°/45°/90° 锁角走廊）。
+- **可选构建期 ELK 钩子**：`--layout elk` 在本机已安装 `elkjs` 时调用构建期布局并坐标落盘，未安装时自动回退至内置 `smart` 路由器；`--layout elk-strict` 在缺失时显式报错退出。
+- **4 态降噪与自动聚类**：支持 `relation`（`calls`、`contains`、`managed-by`）与 `cyclic: true`；`auto_cluster: true` 对同类相邻 `≥ 10` 节点自动折叠为带比例健康圆环的集群卡片，点击可单组展开/收起，异常节点 `[data-force-label="true"]` 在全 LOD 下强制保留可见。
+
+### 3. 五种同源无损专用投影（Phase 3.3：`U10`、`#10/#17/#24/#30/#33`）
+
+全部专用投影直接消费同一份 `schema_version: 2` 规范 JSON，支持实时切换与 URL/HTML 持久化，并在字段缺失时严格执行**事实诚实降级（绝不编造数据）**：
+
+- `#10` `hop-path`（逐跳路径带）：仅渲染模型显式提供的 `latency_ms` / `loss_pct`；全缺失时显示诚实横幅并仅按连通跳序排布。
+- `#17` `rack`（EIA-310 机架 U 位图）：按 `racks[]` 与 `rack_id` / `u_start` / `u_height` 自底向上绘制 1U–60U 机柜与显式端口对照表；未提供机位数据时退化为未分配清单与原始逻辑连接列表，绝不编造物理机位或布线。
+- `#24` `sankey`（桑基带宽走廊）：按 `bandwidth_gbps` / `utilization_pct` 绘制流量带宽与拥塞配色；缺测边以等宽虚线占位，绝不估算 Gbps。
+- `#30` `chord`（径向弦图矩阵）：按域聚合弧段并支持悬停/键盘聚焦高亮。
+- `#33 / U10` `exploded-25d`（单轴爆炸 2.5D 叠层）：严格同轴垂直堆叠、20% 纯影平面、右侧单栏标注与点击/键盘切换聚焦层（`focus_layer`）。
+
+### 4. 专业工作台交互、契约边界与持久化范围（Phase 3.4：`U11–U15`、`#22`）
+
+- **跨投影路径切片（`U11`）**：支持上游溯源、爆炸半径与最短路径/ECMP 追踪，跨 2D 与全部 5 种专用投影按原始节点/边 ID 统一淡化非切片元素至 15%，锚点在隐藏平面、聚类展开与投影切换下永不隐藏；经由未测链路或 ECMP 含未测替代路径时 `measuredLatencyMs` 严格返回 `null`。
+- **Flows 步进与语义 Diff（`U12`）**：`sequences[]` 支持正向/单边反向翻转（抑制原正向箭头并叠加静态方向矢量标）与 `fault_cut` 断链收敛，严格响应 `prefers-reduced-motion`；Dual-JSON Diff 默认 `ignoreLayout: true` 过滤纯坐标位移与对象键序，精准区分显式 `0` 与未测 `undefined`。
+- **多级 LOD、C4 面包屑与可拖拽小地图（`U13 / #22`）**：缩放 `< 55%` 自动进入 `data-lod="coarse"` 隐藏次要元信息同时强制保留 `[data-force-label="true"]` 异常节点名称；嵌套 `groups[].parent` 自动激活顶栏 C4 面包屑；小地图基于 `getScreenCTM()` 动态适配任意 `viewBox`，支持点击居中与连续拖拽平移，静态导出零残留。
+- **全投影属性检查器与 Binding 编辑（`U14`）**：右侧抽屉提供属性更新与增删节点/绑定连线（删除节点自动级联清理关联边与 `sequences[]` 引用），在全部 6 种投影下均可与主编辑器共享统一撤销/重做栈；非法的端口名、自环、越界指标原子拒绝。
+- **Schema 与运行时校验职责分工（`U15`）**：
+  - `assets/topology-v3.schema.json`（Draft 2020-12，`checkContract`）：负责字段类型、枚举（6 配色 / 7 皮肤 / 4 走线 / 6 投影 / 6 平面 / 33 图标类型）、数值区间、必填字段与长度/正则等结构契约。
+  - `TopologyEdit.validateImport()`：在结构契约之外，负责全局唯一 ID、跨对象端点/区域/机柜/时序边存在性、C4 父区域无环检测、机柜 U 位不越界且不重叠、环网成员规则及本地编辑器容量上限。
+- **三类持久化载体边界**：
+  - **URL Hash 快照**：保存排障现场视图参数（`scene`、`view`、`theme`、`flow`、`compare`、`preset`、`projection`、`focusLayer`、`isa101`、`routing`、`cluster`、`planeMode`、`hidePlanes`、`expandClusters`、`slice`、`anchor`、`target`、`seq`、`step`、`scope`、`zoom`、`minimap`、`drawer`），默认态省略以保持链接干净。
+  - **保存模型 JSON**：保存完整规范 `schema_version: 2` 场景（含所有视图布局、绑定关系、机柜与时序脚本），不含临时抽屉/缩放状态。
+  - **保存 HTML**：嵌入全部场景、资源、字体、Schema 与 `viewState`，并彻底清空画布、小地图与抽屉实时 DOM；重开后直接恢复保存现场且保持离线可继续编辑。

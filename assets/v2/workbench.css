@@ -1,0 +1,141 @@
+/* Phase 3.4 Workbench Styles (U11 Slice, U12 Flows/Diff, U13/#22 LOD+C4+MiniMap, U14 Inspector, U15 Snapshot) */
+#workbench-toggle[aria-pressed=true],#minimap-toggle[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+
+/* U13 / #22 C4 Breadcrumbs Bar */
+.c4-bar{border:1px solid var(--border);border-bottom:0;background:var(--nav);padding:6px 14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px}
+.c4-bar-label{color:var(--muted);font-size:10px;letter-spacing:.6px;margin-right:4px}
+.c4-crumb{padding:3px 9px;border-radius:999px;font-size:11px;border:1px solid var(--border);background:var(--surface);color:var(--ink)}
+.c4-crumb.is-current{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.c4-sep{color:var(--muted);font-size:10px}
+.c4-child-btn{padding:3px 8px;border-radius:4px;font-size:10px;border:1px dashed var(--border);background:transparent;color:var(--muted)}
+.c4-child-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* U13 Semantic Zoom LOD: Coarse (<55%) hides non-critical clutter while strictly preserving abnormal [data-force-label=true] */
+.drawing svg[data-lod=coarse] .node-meta,
+.drawing svg[data-lod=coarse] .edge-caption,
+.drawing svg[data-lod=coarse] .node-telemetry,
+.drawing svg[data-lod=coarse] .node-sla-badge,
+.drawing svg[data-lod=coarse] .region-note{opacity:0;pointer-events:none}
+.drawing svg[data-lod=coarse] .node:not([data-force-label=true]) .node-label{opacity:.18}
+.drawing svg[data-lod=coarse] .node[data-force-label=true] .node-label,
+.drawing svg[data-lod=coarse] .node[data-force-label=true] .node-name{opacity:1!important}
+
+/* U13 Scope dim */
+.drawing svg.wb-scope-active .node:not(.wb-in-scope),
+.drawing svg.wb-scope-active .region:not(.wb-in-scope),
+.drawing svg.wb-scope-active .connection:not(.wb-in-scope),
+.drawing svg.wb-scope-active .edge-labels :is([data-edge-label],[data-for-edge],[data-for-node]):not(.wb-in-scope){opacity:.16;transition:opacity .15s}
+
+/* U11 Path Trace / Blast Radius / Upstream Slice (cross-2D & all 5 projections) */
+.drawing svg.wb-slice-active .node:not(.wb-in-slice),
+.drawing svg.wb-slice-active .connection:not(.wb-in-slice),
+.drawing svg.wb-slice-active .edge-labels :is([data-edge-label],[data-for-edge],[data-for-node]):not(.wb-in-slice),
+.drawing svg.wb-slice-active .bus-trunk:not(.wb-in-slice){opacity:.15!important}
+.drawing svg.wb-slice-active .node.wb-in-slice,
+.drawing svg.wb-slice-active .connection.wb-in-slice{opacity:1!important}
+.drawing svg.wb-slice-active .node.wb-anchor .node-disc{stroke:#007FB9!important;stroke-width:3.4px!important}
+.drawing svg.wb-slice-active .connection.wb-slice-cycle .connection-main{stroke-dasharray:6 4!important}
+
+/* U12 Sequence Step Playback & Dual-JSON Diff */
+.drawing svg.wb-seq-active:not(.wb-slice-active) .connection:not(.wb-seq-traversed):not(.wb-seq-current):not(.wb-seq-cut){opacity:.18!important}
+.drawing svg.wb-seq-active:not(.wb-slice-active) .node:not(.wb-seq-node){opacity:.28!important}
+.drawing svg.wb-seq-active .connection.wb-seq-current .connection-main{stroke:#007FB9!important;stroke-width:3.8px!important;opacity:1!important}
+.drawing svg.wb-seq-active .connection.wb-seq-reverse .connection-main{stroke:#7C3AED!important;stroke-dasharray:8 4!important}
+.drawing svg.wb-seq-active .connection.wb-seq-cut .connection-main{stroke:#DC2626!important;stroke-dasharray:3 5!important;stroke-width:3.4px!important}
+.drawing svg.wb-diff-active .wb-diff-added .node-disc,.drawing svg.wb-diff-active .wb-diff-added .connection-main,.drawing svg.wb-diff-active .wb-diff-added rect[data-role=bounds]{stroke:#15803D!important;stroke-width:3.2px!important}
+.drawing svg.wb-diff-active .wb-diff-modified .node-disc,.drawing svg.wb-diff-active .wb-diff-modified .connection-main,.drawing svg.wb-diff-active .wb-diff-modified rect[data-role=bounds]{stroke:#D97706!important;stroke-width:3.2px!important}
+.drawing svg.wb-diff-active .wb-diff-removed .node-disc,.drawing svg.wb-diff-active .wb-diff-removed .connection-main{stroke:#DC2626!important;stroke-dasharray:4 4!important;opacity:.55!important}
+
+/* Right-Side Workbench Drawer & Workspace Split */
+.canvas-stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr)}
+.canvas-stage.has-drawer{grid-template-columns:minmax(0,1fr) 340px;align-items:start}
+.workbench-drawer{border:1px solid var(--border);border-left:0;background:var(--surface);display:flex;flex-direction:column;max-height:780px;overflow:hidden;font-size:12px}
+.wb-header{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--border);background:var(--nav)}
+.wb-header strong{font-size:12px;letter-spacing:.3px}
+.wb-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--border);background:var(--nav)}
+.wb-tab{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;padding:8px 4px;font-size:11px;color:var(--muted)}
+.wb-tab[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent);background:var(--surface);font-weight:600}
+.wb-body{padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;max-height:680px}
+.wb-section{border:1px solid var(--border);border-radius:6px;padding:10px;background:var(--nav);display:flex;flex-direction:column;gap:8px}
+.wb-section h3{margin:0;font-size:11px;font-weight:650;color:var(--ink)}
+.wb-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.wb-field{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--muted);flex:1;min-width:110px}
+.wb-field input,.wb-field select{padding:5px 7px;border:1px solid var(--border);border-radius:4px;background:var(--surface);color:var(--ink);font-size:11px}
+.wb-btn-sm{padding:5px 9px;font-size:11px;border-radius:5px}
+.wb-btn-primary{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.wb-btn-primary:hover:not(:disabled){background:var(--accent);text-decoration:underline}
+.wb-btn-danger{color:#b91c1c;border-color:#FCA5A5}
+.wb-readout{font-size:11px;line-height:1.6;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:8px}
+.wb-badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:600;border:1px solid var(--border);background:var(--surface)}
+.wb-badge.added{color:#116832;border-color:#86EFAC}
+.wb-badge.removed{color:#b91c1c;border-color:#FCA5A5}
+.wb-badge.modified{color:#944100;border-color:#FCD34D}
+.wb-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;max-height:180px;overflow-y:auto}
+.wb-list li{font-size:11px;padding:5px 7px;border:1px solid var(--border);border-radius:4px;background:var(--surface);display:flex;justify-content:space-between;gap:6px;align-items:center}
+
+/* U13 Interactive MiniMap */
+.wb-minimap{position:absolute;width:210px;background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:0 6px 20px rgba(15,23,42,.18);padding:6px;z-index:20}
+.wb-minimap-head{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:4px}
+.wb-minimap svg{display:block;touch-action:none;max-height:175px;width:100%;height:auto;background:var(--diagram);border:1px solid var(--border);border-radius:4px;cursor:grab}
+.wb-minimap-viewport{fill:rgba(0,127,185,.14);stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}
+
+@media(max-width:1050px){
+  .canvas-stage.has-drawer{grid-template-columns:minmax(0,1fr)}
+  .workbench-drawer{border-left:1px solid var(--border);border-top:0;max-height:none}
+}
+
+/* Keep labels, controls and keyboard focus legible on both surfaces. */
+body[data-theme=light] :is(.canvas-stage,.c4-bar,.toolbar,.plane-bar){--accent:#005e88;--muted:#475970}
+body[data-theme=dark] :is(.wb-btn-danger,.wb-badge.removed){color:#ffaaa7}
+body[data-theme=dark] .wb-badge.added{color:#87e7aa}
+body[data-theme=dark] .wb-badge.modified{color:#ffd580}
+.drawing svg.topology-v2{margin-inline:auto}
+.workbench-drawer,.wb-body,.wb-section,.wb-row,.wb-list li{min-width:0;overflow-wrap:anywhere}
+.wb-body{scrollbar-gutter:stable}
+.wb-row>.wb-field{flex:1 1 110px;min-width:0}
+.wb-section :is(input:not([type=checkbox]),select){min-width:0;max-width:100%;width:100%;background:var(--surface);color:var(--ink);font:inherit;font-size:12px;padding:6px;border:1px solid #7a899e;border-radius:4px}
+.wb-section input::placeholder{color:var(--muted);opacity:1}
+.wb-row>:is(input:not([type=checkbox]),select){flex:1 1 110px}
+#wb-inspect-kind{flex:0 0 94px}
+#wb-props-form .wb-field:first-child{flex-basis:100%}
+.wb-section button,.wb-minimap button{border-color:#77859a}
+.wb-section :is(input:not([type=checkbox]),select){border-color:#77859a}
+.wb-section button:disabled{opacity:1;color:var(--muted);background:var(--nav);border-style:dashed}
+.wb-section button.wb-btn-primary{border-color:var(--accent)}
+.wb-section .wb-diff-item{display:block;width:100%;min-width:0;padding:2px;text-align:left;border:0;overflow-wrap:anywhere}
+.wb-diff-item small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.wb-section button.wb-diff-item:focus-visible{outline-offset:1px}
+.wb-section h3,.wb-tab,.wb-btn-sm,.wb-readout{font-size:12px}
+.wb-minimap-head button{padding:1px 6px}
+.wb-minimap svg:active{cursor:grabbing}
+.wb-step-symbol{pointer-events:none}
+.drawing svg.wb-seq-active :is(.wb-seq-reverse,.wb-seq-cut) .connection-main{marker-end:none!important;marker-start:none!important}
+.drawing svg.wb-seq-active .connection.wb-seq-reverse .connection-main{animation:wb-reverse .65s linear infinite}
+@keyframes wb-reverse{to{stroke-dashoffset:12}}
+.drawing svg[data-theme=dark].wb-seq-active .connection.wb-seq-reverse .connection-main{stroke:#c4a1ff!important}
+.drawing svg[data-theme=dark].wb-seq-active .connection.wb-seq-cut .connection-main{stroke:#ff8585!important}
+.drawing svg.wb-slice-active .wb-in-slice:is([data-edge-label],[data-for-edge],[data-for-node]),
+.drawing svg.wb-slice-active .node.wb-anchor,
+.drawing svg.wb-scope-active:not(.wb-slice-active) .node[data-force-label=true],
+.drawing svg.wb-seq-active:not(.wb-slice-active) .node[data-force-label=true],
+.drawing svg.wb-seq-active:not(.wb-slice-active) .connection:is(.wb-seq-current,.wb-seq-cut),
+.drawing svg.wb-diff-active :is(.node,.connection,.region).wb-diff-focus{opacity:1!important;transition:none}
+.drawing svg.wb-diff-active .wb-diff-focus{outline:3px dashed var(--accent);outline-offset:4px}
+.drawing svg[data-lod=coarse] :is([data-edge-label],.cluster-hint){visibility:hidden}
+.drawing svg[data-lod=coarse] .node.wb-anchor .node-label{opacity:1}
+.drawing svg.wb-slice-active.chord-active .chord-node.wb-anchor .node-disc{opacity:1!important}
+.drawing svg.wb-slice-active.chord-active .chord-ribbon.wb-in-slice path{stroke-opacity:1!important;fill-opacity:.54!important}
+@media(prefers-reduced-motion:reduce){
+  .drawing svg.wb-seq-active .connection.wb-seq-reverse .connection-main{animation:none}
+  .drawing svg.topology-v2 *{transition:none!important}
+}
+@media(max-width:700px){
+  .book-header{flex-wrap:wrap;height:auto;gap:8px;padding:12px 14px}
+  .header-actions,.toolbar-left,.toolbar-right{min-width:0;flex-wrap:wrap}
+  .intro,.brand,.book-footer,.statusbar{overflow-wrap:anywhere}
+  .workbench-drawer{min-width:0}
+  .wb-minimap{width:166px}
+  .wb-minimap svg{max-height:108px}
+  .wb-section{padding:8px}
+  .wb-body{padding:9px}
+}

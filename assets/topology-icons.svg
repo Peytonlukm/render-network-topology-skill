@@ -76,5 +76,123 @@
       <path class="glyph-solid" d="M7 47h50c3 0 4 3 2 5l-4 4H9l-4-4c-2-2-1-5 2-5Z"/>
       <rect class="glyph-cutout" x="26" y="47" width="12" height="4" rx="2"/>
     </symbol>
+    <symbol id="glyph-icon-ai-gpu-node" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="6.25 6.25 51.5 51.5">
+      <path class="glyph-line" d="M22 8v6m10-6v6m10-6v6M22 50v6m10-6v6m10-6v6M8 22h6M8 32h6M8 42h6M50 22h6M50 32h6M50 42h6"/>
+      <rect class="glyph-solid" x="14" y="14" width="36" height="36" rx="6"/>
+      <rect class="glyph-cutout" x="19" y="19" width="11" height="11" rx="2"/>
+      <rect class="glyph-cutout" x="34" y="19" width="11" height="11" rx="2"/>
+      <rect class="glyph-cutout" x="19" y="34" width="11" height="11" rx="2"/>
+      <rect class="glyph-cutout" x="34" y="34" width="11" height="11" rx="2"/>
+      <path class="glyph-accent" d="M35 18 22 35h9l-2 11 13-17h-9Z"/>
+    </symbol>
+    <symbol id="glyph-icon-nvlink-switch" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="9 5 46 54">
+      <path class="glyph-solid" d="M32 5 55 18.5v27L32 59 9 45.5v-27Z"/>
+      <path class="glyph-cut-line" d="M19 20 45 44M45 20 19 44"/>
+      <circle class="glyph-accent" cx="32" cy="32" r="7"/>
+      <circle class="glyph-cutout" cx="32" cy="32" r="2.5"/>
+    </symbol>
+    <symbol id="glyph-icon-dpu-supernic" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="6 14 52 36">
+      <path class="glyph-solid" d="M6 14h42l10 8v20H6Z"/>
+      <path class="glyph-muted" d="M12 42h14v8H12Zm20 0h18v8H32Z"/>
+      <path class="glyph-accent-line" d="M14 23h26m-6-5 6 5-6 5"/>
+      <path class="glyph-cut-line" d="M44 34H18m6-5-6 5 6 5"/>
+    </symbol>
+    <symbol id="glyph-icon-ai-pod-cluster" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="6 6 52 52">
+      <path class="glyph-solid" d="M32 6 47 14v15l-15 8-15-8V14Z"/>
+      <path class="glyph-muted" d="M17 25 32 33v14l-15 8-11-6V33Z"/>
+      <path class="glyph-solid" d="M47 25 58 31v16l-11 6-15-8V33Z"/>
+      <path class="glyph-cut-line" d="M17 14 32 22 47 14M32 22v15"/>
+      <rect class="glyph-accent" x="11" y="54" width="42" height="4" rx="2"/>
+    </symbol>
+    <symbol id="glyph-icon-ocs-optical-switch" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="7 7 50 50">
+      <circle class="glyph-solid" cx="32" cy="32" r="25"/>
+      <circle class="glyph-cutout" cx="32" cy="32" r="18"/>
+      <path class="glyph-line" d="M12 32h18m2 2v18"/>
+      <path class="glyph-accent-line" d="M22 42 42 22"/>
+      <circle class="glyph-accent" cx="32" cy="32" r="4"/>
+    </symbol>
+    <symbol id="glyph-icon-dwdm-roadm" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="3.25 10 57.5 44">
+      <path class="glyph-line" d="M5 32h15"/>
+      <path class="glyph-solid" d="M20 10 44 32 20 54Z"/>
+      <path class="glyph-cutout" d="M25 20 37 32 25 44Z"/>
+      <path class="glyph-line" d="M41 21h18M41 43h18"/>
+      <path class="glyph-accent-line" d="M43 32h16"/>
+    </symbol>
+    <symbol id="glyph-icon-sase-pop" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="4 10 56 40">
+      <path class="glyph-solid" d="M16 50C8 50 4 45 4 38c0-6 4-11 10-13 2-9 9-15 18-15 10 0 18 6 19 16 6 2 9 6 9 12 0 7-5 12-13 12Z"/>
+      <path class="glyph-cutout" d="M32 18c5 3 10 5 14 6v10c0 7-5 12-14 16-9-4-14-9-14-16V24c4-1 9-3 14-6Z"/>
+      <path class="glyph-accent" d="M32 24l2.8 5.8 6.2.8-4.5 4.4 1.1 6.2L32 38.2l-5.6 3 1.1-6.2-4.5-4.4 6.2-.8Z"/>
+    </symbol>
+    <symbol id="glyph-icon-ztna-broker" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="6 8 52 48">
+      <rect class="glyph-solid" x="6" y="8" width="11" height="48" rx="4"/>
+      <rect class="glyph-solid" x="47" y="8" width="11" height="48" rx="4"/>
+      <circle class="glyph-accent" cx="32" cy="32" r="12"/>
+      <circle class="glyph-cutout" cx="32" cy="30" r="3.5"/>
+      <path class="glyph-cutout" d="M30 33h4l1 6h-6Z"/>
+      <path class="glyph-line" d="M14 22h8m-4-4 4 4-4 4M50 42h-8m4-4-4 4 4 4"/>
+    </symbol>
+    <symbol id="glyph-icon-app-connector" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="6 18 52.75 28">
+      <rect class="glyph-solid" x="6" y="18" width="30" height="28" rx="14"/>
+      <circle class="glyph-cutout" cx="21" cy="32" r="6"/>
+      <path class="glyph-accent-line" d="M34 32h22m-8-9 9 9-9 9M46 25l7 7-7 7"/>
+    </symbol>
+    <symbol id="glyph-icon-derp-relay" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="8.25 3.125 47.5 54.375">
+      <path class="glyph-line" d="M21 18a15 15 0 0 1 22 0M14 13a24 24 0 0 1 36 0"/>
+      <circle class="glyph-solid" cx="32" cy="34" r="13"/>
+      <circle class="glyph-cutout" cx="32" cy="34" r="5"/>
+      <path class="glyph-accent-line" stroke-dasharray="5 4" d="M10 49c10 9 34 9 44 0"/>
+      <path class="glyph-accent-line" d="m48 47 6 2-2 6"/>
+    </symbol>
+    <symbol id="glyph-icon-waf-api-gw" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="6 10 53 44">
+      <path class="glyph-solid" d="M6 10h6v6h4v-6h8v44H6Z"/>
+      <path class="glyph-cut-line" d="M8 28h14M8 40h14M15 28v12"/>
+      <path class="glyph-line" d="M26 32h14l14-14M26 32h14l14 14"/>
+      <path class="glyph-accent-line" d="M26 32h30m-6-5 6 5-6 5"/>
+      <circle class="glyph-solid" cx="53" cy="18" r="6"/>
+      <circle class="glyph-solid" cx="53" cy="46" r="6"/>
+    </symbol>
+    <symbol id="glyph-icon-k8s-cluster" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="5.25 5.25 53.5 52.5">
+      <path class="glyph-line" d="M32 7 51 16l6 21-13 19H20L7 37l6-21Z"/>
+      <path class="glyph-solid" d="M32 15 40 19.5v9L32 33l-8-4.5v-9Z"/>
+      <path class="glyph-accent" d="M22 33 30 37.5v9L22 51l-8-4.5v-9Z"/>
+      <path class="glyph-solid" d="M42 33 50 37.5v9L42 51l-8-4.5v-9Z"/>
+    </symbol>
+    <symbol id="glyph-icon-service-mesh-proxy" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="6 14 53 36">
+      <rect class="glyph-solid" x="6" y="14" width="35" height="36" rx="7"/>
+      <rect class="glyph-cutout" x="12" y="21" width="18" height="22" rx="3"/>
+      <path class="glyph-accent" d="M46 20 59 27.5v15L46 50 33 42.5v-15Z"/>
+      <path class="glyph-cut-line" d="M39 32h14m-10-4-4 4 4 4m6-8 4 4-4 4"/>
+    </symbol>
+    <symbol id="glyph-icon-ebpf-telemetry" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="5.25 9.5 53.5 44.5">
+      <path class="glyph-muted" d="M6 51h52v3H6Z"/>
+      <path class="glyph-line" d="M7 32h13l6-18 8 29 6-21 5 10h12"/>
+      <circle class="glyph-accent" cx="26" cy="14" r="4.5"/>
+    </symbol>
+    <symbol id="glyph-icon-sdwan-edge" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="6 8 52 46">
+      <rect class="glyph-solid" x="6" y="18" width="46" height="36" rx="8"/>
+      <path class="glyph-cut-line" d="M13 31c6-7 14 7 20 0s10 7 14 0M13 43c6-7 14 7 20 0s10 7 14 0"/>
+      <circle class="glyph-accent" cx="48" cy="18" r="10"/>
+      <path class="glyph-cut-line" d="M41 18h14M48 11v14"/>
+    </symbol>
+    <symbol id="glyph-icon-cdn-edge-pop" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="8.25 4.25 47.5 51.5">
+      <circle class="glyph-solid" cx="32" cy="32" r="16"/>
+      <path class="glyph-cut-line" d="M18 32h28M32 16c-5 5-5 27 0 32m0-32c5 5 5 27 0 32"/>
+      <path class="glyph-accent-line" d="M32 6v7m-4-3 4 4 4-4M10 54l6-5m-5-1 5 1-1 5M54 54l-6-5m5-1-5 1 1 5"/>
+    </symbol>
+    <symbol id="glyph-icon-object-storage" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="12 11.75 40 44.25">
+      <path class="glyph-line" d="M20 21c0-10 24-10 24 0"/>
+      <path class="glyph-solid" d="M12 21h40l-5 35H17Z"/>
+      <rect class="glyph-accent" x="18" y="31" width="28" height="7" rx="3.5"/>
+      <path class="glyph-cut-line" d="M22 46h20"/>
+    </symbol>
+    <symbol id="glyph-icon-vector-db" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="10 8 44 48">
+      <path class="glyph-solid" d="M10 16c0-5 10-8 22-8s22 3 22 8v32c0 5-10 8-22 8s-22-3-22-8Z"/>
+      <path class="glyph-cut-line" d="M13 18c9 5 29 5 38 0"/>
+      <rect class="glyph-cutout" x="16" y="25" width="32" height="24" rx="4"/>
+      <path class="glyph-line" d="M22 44V30m0 14h20"/>
+      <circle class="glyph-accent" cx="29" cy="34" r="3"/>
+      <circle class="glyph-accent" cx="38" cy="31" r="3"/>
+      <circle class="glyph-accent" cx="35" cy="40" r="3"/>
+    </symbol>
   </defs>
 </svg>

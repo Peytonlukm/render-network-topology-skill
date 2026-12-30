@@ -1,4 +1,4 @@
 interface:
   display_name: "Network Topology"
-  short_description: "Offline topology diagrams, editing, and icon palettes"
-  default_prompt: "Use $render-network-topology to create an accurate, editable offline topology diagram with the bundled icons and a suitable palette."
+  short_description: "Offline network topologies, 5 projections & workbench"
+  default_prompt: "Use $render-network-topology to create an accurate, editable offline topology workbook with bundled icons, style presets, smart routing, projections, and troubleshooting tools."

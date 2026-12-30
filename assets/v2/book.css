@@ -7,4 +7,21 @@ body[data-theme=dark]{color-scheme:dark;--bg:#091526;--surface:#0e1e32;--ink:#e7
 @media(prefers-reduced-motion:reduce){#play{display:none}}
 @media(max-width:700px){.brand-subtitle{display:none}.header-actions button{font-size:10px;padding:8px;white-space:nowrap}.header-actions{gap:6px}}
 
-.palette-picker{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}.palette-picker select{max-width:140px;min-height:30px;padding:5px 8px;border:1px solid var(--border);border-radius:4px;background:var(--surface);color:var(--ink)}
+.palette-picker{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}.palette-picker select{max-width:150px;min-height:30px;padding:5px 8px;border:1px solid var(--border);border-radius:4px;background:var(--surface);color:var(--ink)}
+#isa101-toggle[aria-pressed=true],#cluster-toggle[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.plane-bar{border:1px solid var(--border);border-bottom:0;background:var(--nav);padding:7px 14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px}
+.plane-bar-label{color:var(--muted);font-size:10px;letter-spacing:.6px;margin-right:4px}
+.plane-chip{padding:4px 9px;border-radius:999px;font-size:11px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:500}
+.plane-chip.is-off{border-color:var(--border);background:var(--surface);color:var(--muted);text-decoration:line-through;opacity:.72}
+.plane-action{padding:4px 8px;border-radius:4px;font-size:10px;color:var(--muted);margin-left:auto}
+.plane-action+.plane-action{margin-left:0}
+
+#cluster-actions:not([hidden]){display:inline-flex;gap:5px;flex-wrap:wrap}
+#managed-hint{position:fixed;z-index:50;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--accent);padding:7px 12px;border-radius:6px;box-shadow:0 3px 14px #0002;font-size:13px;max-width:min(420px,90vw);overflow-wrap:anywhere}
+.drawing .cluster-card:focus-visible,.drawing [data-managed-by]:focus-visible,.drawing [data-chord-node]:focus-visible,.drawing [data-exploded-layer]:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.drawing.is-editing .cluster-card,.drawing.is-editing [data-member-edges]{cursor:not-allowed}
+.drawing [data-exploded-layer],.drawing [data-chord-node]{cursor:pointer}
+.drawing svg.chord-active .chord-ribbon path{fill-opacity:.07!important;stroke-opacity:.12!important;transition:fill-opacity .15s,stroke-opacity .15s}
+.drawing svg.chord-active .chord-ribbon.is-chord-focus path{fill-opacity:.88!important;stroke-opacity:1!important;stroke-width:1.6px!important}
+.drawing svg.chord-active .chord-node:not(.is-chord-focus) .node-disc{opacity:.38;transition:opacity .15s}
+.drawing .exploded-node{cursor:pointer}.drawing .exploded-inter-edges{pointer-events:none}

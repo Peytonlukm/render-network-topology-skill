@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:render-network-topology:schema:v3",
+  "title": "Render Network Topology Canonical Model (v2/v3 AI & MCP Contract)",
+  "description": "Canonical JSON schema for offline network topology workbooks (v2.2 baseline + v3 style presets, planes, smart routing, anti-hairball clustering, 5 dedicated projections, and sequence flows). Strictly enforces fact honesty: optional telemetry/bandwidth/rack fields must never be fabricated when unmeasured.",
+  "$comment": "Structural contract. TopologyEdit.validateImport additionally checks unique IDs, references, geometry, C4 cycles, rack occupancy and editor resource limits.",
+  "type": "object",
+  "required": ["schema_version", "id", "nodes", "edges"],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": { "const": 2, "description": "Canonical model format version (v2 backward-compatible superset for v3 features)." },
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,100}$" },
+    "name": { "type": "string", "maxLength": 200 },
+    "title": { "type": "string", "maxLength": 200 },
+    "subtitle": { "type": "string", "maxLength": 500 },
+    "family": { "type": "string", "maxLength": 100 },
+    "stage": { "type": "string", "enum": ["production", "draft", "visual-specimen"] },
+    "width": { "type": "number", "minimum": 400, "maximum": 6000 },
+    "height": { "type": "number", "minimum": 300, "maximum": 6000 },
+    "icon_palette": { "type": "string", "enum": ["ocean", "forest", "violet", "copper", "graphite", "categories"] },
+    "style_preset": {
+      "type": "string",
+      "enum": ["precision-disc", "whitepaper-flat", "high-density-card", "risograph-duotone", "spatial-glass", "dual-plane-split", "cloud-native-quiet"]
+    },
+    "routing_mode": { "type": "string", "enum": ["curated", "smart", "bus", "octilinear"] },
+    "projection_mode": { "type": "string", "enum": ["topology", "hop-path", "rack", "sankey", "chord", "exploded-25d"] },
+    "focus_layer": { "type": "string", "pattern": "\\S", "maxLength": 200 },
+    "isa101_mode": { "type": "boolean" },
+    "auto_cluster": { "type": "boolean" },
+    "anti_hairball": { "type": "boolean" },
+    "cluster_threshold": { "type": "integer", "minimum": 2 },
+    "bus_threshold": { "type": "integer", "minimum": 2 },
+    "views": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "overview": { "$ref": "#/$defs/view" },
+        "engineering": { "$ref": "#/$defs/view" }
+      }
+    },
+    "racks": {
+      "type": "array",
+      "maxItems": 24,
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,100}$" },
+          "label": { "type": "string", "maxLength": 120 },
+          "u_total": { "type": "integer", "minimum": 1, "maximum": 60 },
+          "location": { "type": "string", "maxLength": 120 },
+          "power_redundancy": { "type": "string", "maxLength": 80 }
+        }
+      }
+    },
+    "groups": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "required": ["id", "x", "y", "w", "h"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,100}$" },
+          "label": { "type": "string" },
+          "tag": { "type": "string" },
+          "note": { "type": "string" },
+          "parent": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,100}$" },
+          "plane": { "type": "string", "enum": ["scale-up", "scale-out", "storage", "mgmt", "control", "data"] },
+          "x": { "type": "number" },
+          "y": { "type": "number" },
+          "w": { "type": "number", "exclusiveMinimum": 0 },
+          "h": { "type": "number", "exclusiveMinimum": 0 },
+          "dashed": { "type": "boolean" }
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "maxItems": 400,
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "label", "x", "y"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,100}$" },
+          "type": {
+            "type": "string",
+            "enum": [
+              "router", "core-switch", "virtual-switch", "wireless-ap", "firewall", "zero-trust-gateway",
+              "server", "virtual-machine", "kubernetes", "storage", "rack", "ups", "internet", "cloud", "laptop",
+              "ai-gpu-node", "nvlink-switch", "dpu-supernic", "ai-pod-cluster", "ocs-optical-switch", "dwdm-roadm",
+              "sase-pop", "ztna-broker", "app-connector", "derp-relay", "waf-api-gw", "k8s-cluster",
+              "service-mesh-proxy", "ebpf-telemetry", "sdwan-edge", "cdn-edge-pop", "object-storage", "vector-db"
+            ]
+          },
+          "label": { "oneOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }] },
+          "meta": { "type": "string" },
+          "x": { "type": "number" },
+          "y": { "type": "number" },
+          "group": { "oneOf": [{ "type": "string" }, { "type": "null" }] },
+          "plane": { "type": "string", "enum": ["scale-up", "scale-out", "storage", "mgmt", "control", "data"] },
+          "status": { "type": "string", "enum": ["normal", "standby", "warning", "alert", "failure"] },
+          "deployment": { "type": "string", "enum": ["ha", "stack", "cluster", "mlag"] },
+          "boundary_mode": { "type": "string", "enum": ["straddle", "cross-zone"] },
+          "icon_palette": { "$ref": "#/properties/icon_palette" },
+          "span_groups": { "type": "array", "items": { "$ref": "#/properties/id" } },
+          "labelOffset": { "$ref": "#/$defs/point" },
+          "pinned": { "type": "boolean" },
+          "no_cluster": { "type": "boolean" },
+          "instrumented": { "type": "boolean" },
+          "sla": { "type": "string" },
+          "layer": { "type": "string", "pattern": "\\S", "maxLength": 200 },
+          "hop_domain": { "type": "string", "pattern": "\\S", "maxLength": 200 },
+          "rack_id": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,100}$" },
+          "u_start": { "type": "integer", "minimum": 1, "maximum": 60 },
+          "u_height": { "type": "integer", "minimum": 1, "maximum": 24 },
+          "sparkline": {
+            "type": "object",
+            "required": ["values"],
+            "properties": {
+              "values": { "type": "array", "minItems": 2, "maxItems": 120, "items": { "type": "number" } },
+              "normalRange": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+              "unit": { "type": "string" },
+              "synthetic": { "type": "boolean" }
+            }
+          },
+          "kpis": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "required": ["label", "value"],
+              "properties": {
+                "label": { "type": "string", "pattern": "\\S" },
+                "value": { "oneOf": [{ "type": "string", "pattern": "\\S" }, { "type": "number" }] },
+                "status": { "type": "string", "enum": ["normal", "warning", "alert", "failure"] },
+                "synthetic": { "type": "boolean" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "required": ["id", "source", "target", "geometry"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,100}$" },
+          "source": { "$ref": "#/properties/id" },
+          "target": { "$ref": "#/properties/id" },
+          "base_edge": { "$ref": "#/properties/id" },
+          "bundle_count": { "type": "integer", "minimum": 1, "maximum": 10000 },
+          "slash_at": { "type": "number", "minimum": 0.05, "maximum": 0.95 },
+          "labelAt": { "$ref": "#/$defs/point" },
+          "hops": { "type": "array", "maxItems": 40, "items": { "$ref": "#/$defs/point" } },
+          "via": { "type": "array", "maxItems": 4, "items": { "$ref": "#/$defs/point" } },
+          "controls": { "type": "array", "maxItems": 4, "items": { "$ref": "#/$defs/point" } },
+          "geometry": { "type": "string", "enum": ["line", "orthogonal", "curve", "ring", "octilinear"] },
+          "semantics": { "type": "string", "enum": ["physical", "logical", "management", "business", "aggregate"] },
+          "plane": { "type": "string", "enum": ["scale-up", "scale-out", "storage", "mgmt", "control", "data"] },
+          "relation": { "type": "string", "enum": ["calls", "contains", "managed-by"] },
+          "presentation": { "type": "string", "enum": ["single", "pipe", "bands", "dual", "overlay", "packets", "slash-bundle", "differential"] },
+          "direction": { "oneOf": [{ "type": "boolean" }, { "type": "string", "enum": ["forward", "backward", "reverse", "both"] }] },
+          "status": { "type": "string", "enum": ["normal", "standby", "warning", "alert", "failure", "blocked"] },
+          "label": { "type": "string" },
+          "bandwidth_gbps": { "type": "number", "exclusiveMinimum": 0 },
+          "utilization_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+          "latency_ms": { "type": "number", "minimum": 0 },
+          "loss_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+          "distance_km": { "type": "number", "minimum": 0 },
+          "port_a": { "type": "string", "pattern": "^[A-Za-z0-9 _./:-]{1,64}$" },
+          "port_b": { "type": "string", "pattern": "^[A-Za-z0-9 _./:-]{1,64}$" },
+          "cyclic": { "type": "boolean" },
+          "synthetic": { "type": "boolean" }
+        }
+      }
+    },
+    "sequences": {
+      "type": "array",
+      "maxItems": 32,
+      "description": "Ordered step-by-step flow narratives (U12) strictly referencing existing edge IDs.",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "steps"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,100}$" },
+          "label": { "type": "string", "maxLength": 160 },
+          "description": { "type": "string", "maxLength": 500 },
+          "steps": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "items": {
+              "type": "object",
+              "required": ["edge"],
+              "properties": {
+                "id": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,100}$" },
+                "edge": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]{1,100}$" },
+                "direction": { "type": "string", "enum": ["forward", "reverse"] },
+                "label": { "type": "string", "maxLength": 160 },
+                "note": { "type": "string", "maxLength": 500 },
+                "fault_cut": { "type": "boolean" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "point": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+    "view": {
+      "type": "object",
+      "properties": {
+        "nodes": { "$ref": "#/properties/nodes" },
+        "edges": { "$ref": "#/properties/edges" },
+        "racks": { "$ref": "#/properties/racks" },
+        "groups": { "$ref": "#/properties/groups" },
+        "width": { "$ref": "#/properties/width" },
+        "height": { "$ref": "#/properties/height" }
+      }
+    }
+  }
+}

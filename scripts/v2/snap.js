@@ -6,9 +6,17 @@
   // Distances are CSS screen pixels, independent of the SVG viewBox and zoom.
   const ENTER=5,LEAVE=8,TAU=2*Math.PI;
   const mod=a=>(a%TAU+TAU)%TAU;
-  const radius=n=>n.compact?32:42;
+  function nodeBox(n,preset){
+    const {w,h}=Scene.nodeFootprint(n,preset);
+    return {x:n.x-w/2,y:n.y-h/2,w,h};
+  }
+  function port(n,angle,preset){
+    return Scene.endpoint(n.id,{angle},n,new Map([[n.id,n]]),preset);
+  }
   const portNames=['东 0°','东南 45°','南 90°','西南 135°','西 180°','西北 225°','北 270°','东北 315°'];
-  function ports(n){return Array.from({length:8},(_,i)=>({x:n.x+radius(n)*Math.cos(i*Math.PI/4),y:n.y+radius(n)*Math.sin(i*Math.PI/4),angle:i*45,label:portNames[i],key:'port:'+n.id+':'+i}));}
+  function ports(n,preset){
+    return portNames.map((label,i)=>({...port(n,i*45,preset),angle:i*45,label,key:'port:'+n.id+':'+i}));
+  }
   function ringPoints(r){
     const points=Array.from({length:8},(_,i)=>({x:r.cx+r.rx*Math.cos(i*Math.PI/4),y:r.cy+r.ry*Math.sin(i*Math.PI/4),key:'ring:'+r.id+':octant:'+i,label:i%2?'环网八分位':'环网轴点'}));
     Scene.ringPositions({...r,phase:0},8).forEach((p,i)=>points.push({...p,key:'ring:'+r.id+':arc:'+i,label:'环网等弧长八分位'}));
@@ -24,17 +32,17 @@
     if(!prev||!next)return false;
     const angle=p=>Math.atan2((p.y-r.cy)/r.ry,(p.x-r.cx)/r.rx),dir=r.clockwise===false?-1:1;
     return mod(dir*(angle(p)-angle(prev)))<mod(dir*(angle(next)-angle(prev)))&&
-      !m.nodes.some(other=>other.id!==n.id&&r.members.includes(other.id)&&Math.hypot(p.x-other.x,p.y-other.y)<radius(n)+radius(other)+12);
+      !m.nodes.some(other=>other.id!==n.id&&r.members.includes(other.id)&&Scene.tooClose({...n,x:p.x,y:p.y},other,m.style_preset,12));
   }
   function create(m,g){
     const ctx={kind:g.kind,id:g.id,end:g.end,axis:g.axis,model:m,x:[],y:[],points:[],latch:{},box:g.box};
     const moving=new Set(),movingGroups=g.kind==='group'?descendants(m,g.id):new Set(),n=m.nodes.find(n=>n.id===g.id),r=m.rings.find(r=>r.id===g.id);
     if(g.kind==='anchor'){
       const edge=m.edges.find(e=>e.id===g.id);ctx.owner=m.nodes.find(n=>n.id===edge?.[g.end]);
-      ctx.points=ctx.owner?ports(ctx.owner):[];return ctx;
+      ctx.points=ctx.owner?ports(ctx.owner,m.style_preset):[];return ctx;
     }
     if(g.kind==='node'&&n){
-      ctx.node=n;ctx.box={x:n.x-radius(n),y:n.y-radius(n),w:2*radius(n),h:2*radius(n)};moving.add(n.id);
+      ctx.node=n;ctx.box=nodeBox(n,m.style_preset);moving.add(n.id);
       ctx.ring=m.rings.find(r=>r.members.includes(n.id));
       if(ctx.ring){
         ctx.points=ringPoints(ctx.ring);ctx.points.push({x:n.x,y:n.y,key:'ring:original',label:'环网原位置'});
@@ -75,8 +83,8 @@
     box({x:0,y:0,w:m.width,h:m.height},'canvas','画布',4,true);
     for(const group of m.groups)if(!movingGroups.has(group.id))box(group,'group:'+group.id,'区域',group.id===n?.group?0:1,true);
     for(const node of m.nodes)if(!moving.has(node.id)){
-      const rad=radius(node);box({x:node.x-rad,y:node.y-rad,w:rad*2,h:rad*2},'node:'+node.id,'设备',2);
-      ports(node).forEach(p=>point(p,p.key,'设备 '+p.label,1));
+      box(nodeBox(node,m.style_preset),'node:'+node.id,'设备',2);
+      ports(node,m.style_preset).forEach(p=>point(p,p.key,'设备 '+p.label,1));
     }
     for(const ring of m.rings){
       if(ring.id===r?.id||ring.members.some(id=>moving.has(id)))continue;
@@ -112,7 +120,7 @@
     if(!enabled){ctx.latch={};return {op,guides,label:''};}
     const activePoint=p=>{guides.push({type:'point',x:p.x,y:p.y});labels.push(p.label);};
     if(ctx.kind==='anchor'&&ctx.owner){
-      const a=raw.angle*Math.PI/180,p={x:ctx.owner.x+radius(ctx.owner)*Math.cos(a),y:ctx.owner.y+radius(ctx.owner)*Math.sin(a)},target=nearest(ctx,'point',ctx.points,c=>distance(c,p,scale));
+      const p=port(ctx.owner,raw.angle,ctx.model.style_preset),target=nearest(ctx,'point',ctx.points,c=>distance(c,p,scale));
       if(target){op.angle=target.angle;activePoint(target);guides.push({type:'line',x1:ctx.owner.x,y1:ctx.owner.y,x2:target.x,y2:target.y});}
       return {op,guides,label:labels.join(' · ')};
     }
