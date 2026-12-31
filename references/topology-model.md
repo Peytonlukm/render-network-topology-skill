@@ -6,7 +6,7 @@ This file describes the existing Python model and its actual compatibility behav
 
 The detailed family uses a 2.4px normal circular border and external device names. Untagged icons keep centered visible ink at diameter / phi (about 61.8%). Deployment pills sit inside the lower half; tagged glyphs move to y=-14 with maximum 41.5px standard / 26px compact visible ink. Symbols retain their 64×64 space; `data-ink-bounds` includes outer strokes.
 
-`canvas.icon_set` accepts `"detailed"` (default) or `"neutral"`. The detailed family uses shared 64×64 geometry, theme-aware palette variables, category accents and outer status markers. Its 12 roles are listed in `icon-catalog.md`; uncovered roles fall back to neutral outline icons without changing model device types. Theme, family and palette are retained in saved HTML/JSON.
+`canvas.icon_set` accepts `"detailed"` (default) or `"neutral"`. The detailed family uses shared 64×64 geometry, theme-aware palette variables, category accents and outer status markers. All 84 detailed roles support styles A (shaded) and B (two-tone). Set canvas.icon_style to A or B. An optional node.icon_style overrides the canvas. Theme, family and palette are retained in saved HTML/JSON.
 
 Use JSON with `title`, `canvas`, `groups`, `nodes`, and `edges`. The renderer accepts unknown optional fields and keeps them in the embedded model.
 

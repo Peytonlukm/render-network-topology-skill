@@ -1,198 +1,1027 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Network topology device symbols</title>
-  <desc>Flat role symbols; circular frames and theme colors are supplied by the topology renderer.</desc>
-  <defs>
-    <symbol id="glyph-icon-router" viewBox="0 0 64 64" data-ink-bounds="6 14 52 38">
-      <rect class="glyph-solid" x="6" y="14" width="52" height="38" rx="9"/>
-      <path class="glyph-cut-line" d="M16 33h32M23 26l-7 7 7 7m18-14 7 7-7 7M32 22v22"/>
-      <rect class="glyph-accent" x="27" y="28" width="10" height="10" rx="3"/>
-    </symbol>
-    <symbol id="glyph-icon-core-switch" viewBox="0 0 64 64" data-ink-bounds="6 9 52 45">
-      <rect class="glyph-solid" x="13" y="9" width="38" height="10" rx="4"/>
-      <path class="glyph-line" d="M22 19v8m20-8v8"/>
-      <rect class="glyph-solid" x="6" y="25" width="52" height="29" rx="8"/>
-      <rect class="glyph-accent" x="14" y="31" width="36" height="5" rx="2.5"/>
-      <path class="glyph-cut-line" d="M16 44h3m8 0h3m8 0h3m8 0h1"/>
-    </symbol>
-    <symbol id="glyph-icon-firewall" viewBox="0 0 64 64" data-ink-bounds="7 10 50 44">
-      <rect class="glyph-solid" x="7" y="10" width="50" height="44" rx="8"/>
-      <path class="glyph-cut-line" d="M9 32h46M25 12v18m14 4v18"/>
-      <rect class="glyph-accent" x="31" y="16" width="19" height="10" rx="3"/>
-    </symbol>
-    <symbol id="glyph-icon-zero-trust-gateway" viewBox="0 0 64 64" data-ink-bounds="9 6 46 53">
-      <path class="glyph-solid" d="M32 6c6 4 14 7 23 9v17c0 12-9 21-23 27C18 53 9 44 9 32V15c9-2 17-5 23-9Z"/>
-      <path class="glyph-cut-line" d="M25 29v-5a7 7 0 0 1 14 0v5"/>
-      <rect class="glyph-cutout" x="21" y="28" width="22" height="18" rx="5"/>
-      <path class="glyph-accent-line" d="m27 37 4 4 7-8"/>
-    </symbol>
-    <symbol id="glyph-icon-server" viewBox="0 0 64 64" data-ink-bounds="14 6 36 52">
-      <rect class="glyph-solid" x="14" y="6" width="36" height="52" rx="7"/>
-      <rect class="glyph-cutout" x="20" y="13" width="24" height="12" rx="3"/>
-      <rect class="glyph-cutout" x="20" y="31" width="24" height="12" rx="3"/>
-      <path class="glyph-line" d="M25 19h8m-8 18h8"/>
-      <rect class="glyph-accent" x="21" y="49" width="22" height="4" rx="2"/>
-    </symbol>
-    <symbol id="glyph-icon-virtual-machine" viewBox="0 0 64 64" data-ink-bounds="6 7 52 50">
-      <rect class="glyph-muted" x="6" y="7" width="39" height="35" rx="7"/>
-      <rect class="glyph-solid" x="18" y="21" width="40" height="36" rx="7"/>
-      <rect class="glyph-cutout" x="24" y="33" width="28" height="18" rx="3"/>
-      <rect class="glyph-accent" x="25" y="26" width="12" height="4" rx="2"/>
-      <path class="glyph-line" d="m33 38-4 4 4 4m10-8 4 4-4 4"/>
-    </symbol>
-    <symbol id="glyph-icon-virtual-switch" viewBox="0 0 64 64" data-ink-bounds="5 7 54 50">
-      <rect class="glyph-muted" x="5" y="7" width="43" height="31" rx="7"/>
-      <path class="glyph-line" d="M13 18h19m-12-5-7 5 7 5"/>
-      <rect class="glyph-solid" x="16" y="25" width="43" height="32" rx="7"/>
-      <path class="glyph-cut-line" d="M25 35h23m-6-5 6 5-6 5"/>
-      <rect class="glyph-accent" x="24" y="46" width="7" height="5" rx="1.5"/>
-      <rect class="glyph-accent" x="35" y="46" width="7" height="5" rx="1.5"/>
-      <rect class="glyph-accent" x="46" y="46" width="6" height="5" rx="1.5"/>
-    </symbol>
-    <symbol id="glyph-icon-storage" viewBox="0 0 64 64" data-ink-bounds="9 6 46 52">
-      <path class="glyph-solid" d="M9 16c0-6 10-10 23-10s23 4 23 10v32c0 6-10 10-23 10S9 54 9 48Z"/>
-      <path class="glyph-cut-line" d="M12 18c10 7 30 7 40 0M12 34c10 7 30 7 40 0"/>
-      <path class="glyph-accent-line" d="M23 49c6 1.5 12 1.5 18 0"/>
-    </symbol>
-    <symbol id="glyph-icon-cloud" viewBox="0 0 64 64" data-ink-bounds="4 8 57 43">
-      <path class="glyph-solid" d="M17 51C8 51 4 45 4 38c0-7 4-12 11-14C17 13 24 8 32 8c11 0 19 7 20 17 6 2 9 6 9 12 0 8-5 14-14 14Z"/>
-      <path class="glyph-cut-line" d="M22 41h20"/>
-    </symbol>
-    <symbol id="glyph-icon-rack" viewBox="0 0 64 64" data-ink-bounds="10.25 3.25 43.5 57.5">
-      <rect class="glyph-line" x="12" y="5" width="40" height="54" rx="6"/>
-      <rect class="glyph-solid" x="18" y="12" width="28" height="9" rx="3"/>
-      <rect class="glyph-solid" x="18" y="27" width="28" height="9" rx="3"/>
-      <rect class="glyph-solid" x="18" y="42" width="28" height="9" rx="3"/>
-      <path class="glyph-cut-line" d="M24 16.5h8m-8 15h8m-8 15h8"/>
-    </symbol>
-    <symbol id="glyph-icon-ups" viewBox="0 0 64 64" data-ink-bounds="14 6 36 52">
-      <rect class="glyph-solid" x="14" y="6" width="36" height="52" rx="7"/>
-      <rect class="glyph-cutout" x="21" y="13" width="22" height="11" rx="3"/>
-      <path class="glyph-cutout" d="M34 28 24 42h7l-1 11 11-16h-8Z"/>
-    </symbol>
-    <symbol id="glyph-icon-laptop" viewBox="0 0 64 64" data-ink-bounds="3.9594817 9 56.0810394 47">
-      <rect class="glyph-solid" x="8" y="9" width="48" height="35" rx="6"/>
-      <rect class="glyph-cutout" x="13" y="14" width="38" height="24" rx="3"/>
-      <path class="glyph-accent-line" d="M20 31h15m-15-8h24"/>
-      <path class="glyph-solid" d="M7 47h50c3 0 4 3 2 5l-4 4H9l-4-4c-2-2-1-5 2-5Z"/>
-      <rect class="glyph-cutout" x="26" y="47" width="12" height="4" rx="2"/>
-    </symbol>
-    <symbol id="glyph-icon-ai-gpu-node" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="6.25 6.25 51.5 51.5">
-      <path class="glyph-line" d="M22 8v6m10-6v6m10-6v6M22 50v6m10-6v6m10-6v6M8 22h6M8 32h6M8 42h6M50 22h6M50 32h6M50 42h6"/>
-      <rect class="glyph-solid" x="14" y="14" width="36" height="36" rx="6"/>
-      <rect class="glyph-cutout" x="19" y="19" width="11" height="11" rx="2"/>
-      <rect class="glyph-cutout" x="34" y="19" width="11" height="11" rx="2"/>
-      <rect class="glyph-cutout" x="19" y="34" width="11" height="11" rx="2"/>
-      <rect class="glyph-cutout" x="34" y="34" width="11" height="11" rx="2"/>
-      <path class="glyph-accent" d="M35 18 22 35h9l-2 11 13-17h-9Z"/>
-    </symbol>
-    <symbol id="glyph-icon-nvlink-switch" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="9 5 46 54">
-      <path class="glyph-solid" d="M32 5 55 18.5v27L32 59 9 45.5v-27Z"/>
-      <path class="glyph-cut-line" d="M19 20 45 44M45 20 19 44"/>
-      <circle class="glyph-accent" cx="32" cy="32" r="7"/>
-      <circle class="glyph-cutout" cx="32" cy="32" r="2.5"/>
-    </symbol>
-    <symbol id="glyph-icon-dpu-supernic" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="6 14 52 36">
-      <path class="glyph-solid" d="M6 14h42l10 8v20H6Z"/>
-      <path class="glyph-muted" d="M12 42h14v8H12Zm20 0h18v8H32Z"/>
-      <path class="glyph-accent-line" d="M14 23h26m-6-5 6 5-6 5"/>
-      <path class="glyph-cut-line" d="M44 34H18m6-5-6 5 6 5"/>
-    </symbol>
-    <symbol id="glyph-icon-ai-pod-cluster" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="6 6 52 52">
-      <path class="glyph-solid" d="M32 6 47 14v15l-15 8-15-8V14Z"/>
-      <path class="glyph-muted" d="M17 25 32 33v14l-15 8-11-6V33Z"/>
-      <path class="glyph-solid" d="M47 25 58 31v16l-11 6-15-8V33Z"/>
-      <path class="glyph-cut-line" d="M17 14 32 22 47 14M32 22v15"/>
-      <rect class="glyph-accent" x="11" y="54" width="42" height="4" rx="2"/>
-    </symbol>
-    <symbol id="glyph-icon-ocs-optical-switch" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="7 7 50 50">
-      <circle class="glyph-solid" cx="32" cy="32" r="25"/>
-      <circle class="glyph-cutout" cx="32" cy="32" r="18"/>
-      <path class="glyph-line" d="M12 32h18m2 2v18"/>
-      <path class="glyph-accent-line" d="M22 42 42 22"/>
-      <circle class="glyph-accent" cx="32" cy="32" r="4"/>
-    </symbol>
-    <symbol id="glyph-icon-dwdm-roadm" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="3.25 10 57.5 44">
-      <path class="glyph-line" d="M5 32h15"/>
-      <path class="glyph-solid" d="M20 10 44 32 20 54Z"/>
-      <path class="glyph-cutout" d="M25 20 37 32 25 44Z"/>
-      <path class="glyph-line" d="M41 21h18M41 43h18"/>
-      <path class="glyph-accent-line" d="M43 32h16"/>
-    </symbol>
-    <symbol id="glyph-icon-sase-pop" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="4 10 56 40">
-      <path class="glyph-solid" d="M16 50C8 50 4 45 4 38c0-6 4-11 10-13 2-9 9-15 18-15 10 0 18 6 19 16 6 2 9 6 9 12 0 7-5 12-13 12Z"/>
-      <path class="glyph-cutout" d="M32 18c5 3 10 5 14 6v10c0 7-5 12-14 16-9-4-14-9-14-16V24c4-1 9-3 14-6Z"/>
-      <path class="glyph-accent" d="M32 24l2.8 5.8 6.2.8-4.5 4.4 1.1 6.2L32 38.2l-5.6 3 1.1-6.2-4.5-4.4 6.2-.8Z"/>
-    </symbol>
-    <symbol id="glyph-icon-ztna-broker" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="6 8 52 48">
-      <rect class="glyph-solid" x="6" y="8" width="11" height="48" rx="4"/>
-      <rect class="glyph-solid" x="47" y="8" width="11" height="48" rx="4"/>
-      <circle class="glyph-accent" cx="32" cy="32" r="12"/>
-      <circle class="glyph-cutout" cx="32" cy="30" r="3.5"/>
-      <path class="glyph-cutout" d="M30 33h4l1 6h-6Z"/>
-      <path class="glyph-line" d="M14 22h8m-4-4 4 4-4 4M50 42h-8m4-4-4 4 4 4"/>
-    </symbol>
-    <symbol id="glyph-icon-app-connector" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="6 18 52.75 28">
-      <rect class="glyph-solid" x="6" y="18" width="30" height="28" rx="14"/>
-      <circle class="glyph-cutout" cx="21" cy="32" r="6"/>
-      <path class="glyph-accent-line" d="M34 32h22m-8-9 9 9-9 9M46 25l7 7-7 7"/>
-    </symbol>
-    <symbol id="glyph-icon-derp-relay" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="8.25 3.125 47.5 54.375">
-      <path class="glyph-line" d="M21 18a15 15 0 0 1 22 0M14 13a24 24 0 0 1 36 0"/>
-      <circle class="glyph-solid" cx="32" cy="34" r="13"/>
-      <circle class="glyph-cutout" cx="32" cy="34" r="5"/>
-      <path class="glyph-accent-line" stroke-dasharray="5 4" d="M10 49c10 9 34 9 44 0"/>
-      <path class="glyph-accent-line" d="m48 47 6 2-2 6"/>
-    </symbol>
-    <symbol id="glyph-icon-waf-api-gw" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="6 10 53 44">
-      <path class="glyph-solid" d="M6 10h6v6h4v-6h8v44H6Z"/>
-      <path class="glyph-cut-line" d="M8 28h14M8 40h14M15 28v12"/>
-      <path class="glyph-line" d="M26 32h14l14-14M26 32h14l14 14"/>
-      <path class="glyph-accent-line" d="M26 32h30m-6-5 6 5-6 5"/>
-      <circle class="glyph-solid" cx="53" cy="18" r="6"/>
-      <circle class="glyph-solid" cx="53" cy="46" r="6"/>
-    </symbol>
-    <symbol id="glyph-icon-k8s-cluster" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="5.25 5.25 53.5 52.5">
-      <path class="glyph-line" d="M32 7 51 16l6 21-13 19H20L7 37l6-21Z"/>
-      <path class="glyph-solid" d="M32 15 40 19.5v9L32 33l-8-4.5v-9Z"/>
-      <path class="glyph-accent" d="M22 33 30 37.5v9L22 51l-8-4.5v-9Z"/>
-      <path class="glyph-solid" d="M42 33 50 37.5v9L42 51l-8-4.5v-9Z"/>
-    </symbol>
-    <symbol id="glyph-icon-service-mesh-proxy" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="6 14 53 36">
-      <rect class="glyph-solid" x="6" y="14" width="35" height="36" rx="7"/>
-      <rect class="glyph-cutout" x="12" y="21" width="18" height="22" rx="3"/>
-      <path class="glyph-accent" d="M46 20 59 27.5v15L46 50 33 42.5v-15Z"/>
-      <path class="glyph-cut-line" d="M39 32h14m-10-4-4 4 4 4m6-8 4 4-4 4"/>
-    </symbol>
-    <symbol id="glyph-icon-ebpf-telemetry" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="5.25 9.5 53.5 44.5">
-      <path class="glyph-muted" d="M6 51h52v3H6Z"/>
-      <path class="glyph-line" d="M7 32h13l6-18 8 29 6-21 5 10h12"/>
-      <circle class="glyph-accent" cx="26" cy="14" r="4.5"/>
-    </symbol>
-    <symbol id="glyph-icon-sdwan-edge" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="6 8 52 46">
-      <rect class="glyph-solid" x="6" y="18" width="46" height="36" rx="8"/>
-      <path class="glyph-cut-line" d="M13 31c6-7 14 7 20 0s10 7 14 0M13 43c6-7 14 7 20 0s10 7 14 0"/>
-      <circle class="glyph-accent" cx="48" cy="18" r="10"/>
-      <path class="glyph-cut-line" d="M41 18h14M48 11v14"/>
-    </symbol>
-    <symbol id="glyph-icon-cdn-edge-pop" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="8.25 4.25 47.5 51.5">
-      <circle class="glyph-solid" cx="32" cy="32" r="16"/>
-      <path class="glyph-cut-line" d="M18 32h28M32 16c-5 5-5 27 0 32m0-32c5 5 5 27 0 32"/>
-      <path class="glyph-accent-line" d="M32 6v7m-4-3 4 4 4-4M10 54l6-5m-5-1 5 1-1 5M54 54l-6-5m5-1-5 1 1 5"/>
-    </symbol>
-    <symbol id="glyph-icon-object-storage" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="12 11.75 40 44.25">
-      <path class="glyph-line" d="M20 21c0-10 24-10 24 0"/>
-      <path class="glyph-solid" d="M12 21h40l-5 35H17Z"/>
-      <rect class="glyph-accent" x="18" y="31" width="28" height="7" rx="3.5"/>
-      <path class="glyph-cut-line" d="M22 46h20"/>
-    </symbol>
-    <symbol id="glyph-icon-vector-db" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="10 8 44 48">
-      <path class="glyph-solid" d="M10 16c0-5 10-8 22-8s22 3 22 8v32c0 5-10 8-22 8s-22-3-22-8Z"/>
-      <path class="glyph-cut-line" d="M13 18c9 5 29 5 38 0"/>
-      <rect class="glyph-cutout" x="16" y="25" width="32" height="24" rx="4"/>
-      <path class="glyph-line" d="M22 44V30m0 14h20"/>
-      <circle class="glyph-accent" cx="29" cy="34" r="3"/>
-      <circle class="glyph-accent" cx="38" cy="31" r="3"/>
-      <circle class="glyph-accent" cx="35" cy="40" r="3"/>
-    </symbol>
-  </defs>
+<defs>
+<linearGradient id="device-gloss" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".34"/><stop offset=".52" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-opacity=".16"/></linearGradient>
+<symbol id="glyph-icon-router" viewBox="0 0 64 64" data-ink-bounds="4 7 56 48">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 23V39A28 16 0 0 0 60 39V23Z" fill="var(--glyph-ink)"/>
+    <path d="M4 23V39A28 16 0 0 0 60 39V23Z" fill="url(#device-gloss)" stroke="none"/>
+    <ellipse cx="32" cy="24" rx="28" ry="17" fill="var(--glyph-accent)"/>
+    <ellipse cx="32" cy="24" rx="28" ry="17" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M5 29C11 46 53 46 59 29" fill="none" stroke="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke-width="1.5"/>
+    <g transform="translate(32 24) scale(1.04 .64) rotate(45) translate(-32 -32)">
+    <g transform="rotate(0 32 32)">
+    <path d="M32 26V12M25 19L32 12L39 19" fill="none" stroke="var(--glyph-cut)" stroke-width="4.55"/>
+    </g>
+    <g transform="rotate(90 32 32)">
+    <path d="M32 26V12M25 19L32 12L39 19" fill="none" stroke="var(--glyph-cut)" stroke-width="4.55"/>
+    </g>
+    <g transform="rotate(180 32 32)">
+    <path d="M32 26V12M25 19L32 12L39 19" fill="none" stroke="var(--glyph-cut)" stroke-width="4.55"/>
+    </g>
+    <g transform="rotate(270 32 32)">
+    <path d="M32 26V12M25 19L32 12L39 19" fill="none" stroke="var(--glyph-cut)" stroke-width="4.55"/>
+    </g>
+    </g>
+    <path d="M27 48H37" fill="none" stroke="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))" stroke-width="2.6"/>
+  </g>
+</symbol>
+<symbol id="line-icon-router" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(32 31) scale(1.009009) translate(-32 -32)">
+    <ellipse cx="32" cy="32" rx="25.5" ry="25.5" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="4.4"/>
+    <g transform="rotate(45 32 32)">
+    <g transform="rotate(0 32 32)">
+    <path d="M32 26V12M25 19L32 12L39 19" fill="none" stroke="var(--glyph-accent)" stroke-width="4.5"/>
+    </g>
+    <g transform="rotate(90 32 32)">
+    <path d="M32 26V12M25 19L32 12L39 19" fill="none" stroke="var(--glyph-accent)" stroke-width="4.5"/>
+    </g>
+    <g transform="rotate(180 32 32)">
+    <path d="M32 26V12M25 19L32 12L39 19" fill="none" stroke="var(--glyph-accent)" stroke-width="4.5"/>
+    </g>
+    <g transform="rotate(270 32 32)">
+    <path d="M32 26V12M25 19L32 12L39 19" fill="none" stroke="var(--glyph-accent)" stroke-width="4.5"/>
+    </g>
+    </g>
+    <ellipse cx="32" cy="32" rx="4.5" ry="4.5" fill="var(--glyph-ink)"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-core-switch" viewBox="0 0 64 64" data-ink-bounds="3 12 58 40">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 35L11 15Q12 12 16 12H48Q52 12 53 15L61 35Z" fill="var(--glyph-accent)"/>
+    <path d="M3 35L11 15Q12 12 16 12H48Q52 12 53 15L61 35Z" fill="url(#device-gloss)" stroke="none"/>
+    <g transform="translate(32 23) scale(1.18 .65) translate(-32 -31)">
+    <path d="M18 26H45L39 20M46 36H19L25 42" fill="none" stroke="var(--glyph-cut)" stroke-width="4.7"/>
+    </g>
+    <rect x="3" y="33" width="58" height="19" rx="4" fill="var(--glyph-ink)"/>
+    <rect x="3" y="33" width="58" height="19" rx="4" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M6 33H58" fill="none" stroke="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke-width="1.5"/>
+    <rect x="8" y="39" width="7.5" height="7" rx="1" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))"/>
+    <rect x="9" y="39" width="5.5" height="2" rx="0.5" fill="var(--glyph-muted)"/>
+    <rect x="18" y="39" width="7.5" height="7" rx="1" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))"/>
+    <rect x="19" y="39" width="5.5" height="2" rx="0.5" fill="var(--glyph-muted)"/>
+    <rect x="28" y="39" width="7.5" height="7" rx="1" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))"/>
+    <rect x="29" y="39" width="5.5" height="2" rx="0.5" fill="var(--glyph-muted)"/>
+    <rect x="38" y="39" width="7.5" height="7" rx="1" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))"/>
+    <rect x="39" y="39" width="5.5" height="2" rx="0.5" fill="var(--glyph-muted)"/>
+    <ellipse cx="54" cy="42.5" rx="2.4" ry="2.4" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+  </g>
+</symbol>
+<symbol id="line-icon-core-switch" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(32 32) scale(0.995708) translate(-32 -32)">
+    <rect x="5" y="12" width="54" height="40" rx="6" fill="var(--glyph-cut)" stroke="var(--glyph-ink)" stroke-width="4.2"/>
+    <g transform="translate(32 25) scale(1.12 .78) translate(-32 -31)">
+    <path d="M18 26H45L39 20M46 36H19L25 42" fill="none" stroke="var(--glyph-accent)" stroke-width="4.6"/>
+    </g>
+    <path d="M6 37H58" fill="none" stroke="var(--glyph-ink)" stroke-width="3.6"/>
+    <rect x="12" y="42" width="7" height="5" rx="1" fill="var(--glyph-ink)"/>
+    <rect x="23" y="42" width="7" height="5" rx="1" fill="var(--glyph-ink)"/>
+    <rect x="34" y="42" width="7" height="5" rx="1" fill="var(--glyph-ink)"/>
+    <rect x="45" y="42" width="7" height="5" rx="1" fill="var(--glyph-ink)"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-firewall" viewBox="0 0 64 64" data-ink-bounds="5.1875 7.375 53.625 49.4375">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(4 22)">
+    <rect x="1.2" y="1.2" width="25.6" height="9.6" rx="1.6" fill="var(--glyph-ink)"/>
+    <rect x="1.2" y="1.2" width="25.6" height="9.6" rx="1.6" fill="url(#device-gloss)" stroke="none"/>
+    <rect x="29.2" y="1.2" width="25.6" height="9.6" rx="1.6" fill="var(--glyph-ink)"/>
+    <rect x="29.2" y="1.2" width="25.6" height="9.6" rx="1.6" fill="url(#device-gloss)" stroke="none"/>
+    <rect x="1.2" y="13.2" width="11.6" height="9.6" rx="1.6" fill="color-mix(in srgb,var(--glyph-ink) 56%,var(--glyph-accent))"/>
+    <rect x="1.2" y="13.2" width="11.6" height="9.6" rx="1.6" fill="url(#device-gloss)" stroke="none"/>
+    <rect x="15.2" y="13.2" width="25.6" height="9.6" rx="1.6" fill="color-mix(in srgb,var(--glyph-ink) 56%,var(--glyph-accent))"/>
+    <rect x="15.2" y="13.2" width="25.6" height="9.6" rx="1.6" fill="url(#device-gloss)" stroke="none"/>
+    <rect x="43.2" y="13.2" width="11.6" height="9.6" rx="1.6" fill="color-mix(in srgb,var(--glyph-ink) 56%,var(--glyph-accent))"/>
+    <rect x="43.2" y="13.2" width="11.6" height="9.6" rx="1.6" fill="url(#device-gloss)" stroke="none"/>
+    <rect x="1.2" y="25.2" width="25.6" height="9.6" rx="1.6" fill="var(--glyph-ink)"/>
+    <rect x="1.2" y="25.2" width="25.6" height="9.6" rx="1.6" fill="url(#device-gloss)" stroke="none"/>
+    <rect x="29.2" y="25.2" width="25.6" height="9.6" rx="1.6" fill="var(--glyph-ink)"/>
+    <rect x="29.2" y="25.2" width="25.6" height="9.6" rx="1.6" fill="url(#device-gloss)" stroke="none"/>
+    </g>
+    <path d="M32 3C32 15 17 19 18 31C18 41 25 46 33 46C45 46 52 32 42 19Q42 25 38 26Q41 14 32 3Z" fill="var(--glyph-accent)" stroke="var(--glyph-cut)" stroke-width="3.4"/>
+    <path d="M33 27C32 34 26 35 27 40C28 47 39 47 39 39C39 35 36 32 33 27Z" fill="var(--glyph-cut)"/>
+  </g>
+</symbol>
+<symbol id="line-icon-firewall" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(32 32.0938) scale(0.924569) translate(-32 -32.625)">
+    <rect x="5" y="24" width="54" height="32" rx="3" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="4"/>
+    <path d="M6 40H58M17 25V40M39 40V55" fill="none" stroke="var(--glyph-ink)" stroke-width="4"/>
+    <g transform="translate(9 0) scale(.9)">
+    <path d="M32 3C32 15 17 19 18 31C18 41 25 46 33 46C45 46 52 32 42 19Q42 25 38 26Q41 14 32 3Z" fill="var(--glyph-accent)" stroke="var(--glyph-cut)" stroke-width="4"/>
+    <path d="M33 27C32 34 26 35 27 40C28 47 39 47 39 39C39 35 36 32 33 27Z" fill="var(--glyph-cut)"/>
+    </g>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-wireless-ap" viewBox="0 0 64 64" data-ink-bounds="5.0625 3.625 53.875 54.875">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 43V48C6 62 58 62 58 48V43Z" fill="var(--glyph-ink)"/>
+    <path d="M6 43V48C6 62 58 62 58 48V43Z" fill="url(#device-gloss)" stroke="none"/>
+    <ellipse cx="32" cy="43" rx="26" ry="10" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="1.8"/>
+    <ellipse cx="32" cy="42" rx="17" ry="5" fill="none" stroke="var(--glyph-cut)" stroke-width="1.6"/>
+    <path d="M28 55H36" fill="none" stroke="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))" stroke-width="2.3"/>
+    <g transform="translate(0 -4)">
+    <path d="M12 19Q32 1 52 19 M20 27Q32 16.5 44 27" fill="none" stroke="var(--glyph-accent)" stroke-width="4.7"/>
+    <ellipse cx="32" cy="33" rx="3.4" ry="3.4" fill="var(--glyph-accent)"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="line-icon-wireless-ap" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(32 31.0625) scale(1.045238) translate(-32 -30.9062)">
+    <rect x="8" y="38" width="48" height="16" rx="8" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="4.5"/>
+    <path d="M27 46H37" fill="none" stroke="var(--glyph-accent)" stroke-width="3.8"/>
+    <g transform="translate(0 -2)">
+    <path d="M12 19Q32 1 52 19 M20 27Q32 16.5 44 27" fill="none" stroke="var(--glyph-accent)" stroke-width="4.8"/>
+    <ellipse cx="32" cy="33" rx="3.4" ry="3.4" fill="var(--glyph-accent)"/>
+    </g>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-server" viewBox="0 0 64 64" data-ink-bounds="7 6 50 53">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(0 32)">
+    <path d="M8 15L14 6H50L56 15Z" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))"/>
+    <path d="M8 15L14 6H50L56 15Z" fill="url(#device-gloss)" stroke="none"/>
+    <rect x="7" y="13" width="50" height="14" rx="3" fill="var(--glyph-ink)"/>
+    <rect x="7" y="13" width="50" height="14" rx="3" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M14 20H31" fill="none" stroke="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke-width="2.7"/>
+    <ellipse cx="48" cy="20" rx="2.5" ry="2.5" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+    <ellipse cx="40" cy="20" rx="1.6" ry="1.6" fill="var(--glyph-muted)"/>
+    </g>
+    <g transform="translate(0 16)">
+    <path d="M8 15L14 6H50L56 15Z" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))"/>
+    <path d="M8 15L14 6H50L56 15Z" fill="url(#device-gloss)" stroke="none"/>
+    <rect x="7" y="13" width="50" height="14" rx="3" fill="var(--glyph-ink)"/>
+    <rect x="7" y="13" width="50" height="14" rx="3" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M14 20H31" fill="none" stroke="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke-width="2.7"/>
+    <ellipse cx="48" cy="20" rx="2.5" ry="2.5" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+    <ellipse cx="40" cy="20" rx="1.6" ry="1.6" fill="var(--glyph-muted)"/>
+    </g>
+    <g transform="translate(0 0)">
+    <path d="M8 15L14 6H50L56 15Z" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))"/>
+    <path d="M8 15L14 6H50L56 15Z" fill="url(#device-gloss)" stroke="none"/>
+    <rect x="7" y="13" width="50" height="14" rx="3" fill="var(--glyph-ink)"/>
+    <rect x="7" y="13" width="50" height="14" rx="3" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M14 20H31" fill="none" stroke="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke-width="2.7"/>
+    <ellipse cx="48" cy="20" rx="2.5" ry="2.5" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+    <ellipse cx="40" cy="20" rx="1.6" ry="1.6" fill="var(--glyph-muted)"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="line-icon-server" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(32 32.5) scale(0.983759) translate(-32 -32)">
+    <g transform="translate(0 0)">
+    <rect x="9" y="7" width="46" height="14" rx="3.5" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.8"/>
+    <path d="M16 14H28" fill="none" stroke="var(--glyph-ink)" stroke-width="3.6"/>
+    <ellipse cx="46" cy="14" rx="2.8" ry="2.8" fill="var(--glyph-accent)"/>
+    </g>
+    <g transform="translate(0 18)">
+    <rect x="9" y="7" width="46" height="14" rx="3.5" fill="var(--glyph-cut)" stroke="var(--glyph-ink)" stroke-width="3.8"/>
+    <path d="M16 14H28" fill="none" stroke="var(--glyph-ink)" stroke-width="3.6"/>
+    <ellipse cx="46" cy="14" rx="2.8" ry="2.8" fill="var(--glyph-accent)"/>
+    </g>
+    <g transform="translate(0 36)">
+    <rect x="9" y="7" width="46" height="14" rx="3.5" fill="var(--glyph-cut)" stroke="var(--glyph-ink)" stroke-width="3.8"/>
+    <path d="M16 14H28" fill="none" stroke="var(--glyph-ink)" stroke-width="3.6"/>
+    <ellipse cx="46" cy="14" rx="2.8" ry="2.8" fill="var(--glyph-accent)"/>
+    </g>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-storage" viewBox="0 0 64 64" data-ink-bounds="9 5 46 56.125">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(0 30)">
+    <path d="M9 13V24A23 7.8 0 0 0 55 24V13Z" fill="var(--glyph-ink)" stroke="var(--glyph-cut)" stroke-width="1.4"/>
+    <ellipse cx="32" cy="13" rx="23" ry="8" fill="var(--glyph-muted)"/>
+    <ellipse cx="45" cy="25" rx="1.9" ry="1.9" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+    </g>
+    <g transform="translate(0 15)">
+    <path d="M9 13V24A23 7.8 0 0 0 55 24V13Z" fill="var(--glyph-ink)" stroke="var(--glyph-cut)" stroke-width="1.4"/>
+    <ellipse cx="32" cy="13" rx="23" ry="8" fill="var(--glyph-muted)"/>
+    <ellipse cx="45" cy="25" rx="1.9" ry="1.9" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+    </g>
+    <g transform="translate(0 0)">
+    <path d="M9 13V24A23 7.8 0 0 0 55 24V13Z" fill="var(--glyph-ink)" stroke="var(--glyph-cut)" stroke-width="1.4"/>
+    <ellipse cx="32" cy="13" rx="23" ry="8" fill="var(--glyph-accent)"/>
+    <ellipse cx="32" cy="13" rx="23" ry="8" fill="url(#device-gloss)" stroke="none"/>
+    <ellipse cx="45" cy="25" rx="1.9" ry="1.9" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="line-icon-storage" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(32 33.0625) scale(0.984649) translate(-32 -32.375)">
+    <path d="M10 15V49C10 62 54 62 54 49V15Z" fill="var(--glyph-cut)" stroke="var(--glyph-ink)" stroke-width="4.2"/>
+    <ellipse cx="32" cy="15" rx="22" ry="9" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="4.2"/>
+    <path d="M10 32C10 44 54 44 54 32" fill="none" stroke="var(--glyph-ink)" stroke-width="4"/>
+    <ellipse cx="44" cy="30" rx="2.6" ry="2.6" fill="var(--glyph-accent)"/>
+    <ellipse cx="44" cy="47" rx="2.6" ry="2.6" fill="var(--glyph-accent)"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-cloud" viewBox="0 0 64 64" data-ink-bounds="3.6875 6.125 57 45.875">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 52C.8 52-1.4 29 14.8 26C19 6 46 6 50 27C65 30 64 52 48 52Z" fill="color-mix(in srgb,var(--glyph-ink) 56%,var(--glyph-accent))"/>
+    <path d="M17 52C.8 52-1.4 29 14.8 26C19 6 46 6 50 27C65 30 64 52 48 52Z" fill="url(#device-gloss)" stroke="none"/>
+    <g transform="translate(0 -5)">
+    <path d="M17 52C.8 52-1.4 29 14.8 26C19 6 46 6 50 27C65 30 64 52 48 52Z" fill="var(--glyph-accent)"/>
+    <path d="M17 52C.8 52-1.4 29 14.8 26C19 6 46 6 50 27C65 30 64 52 48 52Z" fill="url(#device-gloss)" stroke="none"/>
+    </g>
+    <path d="M21 22Q24 14 33 14" fill="none" stroke="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke-width="3.2"/>
+  </g>
+</symbol>
+<symbol id="line-icon-cloud" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(32.1875 29.0625) scale(0.927772) translate(-32.1562 -31.5625)">
+    <path d="M17 52C.8 52-1.4 29 14.8 26C19 6 46 6 50 27C65 30 64 52 48 52Z" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="4.4"/>
+    <path d="M24 26Q26 20 33 20" fill="none" stroke="var(--glyph-accent)" stroke-width="4.4"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-internet" viewBox="0 0 64 64" data-ink-bounds="5.25 5.25 53.5 53.5">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="32" cy="32" rx="25" ry="25" fill="var(--glyph-accent)"/>
+    <ellipse cx="32" cy="32" rx="25" ry="25" fill="url(#device-gloss)" stroke="none"/>
+    <ellipse cx="32" cy="32" rx="12" ry="25" fill="none" stroke="var(--glyph-cut)" stroke-width="3.3"/>
+    <path d="M7 32H57M12 17Q32 23 52 17M12 47Q32 41 52 47" fill="none" stroke="var(--glyph-cut)" stroke-width="3.2"/>
+    <ellipse cx="32" cy="32" rx="25" ry="25" fill="none" stroke="var(--glyph-ink)" stroke-width="3.5"/>
+  </g>
+</symbol>
+<symbol id="line-icon-internet" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(32 32) scale(0.963964) translate(-32 -32)">
+    <ellipse cx="32" cy="32" rx="25.5" ry="25.5" fill="var(--glyph-cut)" stroke="var(--glyph-ink)" stroke-width="4.4"/>
+    <ellipse cx="32" cy="32" rx="11" ry="25" fill="none" stroke="var(--glyph-accent)" stroke-width="3.8"/>
+    <path d="M8 32H56" fill="none" stroke="var(--glyph-ink)" stroke-width="4"/>
+    <path d="M12 17Q32 24 52 17M12 47Q32 40 52 47" fill="none" stroke="var(--glyph-ink)" stroke-width="3.2"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-zero-trust-gateway" viewBox="0 0 64 64" data-ink-bounds="9 4 46 56">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 4Q43 11 55 13V29Q55 48 32 60Q9 48 9 29V13Q21 11 32 4Z" fill="var(--glyph-ink)"/>
+    <path d="M32 4Q43 11 55 13V29Q55 48 32 60Q9 48 9 29V13Q21 11 32 4Z" fill="url(#device-gloss)" stroke="none"/>
+    <g transform="translate(32 31) scale(.77) translate(-32 -31)">
+    <path d="M32 4Q43 11 55 13V29Q55 48 32 60Q9 48 9 29V13Q21 11 32 4Z" fill="var(--glyph-accent)"/>
+    <path d="M32 4Q43 11 55 13V29Q55 48 32 60Q9 48 9 29V13Q21 11 32 4Z" fill="url(#device-gloss)" stroke="none"/>
+    </g>
+    <ellipse cx="32" cy="27" rx="6" ry="6" fill="var(--glyph-cut)"/>
+    <path d="M30 29L27.5 42H36.5L34 29Z" fill="var(--glyph-cut)"/>
+  </g>
+</symbol>
+<symbol id="line-icon-zero-trust-gateway" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(32 32) scale(0.932362) translate(-32 -32.0312)">
+    <path d="M32 4Q43 11 55 13V29Q55 48 32 60Q9 48 9 29V13Q21 11 32 4Z" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="4"/>
+    <path d="M25 30V25A7 7 0 0 1 39 25V30" fill="none" stroke="var(--glyph-ink)" stroke-width="4"/>
+    <rect x="20" y="28" width="24" height="17" rx="4" fill="var(--glyph-accent)"/>
+    <path d="M32 35V38" fill="none" stroke="var(--glyph-cut)" stroke-width="3.6"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-ai-gpu-node" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="2.0625 11.0625 58.9375 42.875">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 13H8V52" fill="none" stroke="var(--glyph-ink)" stroke-width="3.8"/>
+    <rect x="11" y="46" width="32" height="6" rx="1" fill="var(--glyph-accent)"/>
+    <rect x="7" y="16" width="54" height="32" rx="4" fill="var(--glyph-ink)"/>
+    <rect x="7" y="16" width="54" height="32" rx="4" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M8 17H35L31 21H8Z M60 47H34L38 43H60Z" fill="var(--glyph-accent)"/>
+    <path d="M8 17H35L31 21H8Z M60 47H34L38 43H60Z" fill="url(#device-gloss)" stroke="none"/>
+    <g transform="translate(22 32) scale(1.15)">
+    <ellipse cx="0" cy="0" rx="10" ry="10" fill="var(--glyph-ink)"/>
+    <g transform="rotate(0)">
+    <path d="M-1-2Q-5-4-3-8Q0-9 2-8Q-1-6 1-2Z" fill="var(--glyph-cut)"/>
+    </g>
+    <g transform="rotate(60)">
+    <path d="M-1-2Q-5-4-3-8Q0-9 2-8Q-1-6 1-2Z" fill="var(--glyph-cut)"/>
+    </g>
+    <g transform="rotate(120)">
+    <path d="M-1-2Q-5-4-3-8Q0-9 2-8Q-1-6 1-2Z" fill="var(--glyph-cut)"/>
+    </g>
+    <g transform="rotate(180)">
+    <path d="M-1-2Q-5-4-3-8Q0-9 2-8Q-1-6 1-2Z" fill="var(--glyph-cut)"/>
+    </g>
+    <g transform="rotate(240)">
+    <path d="M-1-2Q-5-4-3-8Q0-9 2-8Q-1-6 1-2Z" fill="var(--glyph-cut)"/>
+    </g>
+    <g transform="rotate(300)">
+    <path d="M-1-2Q-5-4-3-8Q0-9 2-8Q-1-6 1-2Z" fill="var(--glyph-cut)"/>
+    </g>
+    <ellipse cx="0" cy="0" rx="2.6" ry="2.6" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+    </g>
+    <g transform="translate(46 32) scale(1.15)">
+    <ellipse cx="0" cy="0" rx="10" ry="10" fill="var(--glyph-ink)"/>
+    <g transform="rotate(0)">
+    <path d="M-1-2Q-5-4-3-8Q0-9 2-8Q-1-6 1-2Z" fill="var(--glyph-cut)"/>
+    </g>
+    <g transform="rotate(60)">
+    <path d="M-1-2Q-5-4-3-8Q0-9 2-8Q-1-6 1-2Z" fill="var(--glyph-cut)"/>
+    </g>
+    <g transform="rotate(120)">
+    <path d="M-1-2Q-5-4-3-8Q0-9 2-8Q-1-6 1-2Z" fill="var(--glyph-cut)"/>
+    </g>
+    <g transform="rotate(180)">
+    <path d="M-1-2Q-5-4-3-8Q0-9 2-8Q-1-6 1-2Z" fill="var(--glyph-cut)"/>
+    </g>
+    <g transform="rotate(240)">
+    <path d="M-1-2Q-5-4-3-8Q0-9 2-8Q-1-6 1-2Z" fill="var(--glyph-cut)"/>
+    </g>
+    <g transform="rotate(300)">
+    <path d="M-1-2Q-5-4-3-8Q0-9 2-8Q-1-6 1-2Z" fill="var(--glyph-cut)"/>
+    </g>
+    <ellipse cx="0" cy="0" rx="2.6" ry="2.6" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="line-icon-ai-gpu-node" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(31.5312 32.5) scale(0.998941) translate(-31.5 -32.9062)">
+    <path d="M4 13H8V51" fill="none" stroke="var(--glyph-ink)" stroke-width="4"/>
+    <rect x="8" y="17" width="51" height="30" rx="4" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="4"/>
+    <g transform="translate(22 32)">
+    <ellipse cx="0" cy="0" rx="9.4" ry="9.4" fill="var(--glyph-accent)"/>
+    <g transform="rotate(0)">
+    <path d="M0-1Q-5-5-2-7L2-7Q0-5 1-1Z" fill="var(--glyph-cut)"/>
+    </g>
+    <g transform="rotate(72)">
+    <path d="M0-1Q-5-5-2-7L2-7Q0-5 1-1Z" fill="var(--glyph-cut)"/>
+    </g>
+    <g transform="rotate(144)">
+    <path d="M0-1Q-5-5-2-7L2-7Q0-5 1-1Z" fill="var(--glyph-cut)"/>
+    </g>
+    <g transform="rotate(216)">
+    <path d="M0-1Q-5-5-2-7L2-7Q0-5 1-1Z" fill="var(--glyph-cut)"/>
+    </g>
+    <g transform="rotate(288)">
+    <path d="M0-1Q-5-5-2-7L2-7Q0-5 1-1Z" fill="var(--glyph-cut)"/>
+    </g>
+    <ellipse cx="0" cy="0" rx="2.2" ry="2.2" fill="var(--glyph-cut)"/>
+    </g>
+    <g transform="translate(45 32)">
+    <ellipse cx="0" cy="0" rx="9.4" ry="9.4" fill="var(--glyph-accent)"/>
+    <g transform="rotate(0)">
+    <path d="M0-1Q-5-5-2-7L2-7Q0-5 1-1Z" fill="var(--glyph-cut)"/>
+    </g>
+    <g transform="rotate(72)">
+    <path d="M0-1Q-5-5-2-7L2-7Q0-5 1-1Z" fill="var(--glyph-cut)"/>
+    </g>
+    <g transform="rotate(144)">
+    <path d="M0-1Q-5-5-2-7L2-7Q0-5 1-1Z" fill="var(--glyph-cut)"/>
+    </g>
+    <g transform="rotate(216)">
+    <path d="M0-1Q-5-5-2-7L2-7Q0-5 1-1Z" fill="var(--glyph-cut)"/>
+    </g>
+    <g transform="rotate(288)">
+    <path d="M0-1Q-5-5-2-7L2-7Q0-5 1-1Z" fill="var(--glyph-cut)"/>
+    </g>
+    <ellipse cx="0" cy="0" rx="2.2" ry="2.2" fill="var(--glyph-cut)"/>
+    </g>
+    <path d="M17 53H33M40 53H44" fill="none" stroke="var(--glyph-accent)" stroke-width="3.6"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-virtual-switch" viewBox="0 0 64 64" data-ink-bounds="4.3125 6.3125 53.6875 47.6875">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="6" y="8" width="42" height="28" rx="5" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-accent)" stroke-width="3.3"/>
+    <path d="M34 19H15L21 14" fill="none" stroke="var(--glyph-accent)" stroke-width="4"/>
+    <rect x="15" y="26" width="43" height="28" rx="4" fill="var(--glyph-ink)"/>
+    <rect x="15" y="26" width="43" height="28" rx="4" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M23 37H50L44 32" fill="none" stroke="var(--glyph-cut)" stroke-width="3.8"/>
+    <ellipse cx="25" cy="46" rx="2.2" ry="2.2" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+    <ellipse cx="36" cy="46" rx="2.2" ry="2.2" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+    <ellipse cx="47" cy="46" rx="2.2" ry="2.2" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+  </g>
+</symbol>
+<symbol id="line-icon-virtual-switch" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(31.1562 30.1562) scale(0.966254) translate(-32.0938 -31.0938)">
+    <rect x="6" y="8" width="42" height="28" rx="5" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-accent)" stroke-width="3.3"/>
+    <path d="M34 19H15L21 14" fill="none" stroke="var(--glyph-accent)" stroke-width="4"/>
+    <rect x="15" y="26" width="43" height="28" rx="4" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <path d="M23 37H50L44 32" fill="none" stroke="var(--glyph-ink)" stroke-width="3.8"/>
+    <ellipse cx="25" cy="46" rx="2.2" ry="2.2" fill="var(--glyph-accent)"/>
+    <ellipse cx="36" cy="46" rx="2.2" ry="2.2" fill="var(--glyph-accent)"/>
+    <ellipse cx="47" cy="46" rx="2.2" ry="2.2" fill="var(--glyph-accent)"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-virtual-machine" viewBox="0 0 64 64" data-ink-bounds="4.25 5.25 53.75 51.75">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="6" y="7" width="42" height="34" rx="5" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-accent)" stroke-width="3.4"/>
+    <path d="M7 17H45" fill="none" stroke="var(--glyph-accent)" stroke-width="3"/>
+    <rect x="17" y="23" width="41" height="34" rx="4" fill="var(--glyph-ink)"/>
+    <rect x="17" y="23" width="41" height="34" rx="4" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M31 34L25 40L31 46M44 34L50 40L44 46" fill="none" stroke="var(--glyph-cut)" stroke-width="3.8"/>
+    <ellipse cx="37" cy="40" rx="2.6" ry="2.6" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+  </g>
+</symbol>
+<symbol id="line-icon-virtual-machine" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(31.125 31.125) scale(0.966292) translate(-32.0625 -32.0625)">
+    <rect x="6" y="7" width="42" height="34" rx="5" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-accent)" stroke-width="3.4"/>
+    <path d="M7 17H45" fill="none" stroke="var(--glyph-accent)" stroke-width="3"/>
+    <rect x="17" y="23" width="41" height="34" rx="4" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <path d="M31 34L25 40L31 46M44 34L50 40L44 46" fill="none" stroke="var(--glyph-ink)" stroke-width="3.8"/>
+    <ellipse cx="37" cy="40" rx="2.6" ry="2.6" fill="var(--glyph-accent)"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-kubernetes" viewBox="0 0 64 64" data-ink-bounds="4 4 56 54">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 4L54 15L60 38L44 58H20L4 38L10 15Z" fill="var(--glyph-ink)"/>
+    <path d="M32 4L54 15L60 38L44 58H20L4 38L10 15Z" fill="url(#device-gloss)" stroke="none"/>
+    <ellipse cx="32" cy="32" rx="14" ry="14" fill="none" stroke="var(--glyph-cut)" stroke-width="3.4"/>
+    <g transform="rotate(0 32 32)">
+    <path d="M32 12V28" fill="none" stroke="var(--glyph-cut)" stroke-width="3.4"/>
+    </g>
+    <g transform="rotate(51.42857142857143 32 32)">
+    <path d="M32 12V28" fill="none" stroke="var(--glyph-cut)" stroke-width="3.4"/>
+    </g>
+    <g transform="rotate(102.85714285714286 32 32)">
+    <path d="M32 12V28" fill="none" stroke="var(--glyph-cut)" stroke-width="3.4"/>
+    </g>
+    <g transform="rotate(154.28571428571428 32 32)">
+    <path d="M32 12V28" fill="none" stroke="var(--glyph-cut)" stroke-width="3.4"/>
+    </g>
+    <g transform="rotate(205.71428571428572 32 32)">
+    <path d="M32 12V28" fill="none" stroke="var(--glyph-cut)" stroke-width="3.4"/>
+    </g>
+    <g transform="rotate(257.14285714285717 32 32)">
+    <path d="M32 12V28" fill="none" stroke="var(--glyph-cut)" stroke-width="3.4"/>
+    </g>
+    <g transform="rotate(308.57142857142856 32 32)">
+    <path d="M32 12V28" fill="none" stroke="var(--glyph-cut)" stroke-width="3.4"/>
+    </g>
+    <ellipse cx="32" cy="32" rx="5" ry="5" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+  </g>
+</symbol>
+<symbol id="line-icon-kubernetes" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(32 31) scale(0.937238) translate(-32 -31)">
+    <path d="M32 4L54 15L60 38L44 58H20L4 38L10 15Z" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <ellipse cx="32" cy="32" rx="14" ry="14" fill="none" stroke="var(--glyph-ink)" stroke-width="3.4"/>
+    <g transform="rotate(0 32 32)">
+    <path d="M32 12V28" fill="none" stroke="var(--glyph-ink)" stroke-width="3.4"/>
+    </g>
+    <g transform="rotate(51.42857142857143 32 32)">
+    <path d="M32 12V28" fill="none" stroke="var(--glyph-ink)" stroke-width="3.4"/>
+    </g>
+    <g transform="rotate(102.85714285714286 32 32)">
+    <path d="M32 12V28" fill="none" stroke="var(--glyph-ink)" stroke-width="3.4"/>
+    </g>
+    <g transform="rotate(154.28571428571428 32 32)">
+    <path d="M32 12V28" fill="none" stroke="var(--glyph-ink)" stroke-width="3.4"/>
+    </g>
+    <g transform="rotate(205.71428571428572 32 32)">
+    <path d="M32 12V28" fill="none" stroke="var(--glyph-ink)" stroke-width="3.4"/>
+    </g>
+    <g transform="rotate(257.14285714285717 32 32)">
+    <path d="M32 12V28" fill="none" stroke="var(--glyph-ink)" stroke-width="3.4"/>
+    </g>
+    <g transform="rotate(308.57142857142856 32 32)">
+    <path d="M32 12V28" fill="none" stroke="var(--glyph-ink)" stroke-width="3.4"/>
+    </g>
+    <ellipse cx="32" cy="32" rx="5" ry="5" fill="var(--glyph-accent)"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-rack" viewBox="0 0 64 64" data-ink-bounds="13 3 38 57.8125">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 9l5-6h28l5 6Z" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))"/>
+    <path d="M13 9l5-6h28l5 6Z" fill="url(#device-gloss)" stroke="none"/>
+    <rect x="13" y="7" width="38" height="50" rx="3" fill="var(--glyph-ink)"/>
+    <rect x="13" y="7" width="38" height="50" rx="3" fill="url(#device-gloss)" stroke="none"/>
+    <g transform="translate(0 0)">
+    <path d="M20 16H33" fill="none" stroke="var(--glyph-cut)" stroke-width="3.5"/>
+    <ellipse cx="43" cy="16" rx="2.3" ry="2.3" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+    </g>
+    <g transform="translate(0 11)">
+    <path d="M20 16H33" fill="none" stroke="var(--glyph-cut)" stroke-width="3.5"/>
+    <ellipse cx="43" cy="16" rx="2.3" ry="2.3" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+    </g>
+    <g transform="translate(0 22)">
+    <path d="M20 16H33" fill="none" stroke="var(--glyph-cut)" stroke-width="3.5"/>
+    <ellipse cx="43" cy="16" rx="2.3" ry="2.3" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+    </g>
+    <g transform="translate(0 33)">
+    <path d="M20 16H33" fill="none" stroke="var(--glyph-cut)" stroke-width="3.5"/>
+    <ellipse cx="43" cy="16" rx="2.3" ry="2.3" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+    </g>
+    <path d="M18 59H22M42 59H46" fill="none" stroke="var(--glyph-ink)" stroke-width="3.6"/>
+  </g>
+</symbol>
+<symbol id="line-icon-rack" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(32 31.9062) scale(1.038159) translate(-32 -32.9688)">
+    <rect x="13" y="7" width="38" height="50" rx="3" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <g transform="translate(0 0)">
+    <path d="M20 16H33" fill="none" stroke="var(--glyph-ink)" stroke-width="3.5"/>
+    <ellipse cx="43" cy="16" rx="2.3" ry="2.3" fill="var(--glyph-accent)"/>
+    </g>
+    <g transform="translate(0 11)">
+    <path d="M20 16H33" fill="none" stroke="var(--glyph-ink)" stroke-width="3.5"/>
+    <ellipse cx="43" cy="16" rx="2.3" ry="2.3" fill="var(--glyph-accent)"/>
+    </g>
+    <g transform="translate(0 22)">
+    <path d="M20 16H33" fill="none" stroke="var(--glyph-ink)" stroke-width="3.5"/>
+    <ellipse cx="43" cy="16" rx="2.3" ry="2.3" fill="var(--glyph-accent)"/>
+    </g>
+    <g transform="translate(0 33)">
+    <path d="M20 16H33" fill="none" stroke="var(--glyph-ink)" stroke-width="3.5"/>
+    <ellipse cx="43" cy="16" rx="2.3" ry="2.3" fill="var(--glyph-accent)"/>
+    </g>
+    <path d="M18 59H22M42 59H46" fill="none" stroke="var(--glyph-ink)" stroke-width="3.6"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-ups" viewBox="0 0 64 64" data-ink-bounds="13 3 38 55">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 9l5-6h28l5 6Z" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))"/>
+    <path d="M13 9l5-6h28l5 6Z" fill="url(#device-gloss)" stroke="none"/>
+    <rect x="13" y="7" width="38" height="51" rx="5" fill="var(--glyph-ink)"/>
+    <rect x="13" y="7" width="38" height="51" rx="5" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M21 15H34" fill="none" stroke="var(--glyph-cut)" stroke-width="3.8"/>
+    <ellipse cx="43" cy="15" rx="2.6" ry="2.6" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+    <path d="M35 21L21 39H30L28 53L44 33H35Z" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+  </g>
+</symbol>
+<symbol id="line-icon-ups" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(32 30.5) scale(1.004566) translate(-32 -32.5)">
+    <rect x="13" y="7" width="38" height="51" rx="5" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <path d="M21 15H34" fill="none" stroke="var(--glyph-ink)" stroke-width="3.8"/>
+    <ellipse cx="43" cy="15" rx="2.6" ry="2.6" fill="var(--glyph-accent)"/>
+    <path d="M35 21L21 39H30L28 53L44 33H35Z" fill="var(--glyph-accent)"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-laptop" viewBox="0 0 64 64" data-ink-bounds="4 10 56 45">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="10" y="10" width="44" height="34" rx="4" fill="var(--glyph-ink)"/>
+    <rect x="10" y="10" width="44" height="34" rx="4" fill="url(#device-gloss)" stroke="none"/>
+    <rect x="15" y="15" width="34" height="24" rx="2" fill="var(--glyph-accent)"/>
+    <rect x="15" y="15" width="34" height="24" rx="2" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M10 44H54L60 52Q60 55 55 55H9Q4 55 4 52Z" fill="var(--glyph-ink)"/>
+    <path d="M10 44H54L60 52Q60 55 55 55H9Q4 55 4 52Z" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M27 49H37" fill="none" stroke="var(--glyph-cut)" stroke-width="2.7"/>
+    <path d="M18 25L24 19" fill="none" stroke="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke-width="2.6"/>
+  </g>
+</symbol>
+<symbol id="line-icon-laptop" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(32 32.5) scale(0.937238) translate(-32 -32.5)">
+    <rect x="10" y="10" width="44" height="34" rx="4" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <rect x="15" y="15" width="34" height="24" rx="2" fill="var(--glyph-cut)"/>
+    <path d="M10 44H54L60 52Q60 55 55 55H9Q4 55 4 52Z" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <path d="M27 49H37" fill="none" stroke="var(--glyph-ink)" stroke-width="2.7"/>
+    <path d="M18 25L24 19" fill="none" stroke="var(--glyph-accent)" stroke-width="2.6"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-nvlink-switch" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="5 10 54 41">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 16l5-6h44l5 6Z" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))"/>
+    <path d="M5 16l5-6h44l5 6Z" fill="url(#device-gloss)" stroke="none"/>
+    <rect x="5" y="15" width="54" height="36" rx="4" fill="var(--glyph-ink)"/>
+    <rect x="5" y="15" width="54" height="36" rx="4" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M14 25H22L29 39H36L43 25H50M14 39H21L28 25H35L42 39H50" fill="none" stroke="var(--glyph-cut)" stroke-width="3.3"/>
+    <ellipse cx="14" cy="25" rx="2.6" ry="2.6" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+    <ellipse cx="14" cy="39" rx="2.6" ry="2.6" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+    <ellipse cx="50" cy="25" rx="2.6" ry="2.6" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+    <ellipse cx="50" cy="39" rx="2.6" ry="2.6" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+  </g>
+</symbol>
+<symbol id="line-icon-nvlink-switch" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(32 30.5) scale(0.935065) translate(-32 -33)">
+    <rect x="5" y="15" width="54" height="36" rx="4" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <path d="M14 25H22L29 39H36L43 25H50M14 39H21L28 25H35L42 39H50" fill="none" stroke="var(--glyph-ink)" stroke-width="3.3"/>
+    <ellipse cx="14" cy="25" rx="2.6" ry="2.6" fill="var(--glyph-accent)"/>
+    <ellipse cx="14" cy="39" rx="2.6" ry="2.6" fill="var(--glyph-accent)"/>
+    <ellipse cx="50" cy="25" rx="2.6" ry="2.6" fill="var(--glyph-accent)"/>
+    <ellipse cx="50" cy="39" rx="2.6" ry="2.6" fill="var(--glyph-accent)"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-dpu-supernic" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="2.0625 7.0625 55.9375 49.875">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 9H8V55" fill="none" stroke="var(--glyph-ink)" stroke-width="3.8"/>
+    <rect x="9" y="14" width="49" height="32" rx="4" fill="var(--glyph-ink)"/>
+    <rect x="9" y="14" width="49" height="32" rx="4" fill="url(#device-gloss)" stroke="none"/>
+    <rect x="15" y="21" width="17" height="17" rx="2" fill="var(--glyph-accent)"/>
+    <rect x="15" y="21" width="17" height="17" rx="2" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M39 24H50M39 35H50M20 26V33H27" fill="none" stroke="var(--glyph-cut)" stroke-width="3"/>
+    <path d="M17 52H34M42 52H49" fill="none" stroke="var(--glyph-accent)" stroke-width="4"/>
+  </g>
+</symbol>
+<symbol id="line-icon-dpu-supernic" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(30.0312 32) scale(0.967568) translate(-30.9688 -32)">
+    <path d="M4 9H8V55" fill="none" stroke="var(--glyph-ink)" stroke-width="3.8"/>
+    <rect x="9" y="14" width="49" height="32" rx="4" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <rect x="15" y="21" width="17" height="17" rx="2" fill="var(--glyph-accent)"/>
+    <path d="M39 24H50M39 35H50M20 26V33H27" fill="none" stroke="var(--glyph-ink)" stroke-width="3"/>
+    <path d="M17 52H34M42 52H49" fill="none" stroke="var(--glyph-accent)" stroke-width="4"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-ai-pod-cluster" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="5 3.6875 54 53.375">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 30L28 19H40L52 30M24 49H39" fill="none" stroke="var(--glyph-ink)" stroke-width="3.4"/>
+    <g transform="translate(32 16) scale(0.77)">
+    <path d="M0-16L15-8V9L0 17L-15 9V-8Z" fill="var(--glyph-ink)"/>
+    <path d="M0-16L15-8V9L0 17L-15 9V-8Z" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M0-16L15-8L0 0L-15-8Z" fill="var(--glyph-accent)"/>
+    <path d="M0-16L15-8L0 0L-15-8Z" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M-14-7L0 1L14-7M0 1V16" fill="none" stroke="var(--glyph-cut)" stroke-width="2.6"/>
+    </g>
+    <g transform="translate(17 44) scale(0.8)">
+    <path d="M0-16L15-8V9L0 17L-15 9V-8Z" fill="var(--glyph-ink)"/>
+    <path d="M0-16L15-8V9L0 17L-15 9V-8Z" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M0-16L15-8L0 0L-15-8Z" fill="var(--glyph-accent)"/>
+    <path d="M0-16L15-8L0 0L-15-8Z" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M-14-7L0 1L14-7M0 1V16" fill="none" stroke="var(--glyph-cut)" stroke-width="2.6"/>
+    </g>
+    <g transform="translate(47 44) scale(0.8)">
+    <path d="M0-16L15-8V9L0 17L-15 9V-8Z" fill="var(--glyph-ink)"/>
+    <path d="M0-16L15-8V9L0 17L-15 9V-8Z" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M0-16L15-8L0 0L-15-8Z" fill="var(--glyph-accent)"/>
+    <path d="M0-16L15-8L0 0L-15-8Z" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M-14-7L0 1L14-7M0 1V16" fill="none" stroke="var(--glyph-cut)" stroke-width="2.6"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="line-icon-ai-pod-cluster" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(32 30.375) scale(0.947368) translate(-32 -30.6875)">
+    <path d="M12 30L28 19H40L52 30M24 49H39" fill="none" stroke="var(--glyph-ink)" stroke-width="3.4"/>
+    <g transform="translate(32 16) scale(0.77)">
+    <path d="M0-16L15-8V9L0 17L-15 9V-8Z" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <path d="M0-16L15-8L0 0L-15-8Z" fill="var(--glyph-accent)"/>
+    <path d="M-14-7L0 1L14-7M0 1V16" fill="none" stroke="var(--glyph-ink)" stroke-width="2.6"/>
+    </g>
+    <g transform="translate(17 44) scale(0.8)">
+    <path d="M0-16L15-8V9L0 17L-15 9V-8Z" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <path d="M0-16L15-8L0 0L-15-8Z" fill="var(--glyph-accent)"/>
+    <path d="M-14-7L0 1L14-7M0 1V16" fill="none" stroke="var(--glyph-ink)" stroke-width="2.6"/>
+    </g>
+    <g transform="translate(47 44) scale(0.8)">
+    <path d="M0-16L15-8V9L0 17L-15 9V-8Z" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <path d="M0-16L15-8L0 0L-15-8Z" fill="var(--glyph-accent)"/>
+    <path d="M-14-7L0 1L14-7M0 1V16" fill="none" stroke="var(--glyph-ink)" stroke-width="2.6"/>
+    </g>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-ocs-optical-switch" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="5 12 54 40">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="12" width="54" height="40" rx="4" fill="var(--glyph-ink)"/>
+    <rect x="5" y="12" width="54" height="40" rx="4" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M12 23H21L43 41H52M12 41H21L43 23H52" fill="none" stroke="var(--glyph-cut)" stroke-width="3.4"/>
+    <path d="M23 41L41 23" fill="none" stroke="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))" stroke-width="5.5"/>
+    <ellipse cx="12" cy="23" rx="2.6" ry="2.6" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+    <ellipse cx="12" cy="41" rx="2.6" ry="2.6" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+    <ellipse cx="52" cy="23" rx="2.6" ry="2.6" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+    <ellipse cx="52" cy="41" rx="2.6" ry="2.6" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+  </g>
+</symbol>
+<symbol id="line-icon-ocs-optical-switch" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(32 32) scale(0.935065) translate(-32 -32)">
+    <rect x="5" y="12" width="54" height="40" rx="4" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <path d="M12 23H21L43 41H52M12 41H21L43 23H52" fill="none" stroke="var(--glyph-ink)" stroke-width="3.4"/>
+    <path d="M23 41L41 23" fill="none" stroke="var(--glyph-accent)" stroke-width="5.5"/>
+    <ellipse cx="12" cy="23" rx="2.6" ry="2.6" fill="var(--glyph-accent)"/>
+    <ellipse cx="12" cy="41" rx="2.6" ry="2.6" fill="var(--glyph-accent)"/>
+    <ellipse cx="52" cy="23" rx="2.6" ry="2.6" fill="var(--glyph-accent)"/>
+    <ellipse cx="52" cy="41" rx="2.6" ry="2.6" fill="var(--glyph-accent)"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-dwdm-roadm" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="3.0625 9 57.9375 46">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 32H18" fill="none" stroke="var(--glyph-ink)" stroke-width="3.8"/>
+    <path d="M40 22L58 11M42 32H59M40 42L58 53" fill="none" stroke="var(--glyph-accent)" stroke-width="4"/>
+    <path d="M17 9L47 32L17 55Z" fill="var(--glyph-ink)"/>
+    <path d="M17 9L47 32L17 55Z" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M24 24V40L35 32Z" fill="none" stroke="var(--glyph-cut)" stroke-width="2.8"/>
+  </g>
+</symbol>
+<symbol id="line-icon-dwdm-roadm" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(32.0312 32) scale(1.000000) translate(-32.0312 -32)">
+    <path d="M5 32H18" fill="none" stroke="var(--glyph-ink)" stroke-width="3.8"/>
+    <path d="M40 22L58 11M42 32H59M40 42L58 53" fill="none" stroke="var(--glyph-accent)" stroke-width="4"/>
+    <path d="M17 9L47 32L17 55Z" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <path d="M24 24V40L35 32Z" fill="none" stroke="var(--glyph-ink)" stroke-width="2.8"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-sase-pop" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="4.5 6.625 54.75 50.1875">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(1 -4) scale(.96)">
+    <path d="M17 52C.8 52-1.4 29 14.8 26C19 6 46 6 50 27C65 30 64 52 48 52Z" fill="var(--glyph-ink)"/>
+    <path d="M17 52C.8 52-1.4 29 14.8 26C19 6 46 6 50 27C65 30 64 52 48 52Z" fill="url(#device-gloss)" stroke="none"/>
+    </g>
+    <ellipse cx="32" cy="43" rx="15" ry="15" fill="var(--glyph-accent)" stroke="var(--glyph-cut)" stroke-width="2.4"/>
+    <g transform="translate(32 43)">
+    <path d="M-8 0L-2 6L8-6" fill="none" stroke="var(--glyph-cut)" stroke-width="3.2"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="line-icon-sase-pop" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(31.875 31.7188) scale(0.939914) translate(-31.875 -30.8438)">
+    <g transform="translate(1 -4) scale(.96)">
+    <path d="M17 52C.8 52-1.4 29 14.8 26C19 6 46 6 50 27C65 30 64 52 48 52Z" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    </g>
+    <ellipse cx="32" cy="43" rx="15" ry="15" fill="var(--glyph-accent)" stroke="var(--glyph-cut)" stroke-width="2.4"/>
+    <g transform="translate(32 43)">
+    <path d="M-8 0L-2 6L8-6" fill="none" stroke="var(--glyph-cut)" stroke-width="3.2"/>
+    </g>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-ztna-broker" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="1.375 12 61.25 40">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 32H59" fill="none" stroke="var(--glyph-ink)" stroke-width="3.8"/>
+    <ellipse cx="32" cy="32" rx="20" ry="20" fill="var(--glyph-ink)"/>
+    <ellipse cx="32" cy="32" rx="20" ry="20" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M26 32V28A6 6 0 0 1 38 28V32" fill="none" stroke="var(--glyph-cut)" stroke-width="3.8"/>
+    <rect x="22" y="31" width="20" height="12" rx="3" fill="var(--glyph-accent)"/>
+    <ellipse cx="5" cy="32" rx="3.6" ry="3.6" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+    <ellipse cx="59" cy="32" rx="3.6" ry="3.6" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+  </g>
+</symbol>
+<symbol id="line-icon-ztna-broker" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(32 32) scale(1.000000) translate(-32 -32)">
+    <path d="M5 32H59" fill="none" stroke="var(--glyph-ink)" stroke-width="3.8"/>
+    <ellipse cx="32" cy="32" rx="20" ry="20" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <path d="M26 32V28A6 6 0 0 1 38 28V32" fill="none" stroke="var(--glyph-ink)" stroke-width="3.8"/>
+    <rect x="22" y="31" width="20" height="12" rx="3" fill="var(--glyph-accent)"/>
+    <ellipse cx="5" cy="32" rx="3.6" ry="3.6" fill="var(--glyph-accent)"/>
+    <ellipse cx="59" cy="32" rx="3.6" ry="3.6" fill="var(--glyph-accent)"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-app-connector" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="6 7 51 48">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="6" y="7" width="37" height="33" rx="4" fill="var(--glyph-ink)"/>
+    <rect x="6" y="7" width="37" height="33" rx="4" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M7 17H42" fill="none" stroke="var(--glyph-cut)" stroke-width="3"/>
+    <ellipse cx="14" cy="12" rx="1.9" ry="1.9" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+    <path d="M35 53H24Q16 53 16 44" fill="none" stroke="var(--glyph-accent)" stroke-width="4"/>
+    <path d="M39 30V22M51 30V22" fill="none" stroke="var(--glyph-accent)" stroke-width="3.6"/>
+    <path d="M33 30H57V37Q57 47 45 47Q33 47 33 37Z" fill="var(--glyph-ink)"/>
+    <path d="M33 30H57V37Q57 47 45 47Q33 47 33 37Z" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M45 48V53H35" fill="none" stroke="var(--glyph-accent)" stroke-width="4"/>
+  </g>
+</symbol>
+<symbol id="line-icon-app-connector" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(31.5 31) scale(0.931507) translate(-31.5 -30.0625)">
+    <rect x="6" y="7" width="37" height="33" rx="4" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <path d="M7 17H42" fill="none" stroke="var(--glyph-ink)" stroke-width="3"/>
+    <ellipse cx="14" cy="12" rx="1.9" ry="1.9" fill="var(--glyph-accent)"/>
+    <path d="M35 53H24Q16 53 16 44" fill="none" stroke="var(--glyph-accent)" stroke-width="4"/>
+    <path d="M39 30V22M51 30V22" fill="none" stroke="var(--glyph-accent)" stroke-width="3.6"/>
+    <path d="M33 30H57V37Q57 47 45 47Q33 47 33 37Z" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <path d="M45 48V53H35" fill="none" stroke="var(--glyph-accent)" stroke-width="4"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-derp-relay" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="4 5 56 47">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 43L32 16L56 43" fill="none" stroke="var(--glyph-ink)" stroke-width="3.8"/>
+    <path d="M14 48H50L44 42" fill="none" stroke="var(--glyph-accent)" stroke-width="4"/>
+    <ellipse cx="32" cy="17" rx="12" ry="12" fill="var(--glyph-ink)"/>
+    <ellipse cx="32" cy="17" rx="12" ry="12" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M26 17H38L34 13" fill="none" stroke="var(--glyph-cut)" stroke-width="2.8"/>
+    <ellipse cx="10" cy="46" rx="6" ry="6" fill="var(--glyph-ink)"/>
+    <ellipse cx="10" cy="46" rx="6" ry="6" fill="url(#device-gloss)" stroke="none"/>
+    <ellipse cx="54" cy="46" rx="6" ry="6" fill="var(--glyph-ink)"/>
+    <ellipse cx="54" cy="46" rx="6" ry="6" fill="url(#device-gloss)" stroke="none"/>
+  </g>
+</symbol>
+<symbol id="line-icon-derp-relay" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(32 28.5) scale(0.937238) translate(-32 -28.5)">
+    <path d="M8 43L32 16L56 43" fill="none" stroke="var(--glyph-ink)" stroke-width="3.8"/>
+    <path d="M14 48H50L44 42" fill="none" stroke="var(--glyph-accent)" stroke-width="4"/>
+    <ellipse cx="32" cy="17" rx="12" ry="12" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <path d="M26 17H38L34 13" fill="none" stroke="var(--glyph-ink)" stroke-width="2.8"/>
+    <ellipse cx="10" cy="46" rx="6" ry="6" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <ellipse cx="54" cy="46" rx="6" ry="6" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-waf-api-gw" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="9 4 46 56">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 4Q43 11 55 13V29Q55 48 32 60Q9 48 9 29V13Q21 11 32 4Z" fill="var(--glyph-ink)"/>
+    <path d="M32 4Q43 11 55 13V29Q55 48 32 60Q9 48 9 29V13Q21 11 32 4Z" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M23 24L16 31L23 38M41 24L48 31L41 38" fill="none" stroke="var(--glyph-cut)" stroke-width="3.5"/>
+    <path d="M35 21L29 41" fill="none" stroke="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))" stroke-width="4"/>
+  </g>
+</symbol>
+<symbol id="line-icon-waf-api-gw" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(32 32) scale(0.937238) translate(-32 -32)">
+    <path d="M32 4Q43 11 55 13V29Q55 48 32 60Q9 48 9 29V13Q21 11 32 4Z" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <path d="M23 24L16 31L23 38M41 24L48 31L41 38" fill="none" stroke="var(--glyph-ink)" stroke-width="3.5"/>
+    <path d="M35 21L29 41" fill="none" stroke="var(--glyph-accent)" stroke-width="4"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-k8s-cluster" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="8.3125 3.3125 47.375 50.8125">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 13L32 5L54 17V44L45 50M19 50L10 44V17Z" fill="none" stroke="var(--glyph-accent)" stroke-width="3.3"/>
+    <g transform="translate(32 20) scale(0.68)">
+    <path d="M0-16L15-8V9L0 17L-15 9V-8Z" fill="var(--glyph-ink)"/>
+    <path d="M0-16L15-8V9L0 17L-15 9V-8Z" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M0-16L15-8L0 0L-15-8Z" fill="var(--glyph-accent)"/>
+    <path d="M0-16L15-8L0 0L-15-8Z" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M-14-7L0 1L14-7M0 1V16" fill="none" stroke="var(--glyph-cut)" stroke-width="2.6"/>
+    </g>
+    <g transform="translate(20 43) scale(0.68)">
+    <path d="M0-16L15-8V9L0 17L-15 9V-8Z" fill="var(--glyph-ink)"/>
+    <path d="M0-16L15-8V9L0 17L-15 9V-8Z" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M0-16L15-8L0 0L-15-8Z" fill="var(--glyph-accent)"/>
+    <path d="M0-16L15-8L0 0L-15-8Z" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M-14-7L0 1L14-7M0 1V16" fill="none" stroke="var(--glyph-cut)" stroke-width="2.6"/>
+    </g>
+    <g transform="translate(44 43) scale(0.68)">
+    <path d="M0-16L15-8V9L0 17L-15 9V-8Z" fill="var(--glyph-ink)"/>
+    <path d="M0-16L15-8V9L0 17L-15 9V-8Z" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M0-16L15-8L0 0L-15-8Z" fill="var(--glyph-accent)"/>
+    <path d="M0-16L15-8L0 0L-15-8Z" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M-14-7L0 1L14-7M0 1V16" fill="none" stroke="var(--glyph-cut)" stroke-width="2.6"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="line-icon-k8s-cluster" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(32 28.7188) scale(0.966706) translate(-32 -29.5938)">
+    <path d="M17 13L32 5L54 17V44L45 50M19 50L10 44V17Z" fill="none" stroke="var(--glyph-accent)" stroke-width="3.3"/>
+    <g transform="translate(32 20) scale(0.68)">
+    <path d="M0-16L15-8V9L0 17L-15 9V-8Z" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <path d="M0-16L15-8L0 0L-15-8Z" fill="var(--glyph-accent)"/>
+    <path d="M-14-7L0 1L14-7M0 1V16" fill="none" stroke="var(--glyph-ink)" stroke-width="2.6"/>
+    </g>
+    <g transform="translate(20 43) scale(0.68)">
+    <path d="M0-16L15-8V9L0 17L-15 9V-8Z" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <path d="M0-16L15-8L0 0L-15-8Z" fill="var(--glyph-accent)"/>
+    <path d="M-14-7L0 1L14-7M0 1V16" fill="none" stroke="var(--glyph-ink)" stroke-width="2.6"/>
+    </g>
+    <g transform="translate(44 43) scale(0.68)">
+    <path d="M0-16L15-8V9L0 17L-15 9V-8Z" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <path d="M0-16L15-8L0 0L-15-8Z" fill="var(--glyph-accent)"/>
+    <path d="M-14-7L0 1L14-7M0 1V16" fill="none" stroke="var(--glyph-ink)" stroke-width="2.6"/>
+    </g>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-service-mesh-proxy" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="4 4 56 49">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 10L10 45H54ZM10 45L32 32L54 45M32 10V32" fill="none" stroke="var(--glyph-ink)" stroke-width="3.5"/>
+    <ellipse cx="32" cy="11" rx="7" ry="7" fill="var(--glyph-ink)"/>
+    <ellipse cx="32" cy="11" rx="7" ry="7" fill="url(#device-gloss)" stroke="none"/>
+    <ellipse cx="11" cy="46" rx="7" ry="7" fill="var(--glyph-ink)"/>
+    <ellipse cx="11" cy="46" rx="7" ry="7" fill="url(#device-gloss)" stroke="none"/>
+    <ellipse cx="53" cy="46" rx="7" ry="7" fill="var(--glyph-ink)"/>
+    <ellipse cx="53" cy="46" rx="7" ry="7" fill="url(#device-gloss)" stroke="none"/>
+    <ellipse cx="32" cy="32" rx="8" ry="8" fill="var(--glyph-accent)" stroke="var(--glyph-cut)" stroke-width="2"/>
+  </g>
+</symbol>
+<symbol id="line-icon-service-mesh-proxy" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(32 28.5) scale(0.937238) translate(-32 -28.5)">
+    <path d="M32 10L10 45H54ZM10 45L32 32L54 45M32 10V32" fill="none" stroke="var(--glyph-ink)" stroke-width="3.5"/>
+    <ellipse cx="32" cy="11" rx="7" ry="7" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <ellipse cx="11" cy="46" rx="7" ry="7" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <ellipse cx="53" cy="46" rx="7" ry="7" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <ellipse cx="32" cy="32" rx="8" ry="8" fill="var(--glyph-accent)" stroke="var(--glyph-cut)" stroke-width="2"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-ebpf-telemetry" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="7 9 50 48.1875">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="7" y="9" width="50" height="37" rx="5" fill="var(--glyph-ink)"/>
+    <rect x="7" y="9" width="50" height="37" rx="5" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M13 29H22L28 17L36 38L42 26H51" fill="none" stroke="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))" stroke-width="3.8"/>
+    <path d="M32 47V55M21 55H43" fill="none" stroke="var(--glyph-ink)" stroke-width="4.3"/>
+  </g>
+</symbol>
+<symbol id="line-icon-ebpf-telemetry" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(32 33.0938) scale(0.930233) translate(-32 -32.1562)">
+    <rect x="7" y="9" width="50" height="37" rx="5" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <path d="M13 29H22L28 17L36 38L42 26H51" fill="none" stroke="var(--glyph-accent)" stroke-width="3.8"/>
+    <path d="M32 47V55M21 55H43" fill="none" stroke="var(--glyph-ink)" stroke-width="4.3"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-sdwan-edge" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="4.375 3.375 55.25 48.625">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 13L23 32M32 8V32M53 13L41 32" fill="none" stroke="var(--glyph-ink)" stroke-width="4.4"/>
+    <ellipse cx="11" cy="14" rx="6.6" ry="6.6" fill="var(--glyph-accent)"/>
+    <ellipse cx="32" cy="10" rx="6.6" ry="6.6" fill="var(--glyph-accent)"/>
+    <ellipse cx="53" cy="14" rx="6.6" ry="6.6" fill="var(--glyph-accent)"/>
+    <rect x="6" y="30" width="52" height="22" rx="4" fill="var(--glyph-ink)"/>
+    <rect x="6" y="30" width="52" height="22" rx="4" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M15 39H29L25 35M49 45H35L39 49" fill="none" stroke="var(--glyph-cut)" stroke-width="3.3"/>
+  </g>
+</symbol>
+<symbol id="line-icon-sdwan-edge" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(32 27.6875) scale(0.991031) translate(-32 -28.625)">
+    <path d="M11 13L23 32M32 8V32M53 13L41 32" fill="none" stroke="var(--glyph-ink)" stroke-width="4.4"/>
+    <ellipse cx="11" cy="14" rx="6.6" ry="6.6" fill="var(--glyph-accent)"/>
+    <ellipse cx="32" cy="10" rx="6.6" ry="6.6" fill="var(--glyph-accent)"/>
+    <ellipse cx="53" cy="14" rx="6.6" ry="6.6" fill="var(--glyph-accent)"/>
+    <rect x="6" y="30" width="52" height="22" rx="4" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <path d="M15 39H29L25 35M49 45H35L39 49" fill="none" stroke="var(--glyph-ink)" stroke-width="3.3"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-cdn-edge-pop" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="6 3.625 50 55.375">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(5 -5) scale(.78)">
+    <path d="M17 52C.8 52-1.4 29 14.8 26C19 6 46 6 50 27C65 30 64 52 48 52Z" fill="var(--glyph-ink)"/>
+    <path d="M17 52C.8 52-1.4 29 14.8 26C19 6 46 6 50 27C65 30 64 52 48 52Z" fill="url(#device-gloss)" stroke="none"/>
+    </g>
+    <path d="M31 30V53M11 52V44H51V52" fill="none" stroke="var(--glyph-accent)" stroke-width="3.6"/>
+    <rect x="6" y="50" width="10" height="9" rx="2" fill="var(--glyph-accent)"/>
+    <rect x="26" y="50" width="10" height="9" rx="2" fill="var(--glyph-accent)"/>
+    <rect x="46" y="50" width="10" height="9" rx="2" fill="var(--glyph-accent)"/>
+  </g>
+</symbol>
+<symbol id="line-icon-cdn-edge-pop" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(31 31.3125) scale(0.974697) translate(-31 -30.5938)">
+    <g transform="translate(5 -5) scale(.78)">
+    <path d="M17 52C.8 52-1.4 29 14.8 26C19 6 46 6 50 27C65 30 64 52 48 52Z" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    </g>
+    <path d="M31 30V53M11 52V44H51V52" fill="none" stroke="var(--glyph-accent)" stroke-width="3.6"/>
+    <rect x="6" y="50" width="10" height="9" rx="2" fill="var(--glyph-accent)"/>
+    <rect x="26" y="50" width="10" height="9" rx="2" fill="var(--glyph-accent)"/>
+    <rect x="46" y="50" width="10" height="9" rx="2" fill="var(--glyph-accent)"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-object-storage" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="8 10 48 47.5">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 18H56L49 53Q32 62 15 53Z" fill="var(--glyph-ink)"/>
+    <path d="M8 18H56L49 53Q32 62 15 53Z" fill="url(#device-gloss)" stroke="none"/>
+    <ellipse cx="32" cy="18" rx="24" ry="8" fill="var(--glyph-accent)"/>
+    <ellipse cx="32" cy="18" rx="24" ry="8" fill="url(#device-gloss)" stroke="none"/>
+    <g transform="translate(32 39) scale(.68)">
+    <path d="M0-16L15-8V9L0 17L-15 9V-8Z" fill="var(--glyph-cut)" stroke="var(--glyph-ink)" stroke-width="2"/>
+    <path d="M-14-7L0 1L14-7M0 1V16" fill="none" stroke="var(--glyph-accent)" stroke-width="3"/>
+    </g>
+  </g>
+</symbol>
+<symbol id="line-icon-object-storage" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(32 33.75) scale(0.927536) translate(-32 -34.6875)">
+    <path d="M8 18H56L49 53Q32 62 15 53Z" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <ellipse cx="32" cy="18" rx="24" ry="8" fill="var(--glyph-accent)"/>
+    <g transform="translate(32 39) scale(.68)">
+    <path d="M0-16L15-8V9L0 17L-15 9V-8Z" fill="var(--glyph-cut)" stroke="var(--glyph-ink)" stroke-width="2"/>
+    <path d="M-14-7L0 1L14-7M0 1V16" fill="none" stroke="var(--glyph-accent)" stroke-width="3"/>
+    </g>
+    </g>
+  </g>
+</symbol>
+<symbol id="glyph-icon-vector-db" viewBox="0 0 64 64" data-ink-padding="1" data-ink-bounds="10 5 44 53">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 14V49C10 61 54 61 54 49V14Z" fill="var(--glyph-ink)"/>
+    <path d="M10 14V49C10 61 54 61 54 49V14Z" fill="url(#device-gloss)" stroke="none"/>
+    <ellipse cx="32" cy="14" rx="22" ry="9" fill="var(--glyph-accent)"/>
+    <ellipse cx="32" cy="14" rx="22" ry="9" fill="url(#device-gloss)" stroke="none"/>
+    <path d="M19 44L30 30L45 39L19 44" fill="none" stroke="var(--glyph-cut)" stroke-width="2.8"/>
+    <ellipse cx="19" cy="44" rx="4" ry="4" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+    <ellipse cx="30" cy="30" rx="4" ry="4" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+    <ellipse cx="45" cy="39" rx="4" ry="4" fill="color-mix(in srgb,var(--glyph-accent) 60%,var(--glyph-cut))"/>
+  </g>
+</symbol>
+<symbol id="line-icon-vector-db" viewBox="0 0 64 64">
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(32 31.5) scale(0.965831) translate(-32 -32.4375)">
+    <path d="M10 14V49C10 61 54 61 54 49V14Z" fill="color-mix(in srgb,var(--glyph-cut) 85%,var(--glyph-accent))" stroke="var(--glyph-ink)" stroke-width="3.7"/>
+    <ellipse cx="32" cy="14" rx="22" ry="9" fill="var(--glyph-accent)"/>
+    <path d="M19 44L30 30L45 39L19 44" fill="none" stroke="var(--glyph-ink)" stroke-width="2.8"/>
+    <ellipse cx="19" cy="44" rx="4" ry="4" fill="var(--glyph-accent)"/>
+    <ellipse cx="30" cy="30" rx="4" ry="4" fill="var(--glyph-accent)"/>
+    <ellipse cx="45" cy="39" rx="4" ry="4" fill="var(--glyph-accent)"/>
+    </g>
+  </g>
+</symbol>
+</defs>
 </svg>

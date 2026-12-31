@@ -99,3 +99,10 @@ body[data-theme=dark]{--focus-line:#60d4ff}
 .is-editing .connection:hover:not(.editor-selected) .connection-hit{stroke:var(--focus-line);stroke-width:10;stroke-opacity:.13}
 .is-editing .node:hover>.node-disc{stroke-width:3.5}
 .editor-overlay .edit-selection-bounds,.editor-overlay .edit-handle{stroke:var(--focus-line)}
+
+.icon-appearance,.icon-appearance label{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:12px;white-space:nowrap}
+.icon-appearance,.selection-line,#node-controls{flex-wrap:wrap}
+.icon-appearance input[type=color]{width:28px;height:28px;padding:1px;background:var(--surface);border:1px solid var(--border);border-radius:5px;cursor:pointer}
+.icon-appearance input::-webkit-color-swatch-wrapper{padding:2px}
+.icon-appearance input::-webkit-color-swatch{border:0;border-radius:3px}
+#node-controls{max-width:100%}

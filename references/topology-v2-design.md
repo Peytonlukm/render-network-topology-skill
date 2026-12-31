@@ -22,7 +22,7 @@
 
 ## 当前 Topology 图标、组合标记和字体
 
-共享源 `assets/icon-system.json` 保存 12 类详细图标的类别表、四种组合图形和布局参数，Node 与旧 Python 使用同一份。其余类型使用随包提供的中性线框图标。
+共享源 `assets/icon-system.json` 保存 33 类工作台图标和 51 类旧版扩展图标的类别表、四种组合图形和布局参数，Node 与旧 Python 使用同一份。两个入口均可选择 A 轻立体或 B 双色线面。
 
 | 项目 | 标准 | 紧凑 |
 | --- | --- | --- |
@@ -142,3 +142,7 @@ HTML 保存包含整个工作簿；JSON 保存包含当前场景和所有视图�
   - **URL Hash 快照**：保存排障现场视图参数（`scene`、`view`、`theme`、`flow`、`compare`、`preset`、`projection`、`focusLayer`、`isa101`、`routing`、`cluster`、`planeMode`、`hidePlanes`、`expandClusters`、`slice`、`anchor`、`target`、`seq`、`step`、`scope`、`zoom`、`minimap`、`drawer`），默认态省略以保持链接干净。
   - **保存模型 JSON**：保存完整规范 `schema_version: 2` 场景（含所有视图布局、绑定关系、机柜与时序脚本），不含临时抽屉/缩放状态。
   - **保存 HTML**：嵌入全部场景、资源、字体、Schema 与 `viewState`，并彻底清空画布、小地图与抽屉实时 DOM；重开后直接恢复保存现场且保持离线可继续编辑。
+
+## 3.1.0 Astra 图标风格和颜色
+
+场景和节点均支持 `icon_style`。A 为轻立体，B 为双色线面。默认使用 A。单设备可在编辑模式选择继承整体。浅色主题使用 `icon_ink_light` 和 `icon_accent_light`，深色主题使用 `icon_ink_dark` 和 `icon_accent_dark`，格式均为 `#RRGGBB`。切换预设配色会清除该对象的两套自定义颜色。“还原色”仅清除当前主题。ISA-101 和孔版皮肤优先使用各自的配色规范。保存 HTML 或 JSON 可保留配置。

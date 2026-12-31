@@ -84,7 +84,38 @@
   }
   function apply(input,view,op){
     const scene=clone(input);
-    if(['palette','node-palette','style-preset','isa101','routing-mode','auto-cluster','pin-node','projection-mode'].includes(op.kind)){
+    if(['palette','node-palette','icon-appearance'].includes(op.kind)){
+      let target=scene;
+      if(op.kind==='node-palette'||op.id!=null){
+        target=materialize(scene,view).nodes.find(n=>n.id===op.id);
+        if(!target)throw Error('设备不存在。');
+        requireUnlocked([target],false);
+      }
+      if(op.kind!=='icon-appearance'){
+        if(op.kind==='node-palette'&&op.palette==='inherit')delete target.icon_palette;
+        else if(Scene.paletteIds.includes(op.palette))target.icon_palette=op.palette;
+        else throw Error('请选择内置图标配色。');
+        for(const theme of ['light','dark']){
+          delete target['icon_ink_'+theme];
+          delete target['icon_accent_'+theme];
+        }
+      }else if(op.style!=null){
+        if(op.style==='inherit')delete target.icon_style;
+        else if(['A','B'].includes(op.style))target.icon_style=op.style;
+        else throw Error('未知图标风格。');
+      }else{
+        if(!['light','dark'].includes(op.theme))throw Error('未知图标主题。');
+        for(const field of ['ink','accent']){
+          if(!Object.hasOwn(op,field))continue;
+          const key='icon_'+field+'_'+op.theme;
+          if(op[field]===null)delete target[key];
+          else if(typeof op[field]==='string'&&/^#[0-9a-f]{6}$/i.test(op[field]))target[key]=op[field];
+          else throw Error('请使用六位十六进制颜色。');
+        }
+      }
+      return scene;
+    }
+    if(['style-preset','isa101','routing-mode','auto-cluster','pin-node','projection-mode'].includes(op.kind)){
       if(op.kind==='style-preset'){
         if(!Scene.presetIds.includes(op.preset))throw Error('请选择内置风格皮肤。');
         if(op.preset==='precision-disc')delete scene.style_preset;else scene.style_preset=op.preset;
@@ -113,10 +144,6 @@
         if(op.pinned)n.pinned=true;else delete n.pinned;
         return scene;
       }
-      if(!(op.kind==='node-palette'&&op.palette==='inherit')&&!Scene.paletteIds.includes(op.palette))throw Error('请选择内置图标配色。');
-      if(op.kind==='palette')scene.icon_palette=op.palette;
-      else{const m=materialize(scene,view),n=m.nodes.find(n=>n.id===op.id);if(!n)throw Error('设备不存在。');requireUnlocked([n],false);if(op.palette==='inherit')delete n.icon_palette;else n.icon_palette=op.palette;}
-      return scene;
     }
     const m=materialize(scene,view),before=clone(m),map=objects(m);
     if(op.kind==='smart-route'){
@@ -323,6 +350,8 @@
       if(typeof v==='number'&&(!Number.isFinite(v)||Math.abs(v)>100000))throw Error('模型包含无效坐标或数值。');
       if(['x','y','cx','cy','rx','ry','w','h','width','height','radius','channel_spacing','angle','phase','startAngle','state_at','slash_at','span_width','bundle_count','cluster_threshold','bus_threshold','latency_ms','distance_km','bandwidth_gbps','utilization_pct','loss_pct','u_start','u_height','u_total'].includes(key)&&typeof v!=='number')throw Error('坐标与尺寸必须是数值。');
       if(typeof v==='string'&&v.length>20000)throw Error('模型文本过长。');
+      if(key==='icon_style'&&!['A','B'].includes(v))throw Error('模型包含未知图标风格。');
+      if(/^icon_(ink|accent)_(light|dark)$/.test(key)&&(typeof v!=='string'||!/^#[0-9a-f]{6}$/i.test(v)))throw Error('图标颜色必须为六位十六进制值。');
       if(key==='icon_palette'&&!Scene.paletteIds.includes(v))throw Error('模型包含未知图标配色。');
       if(key==='style_preset'&&!Scene.presetIds.includes(v))throw Error('模型包含未知风格皮肤。');
       if(key==='routing_mode'&&!Scene.routingModes.includes(v))throw Error('模型包含未知走线模式。');

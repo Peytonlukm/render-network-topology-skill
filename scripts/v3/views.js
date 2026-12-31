@@ -103,18 +103,15 @@
   }
 
   function renderGlyph(n, x, y, size, ctx) {
-    const { assets, prefix, theme, baseIcon, iconPalette, preset, isa101, categories } = ctx;
+    const { assets, prefix } = ctx;
     const bounds = assets?.bounds?.[n.type];
-    const cat = assets?.iconSystem?.categories?.[n.type] || categories?.[n.type] || 'network';
-    const rawPal = iconPalette(n.icon_palette || baseIcon.id, theme);
-    const pal = Presets ? Presets.resolveIconColors(rawPal, preset.id, theme, { isa101 }) : rawPal;
-    const accent = pal.categories?.[cat] || pal.accent;
-    const style = `--glyph-accent:${accent};--glyph-ink:${pal.ink};--glyph-muted:${pal.muted};--glyph-cut:${ctx.p.cardBg || pal.disc}`;
+    const { palette: pal, accent, ink } = ctx.deviceColors(n);
+    const style = `--glyph-accent:${accent};--glyph-ink:${ink};--glyph-muted:${pal.muted};--glyph-cut:${ctx.p.cardBg || pal.disc}`;
     if (bounds) {
       const [bx, by, bw, bh] = bounds;
       const side = Math.max(bw, bh) + (assets?.inkPadding?.[n.type] || 1);
       const vx = bx + (bw - side) / 2, vy = by + (bh - side) / 2;
-      return `<g style="${style}"><svg class="node-glyph" x="${f(x)}" y="${f(y)}" width="${f(size)}" height="${f(size)}" viewBox="${f(vx)} ${f(vy)} ${f(side)} ${f(side)}"><use href="#${prefix}-glyph-icon-${esc(n.type)}" width="64" height="64"/></svg></g>`;
+      return `<g style="${style}"><svg class="node-glyph" x="${f(x)}" y="${f(y)}" width="${f(size)}" height="${f(size)}" viewBox="${f(vx)} ${f(vy)} ${f(side)} ${f(side)}"><use href="#${prefix}-${ctx.symbolFamily(n)}-icon-${esc(n.type)}" width="64" height="64"/></svg></g>`;
     }
     return `<g style="${style}"><svg class="node-glyph neutral" x="${f(x)}" y="${f(y)}" width="${f(size)}" height="${f(size)}" viewBox="0 0 64 64" fill="none" stroke="${pal.ink}" stroke-width="2.6"><use href="#${prefix}-icon-${esc(n.type)}"/></svg></g>`;
   }

@@ -21,7 +21,7 @@ CANVAS_HEIGHT = 900
 GRID = 24
 NODE_WIDTH = 108
 NODE_HEIGHT = 88
-ICON_TYPES = {
+OUTLINE_TYPES = {
     "access-switch", "api-gateway", "app-server", "availability-zone", "backup", "bastion-host",
     "branch-site", "cache", "camera", "cellular-gateway", "cloud", "cloud-gateway", "cloud-region",
     "container", "core-switch", "data-center", "database", "ddos-protection", "dhcp", "directory-service",
@@ -34,7 +34,8 @@ ICON_TYPES = {
 }
 ICON_SYSTEM = json.loads((Path(__file__).resolve().parent.parent / 'assets/icon-system.json').read_text(encoding='utf-8'))
 ICON_PALETTES = json.loads((Path(__file__).resolve().parent.parent / 'assets/icon-palettes.json').read_text(encoding='utf-8'))
-ICON_CATEGORIES = ICON_SYSTEM["categories"]
+ICON_CATEGORIES = ICON_SYSTEM["categories"] | ICON_SYSTEM["legacy_categories"]
+ICON_TYPES = OUTLINE_TYPES.union(ICON_CATEGORIES)
 DEPLOYMENTS = ICON_SYSTEM["deployments"]
 DEPLOYMENT_POSITIONS = {"bottom"}
 STATUS_CLASS = {"normal", "highlight", "warning", "alert", "failure", "standby"}
@@ -62,6 +63,11 @@ ANCHOR_VECTORS = {
 }
 EDGE_ANCHORS = set(ANCHOR_VECTORS)
 TYPE_RANK = {
+    "cdn-edge-pop": 0, "sase-pop": 0,
+    "ztna-broker": 1, "waf-api-gw": 1, "sdwan-edge": 1, "derp-relay": 1,
+    "nvlink-switch": 2, "ocs-optical-switch": 2, "dwdm-roadm": 2,
+    "ai-gpu-node": 3, "dpu-supernic": 3, "ai-pod-cluster": 3, "app-connector": 3,
+    "k8s-cluster": 3, "service-mesh-proxy": 3, "ebpf-telemetry": 3, "vector-db": 3,
     "internet": 0, "cloud": 0, "cloud-region": 0, "availability-zone": 0, "branch-site": 0,
     "router": 1, "firewall": 1, "waf": 1, "ids-ips": 1, "ddos-protection": 1,
     "load-balancer": 1, "api-gateway": 1, "proxy": 1, "vpn-gateway": 1, "sd-wan": 1,
@@ -135,6 +141,9 @@ def normalize_model(model: dict[str, Any], theme_override: str | None) -> dict[s
     canvas["visual_profile"] = str(canvas.get("visual_profile", "enterprise-orderly-plus")).lower()
     canvas["routing"] = str(canvas.get("routing", "lane-aware")).lower()
     canvas["icon_set"] = "neutral" if str(canvas.get("icon_set", "")).lower() in {"neutral", "outline"} else "detailed"
+    canvas.setdefault("icon_style", "A")
+    if canvas["icon_style"] not in ("A", "B"):
+        raise ValueError("Unknown canvas.icon_style. Choose A or B.")
     canvas["icon_palette"] = str(canvas.get("icon_palette", ICON_PALETTES["default"]))
     if canvas["icon_palette"] not in ICON_PALETTES["palettes"]:
         raise ValueError("Unknown canvas.icon_palette. Choose a bundled palette.")
@@ -171,6 +180,8 @@ def normalize_model(model: dict[str, Any], theme_override: str | None) -> dict[s
         ids.add(node["id"])
         node["label"] = str(node.get("label", node["id"]))
         node["type"] = str(node.get("type", "endpoint")).lower()
+        if node.get("icon_style", "A") not in ("A", "B"):
+            raise ValueError("Unknown node.icon_style. Choose A or B.")
         if node["type"] not in ICON_TYPES:
             node["type"] = "endpoint"
         node["status"] = str(node.get("status", "normal")).lower()
@@ -631,11 +642,14 @@ def icon_defs(icon_set: str = "neutral") -> str:
     if not match:
         raise RuntimeError("device-icons.svg must contain a defs element.")
     definitions = match.group(1)
-    if icon_set == "detailed":
-        payload = path.with_name("topology-icons.svg").read_text(encoding="utf-8")
+    if icon_set == "neutral":
+        return definitions
+    definitions = ""
+    for name in ("topology-icons.svg", "legacy-icons.svg"):
+        payload = path.with_name(name).read_text(encoding="utf-8")
         match = re.search(r"<defs>(.*)</defs>", payload, flags=re.DOTALL)
         if not match:
-            raise RuntimeError("topology-icons.svg must contain a defs element.")
+            raise RuntimeError(f"{name} must contain a defs element.")
         definitions += match.group(1)
     return definitions
 
@@ -674,13 +688,16 @@ def glyph_ink_bounds() -> dict[str, tuple[float, ...]]:
     path = Path(__file__).resolve().parent.parent / "assets" / "topology-icons.svg"
     return {
         symbol.attrib["id"].removeprefix("glyph-icon-"): tuple(map(float, symbol.attrib["data-ink-bounds"].split()))
-        for symbol in ET.fromstring(path.read_text(encoding="utf-8")).iter("{http://www.w3.org/2000/svg}symbol")
+        for source in (path, path.with_name("legacy-icons.svg"))
+        for symbol in ET.fromstring(source.read_text(encoding="utf-8")).iter("{http://www.w3.org/2000/svg}symbol")
         if "data-ink-bounds" in symbol.attrib
     }
 
 
-def glyph_icon_markup(node: dict[str, Any]) -> str:
+def glyph_icon_markup(node: dict[str, Any], style: str = "A") -> str:
     """Fit plain ink to diameter / phi; reserve a lower slot for tag pills."""
+    family = "line" if node.get("icon_style", style) == "B" else "glyph"
+    override = node.get("icon_style", "")
     bounds = glyph_ink_bounds().get(node["type"])
     if bounds is None or len(bounds) != 4 or min(bounds[2:]) <= 0:
         raise RuntimeError(f'Missing valid ink bounds for Topology icon: {node["type"]}')
@@ -694,7 +711,7 @@ def glyph_icon_markup(node: dict[str, Any]) -> str:
     view_x, view_y = x + (width - side) / 2, y + (height - side) / 2
     return (f'<svg class="node-glyph" x="{-size / 2:.4f}" y="{center_y - size / 2:.4f}" width="{size:.4f}" height="{size:.4f}" '
             f'viewBox="{view_x:.7f} {view_y:.7f} {side:.7f} {side:.7f}">'
-            f'<use href="#glyph-icon-{node["type"]}" width="64" height="64"/></svg>')
+            f'<use data-icon-style="{override}" href="#{family}-icon-{node["type"]}" width="64" height="64"/></svg>')
 
 
 def glyph_deployment_markup(node: dict[str, Any]) -> str:
@@ -849,13 +866,15 @@ def render_svg(model: dict[str, Any]) -> str:
         icon_prefix = "glyph-icon" if is_glyph else "icon"
         if node["type"] == "virtual-switch" and not is_glyph:
             icon_type = "switch"
+        elif not is_glyph and node["type"] not in OUTLINE_TYPES:
+            icon_type = "endpoint"
         else:
             icon_type = node["type"]
         disc_class = ' class="node-disc"' if is_glyph else ""
         node_title = (f'<title>{safe_text(node["label"])} · {safe_text(node["type"])} · {safe_text(node["status"])}</title>' if is_glyph else "")
         status_markup = glyph_status_markup(node) if is_glyph else ""
         deployment_markup = glyph_deployment_markup(node) if is_glyph else ""
-        glyph_markup = (glyph_icon_markup(node) if is_glyph else
+        glyph_markup = (glyph_icon_markup(node, model["canvas"]["icon_style"]) if is_glyph else
                         f'<svg x="{-icon_size / 2:.1f}" y="{icon_y:.1f}" width="{icon_size}" height="{icon_size}" viewBox="0 0 64 64"><use href="#{icon_prefix}-{icon_type}"/></svg>')
         node_hit_markup.append(f'<circle class="node-hit" data-node-id="{safe_text(node["id"])}" cx="{x:.1f}" cy="{y:.1f}" r="{hit_radius:.1f}" fill="transparent" stroke="none" pointer-events="all"/>')
         node_markup.append(
@@ -966,6 +985,11 @@ def editor_script() -> str:
     Object.keys(model).forEach(key => delete model[key]);
     Object.assign(model, restored);
     app.dataset.iconPalette = model.canvas.icon_palette;
+    const iconPicker=document.querySelector('#icon-style');
+    if(iconPicker){
+      iconPicker.value=model.canvas.icon_style;
+      iconPicker.dispatchEvent(new Event('change'));
+    }
     document.querySelector('#icon-palette').value = model.canvas.icon_palette;
     model.canvas.layout = 'manual';
     renderAll();
@@ -1317,6 +1341,13 @@ def editor_script() -> str:
     setStatus('SAVED');
   };
   const saveJson = () => { ensureManual(); updateModelScript(); downloadFile(`${model.title || 'topology'}-model.json`, 'application/json;charset=utf-8', JSON.stringify(model, null, 2)); setStatus('JSON'); };
+  document.querySelector('#icon-style')?.addEventListener('change', event => {
+    if(model.canvas.icon_style===event.target.value)return;
+    const before=copyModel();
+    model.canvas.icon_style=event.target.value;
+    commit(before);
+    updateModelScript();
+  });
   document.querySelector('#icon-palette').addEventListener('change', event => {
     const before = copyModel();
     model.canvas.icon_palette = event.target.value;
@@ -1455,6 +1486,18 @@ button.export { width:42px; font-size:11px; font-weight:700; } button:hover { ba
         output = output.replace('</style>', css + '</style>', 1)
         palette_options = ''.join(f'<option value="{key}"' + (' selected' if key == model['canvas']['icon_palette'] else '') + f'>{value["label"]}</option>' for key, value in ICON_PALETTES['palettes'].items())
         picker = f'<label class="palette-picker">Icon palette <select id="icon-palette" aria-label="Icon palette">{palette_options}</select></label>'
+        if model["canvas"]["icon_set"] == "detailed":
+            options = "".join(f'<option value="{key}"' + (" selected" if model["canvas"]["icon_style"] == key else "") + f'>{label}</option>' for key, label in (("A", "A 轻立体"), ("B", "B 双色线面")))
+            picker += f'<label class="palette-picker">图标<select id="icon-style">{options}</select></label>'
+            output = output.replace('</body>', """<script>
+              const iconStyle = document.querySelector('#icon-style');
+              iconStyle.addEventListener('change',()=>{
+                const family=iconStyle.value==='B'?'line':'glyph';
+                document.querySelectorAll('.node-glyph use[data-icon-style=""]').forEach(use=>{
+                  use.setAttribute('href',use.getAttribute('href').replace(/^#(glyph|line)-icon-/, '#'+family+'-icon-'));
+                });
+              });
+            </script></body>""", 1)
         output = output.replace('<div class="controls">', '<div class="controls">' + picker, 1)
         output = output.replace('class="app" data-theme=', f'class="app" data-icon-set="{model["canvas"]["icon_set"]}" data-icon-palette="{model["canvas"]["icon_palette"]}" data-theme=', 1)
         # SVG/PNG exports must carry the same two-tone rules and the active

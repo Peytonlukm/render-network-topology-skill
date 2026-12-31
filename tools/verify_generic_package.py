@@ -19,8 +19,16 @@ require(20<len(metadata['description'].strip())<1024,'Skill description length i
 version=(skill/'VERSION').read_text(encoding='utf-8').strip()
 require(section and f'  version: "{version}"' in details.splitlines(),
         'Skill metadata matches VERSION')
-require((skill/'CHANGELOG.md').read_text(encoding='utf-8').split('## ',1)[1].startswith(version+' — '),
-        'Latest changelog entry matches VERSION')
+codename=(skill/'CODENAME').read_text(encoding='utf-8').strip()
+require(bool(codename) and f'  codename: "{codename}"' in details.splitlines(),
+        'Skill metadata matches CODENAME')
+headings=re.findall(r'^## (.+)$',(skill/'CHANGELOG.md').read_text(encoding='utf-8'),re.M)
+require(headings[0].startswith(f'{version} — {codename} — '),
+        'Latest changelog entry matches VERSION and CODENAME')
+require(all(h.split(' — ')[1].casefold()!=codename.casefold() for h in headings[1:] if h.count(' — ')>=2),
+        'Release codename is unique')
+for page in skill.glob('README*.md'):
+    require(f'{version} {codename}' in page.read_text(encoding='utf-8'),f'Release name in {page.name}')
 interface={}
 for line in (skill/'agents/openai.yaml').read_text(encoding='utf-8').splitlines()[1:]:
     key,value=line.strip().split(':',1);interface[key]=json.loads(value.strip())

@@ -4,6 +4,10 @@
 
 Una habilidad portátil de topología de red para usuarios y agentes de IA. Genera archivos HTML autónomos que funcionan sin conexión, con iconos vectoriales, temas claro y oscuro, edición del diseño y exportación a SVG, PNG y JSON. El HTML generado no necesita conexión a la red ni instalación de paquetes.
 
+**[3.1.0 Astra](https://github.com/Peytonlukm/render-network-topology-skill/releases/tag/v3.1.0)** · [Descargar la habilidad](https://github.com/Peytonlukm/render-network-topology-skill/releases/download/v3.1.0/render-network-topology-v3.1.0.zip) · [Panel sin conexión](https://github.com/Peytonlukm/render-network-topology-skill/releases/download/v3.1.0/Topo-Workbench-v3.1.0.html) · [Paleta de iconos](https://github.com/Peytonlukm/render-network-topology-skill/releases/download/v3.1.0/Topo-Icons-v3.1.0.html) · [Notas de la versión](CHANGELOG.md)
+
+Los 33 tipos de dispositivos del panel admiten iconos con relieve (A) o de dos tonos (B). Personaliza los colores principales y de acento de todo el diagrama o de un dispositivo en modo de edición. El motor de Python añade 51 tipos, para un total de 168 archivos SVG.
+
 ![Red en anillo con sitios externos](examples/v2-mixed-ring-light.png)
 
 *Diagrama de ejemplo; sus etiquetas están en chino.*
@@ -53,5 +57,3 @@ python scripts/render_topology.py examples/network-topology.json --output output
 ## Licencia
 
 La [licencia de la habilidad](LICENSE) permite usar, modificar y compartir gratuitamente las versiones original y modificada, así como entregar topologías comercialmente y ofrecer servicios alojados de pago. La distribución de pago o reventa de la habilidad original o modificada requiere autorización por escrito. Los derechos válidos concedidos bajo una licencia anterior no se revocan automáticamente al actualizarla. Consulta la licencia completa para conocer los detalles. IBM Plex Sans se rige por separado por la [SIL OFL 1.1](assets/fonts/IBMPlexSans-LICENSE.txt).
-
-La versión 3.0.0 incorpora 7 estilos visuales, 33 iconos vectoriales, filtrado multiplano, enrutamiento inteligente y agrupamiento sin conexión, 5 proyecciones dedicadas sin pérdida y un entorno interactivo profesional (trazado de rutas e impacto, Flows, Diff JSON, migas de pan C4, MiniMap, editor estructural, instantánea URL y esquema Draft 2020-12), manteniendo compatibilidad del 100 % con modelos v2 (`schema_version: 2`) y el motor anterior de Python. Consulta el [historial de cambios](CHANGELOG.md).

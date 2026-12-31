@@ -1,4 +1,4 @@
 interface:
-  display_name: "Network Topology"
+  display_name: "Network Topology · Astra"
   short_description: "Offline network topologies, 5 projections & workbench"
-  default_prompt: "Use $render-network-topology to create an accurate, editable offline topology workbook with bundled icons, style presets, smart routing, projections, and troubleshooting tools."
+  default_prompt: "Use $render-network-topology to create an accurate, editable offline topology workbook with adjustable A/B icons, style presets, smart routing, projections, and troubleshooting tools."

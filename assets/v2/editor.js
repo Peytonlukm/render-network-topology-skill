@@ -83,6 +83,7 @@
       q('#node-controls').hidden=!node;
       q('#node-palette').disabled=!node||locked;
       q('#node-palette').value=node?.icon_palette||'inherit';
+      if(node)syncIconControls('node',node,locked);
       const pinBox=q('#node-pin');if(pinBox){pinBox.disabled=!node;pinBox.checked=!!node?.pinned;}
       const related=q('#related-edges');
       const links=node?edges.filter(e=>!e.base_edge&&(e.source===id||e.target===id)):[];
@@ -349,6 +350,35 @@
       api.render();return findings;
     }
     q('#edit').addEventListener('click',toggle);
+    function syncIconControls(scope,target,locked=false){
+      const node=scope==='node',scene=api.scene(),theme=api.theme();
+      const parent=node&&!target.icon_palette?scene:{};
+      const colors=TopologyScene.iconPalette(target.icon_palette||scene.icon_palette,theme);
+      const category=node?api.assets.iconSystem.categories[target.type]:null;
+      const style=q('#'+scope+'-icon-style');
+      style.value=target.icon_style||(node?'inherit':'A');
+      style.disabled=locked;
+      const reset=q('#'+scope+'-colors-reset');
+      reset.disabled=locked||!(target['icon_ink_'+theme]||target['icon_accent_'+theme]);
+      for(const channel of ['ink','accent']){
+        const input=q('#'+scope+'-'+channel),key='icon_'+channel+'_'+theme;
+        const accent=channel==='accent';
+        const explicit=accent&&/^#[0-9a-f]{6}$/i.test(target.accent)?target.accent:null;
+        input.value=target[key]||explicit||parent[key]||(accent&&colors.categories?.[category])||colors[channel];
+        input.disabled=locked;
+      }
+    }
+    for(const scope of ['scene','node']){
+      function appearance(values){
+        if(scope==='node'&&selection?.kind!=='node')return;
+        change({kind:'icon-appearance',id:scope==='node'?selection.id:null,theme:api.theme(),...values});
+      }
+      q('#'+scope+'-icon-style').addEventListener('change',e=>appearance({style:e.target.value}));
+      for(const channel of ['ink','accent']){
+        q('#'+scope+'-'+channel).addEventListener('change',e=>appearance({[channel]:e.target.value}));
+      }
+      q('#'+scope+'-colors-reset').addEventListener('click',()=>appearance({ink:null,accent:null}));
+    }
     q('#node-palette').addEventListener('change',event=>{if(selection?.kind==='node')change({kind:'node-palette',id:selection.id,palette:event.target.value});});
     q('#node-pin')?.addEventListener('change',event=>{if(selection?.kind==='node')change({kind:'pin-node',id:selection.id,pinned:event.target.checked});});
     q('#editor-smart-route')?.addEventListener('click',()=>{if(change({kind:'smart-route'}))api.notify('已按当前固定坐标完成智能正交避障重排（可撤销）。');});
@@ -359,7 +389,7 @@
     q('#route-geometry').addEventListener('change',event=>{if(selection)change({kind:'geometry',id:selection.id,geometry:event.target.value});});
     q('#route-reset').addEventListener('click',()=>{if(selection)change({kind:'reset-route',id:selection.id});});
     q('#editor-reset').addEventListener('click',()=>{const before=M.clone(api.scene());selection=null;api.restoreInitial();api.render();commit(before,api.view());api.notify('已还原打开页面时的布局，可撤销。');});
-    return {get canUndo(){return !!history().undo.length;},get canRedo(){return !!history().redo.length;},afterRender,cancelGesture,check,toggle,choose,undo,applyOp(op){cancelGesture();return !!change(op);},setPalette(palette){cancelGesture();change({kind:'palette',palette});},setStylePreset(preset){cancelGesture();change({kind:'style-preset',preset});},setProjectionMode(mode){cancelGesture();change({kind:'projection-mode',mode});},setIsa101(enabled){cancelGesture();change({kind:'isa101',enabled});},setRoutingMode(mode){cancelGesture();change({kind:'routing-mode',mode});},setAutoCluster(enabled){cancelGesture();change({kind:'auto-cluster',enabled});},loaded(){histories.delete(api.scene().id);selection=null;context='';},get enabled(){return enabled;},get selection(){return selection;},get findings(){return checkedFindings;}};
+    return {syncIconControls,get canUndo(){return !!history().undo.length;},get canRedo(){return !!history().redo.length;},afterRender,cancelGesture,check,toggle,choose,undo,applyOp(op){cancelGesture();return !!change(op);},setPalette(palette){cancelGesture();change({kind:'palette',palette});},setStylePreset(preset){cancelGesture();change({kind:'style-preset',preset});},setProjectionMode(mode){cancelGesture();change({kind:'projection-mode',mode});},setIsa101(enabled){cancelGesture();change({kind:'isa101',enabled});},setRoutingMode(mode){cancelGesture();change({kind:'routing-mode',mode});},setAutoCluster(enabled){cancelGesture();change({kind:'auto-cluster',enabled});},loaded(){histories.delete(api.scene().id);selection=null;context='';},get enabled(){return enabled;},get selection(){return selection;},get findings(){return checkedFindings;}};
   }
   root.TopologyEditor={create};
 })(globalThis);

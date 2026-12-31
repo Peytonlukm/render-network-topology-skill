@@ -4,6 +4,10 @@
 
 A portable network topology skill for users and AI agents. It creates self-contained offline HTML with vector icons, light and dark themes, layout editing, and SVG, PNG and JSON export. The resulting HTML requires no network connection or package installation.
 
+**[3.1.0 Astra](https://github.com/Peytonlukm/render-network-topology-skill/releases/tag/v3.1.0)** · [Download skill](https://github.com/Peytonlukm/render-network-topology-skill/releases/download/v3.1.0/render-network-topology-v3.1.0.zip) · [Offline workbench](https://github.com/Peytonlukm/render-network-topology-skill/releases/download/v3.1.0/Topo-Workbench-v3.1.0.html) · [Icon studio](https://github.com/Peytonlukm/render-network-topology-skill/releases/download/v3.1.0/Topo-Icons-v3.1.0.html) · [Release notes](CHANGELOG.md)
+
+Switch all 33 workbench roles between shaded (A) and two-tone (B) icons. Set the main and accent colors for the whole diagram or select a device in edit mode. The Python renderer adds 51 roles, for a total of 168 SVGs across the two styles.
+
 ![Ring network with external sites](examples/v2-mixed-ring-light.png)
 
 *Example diagram; its labels are in Chinese.*
@@ -57,5 +61,3 @@ python scripts/render_topology.py examples/network-topology.json --output output
 ## License
 
 The [skill license](LICENSE) allows use, modification and free sharing of the original and modified versions, as well as commercial topology deliverables and paid hosted services. Paid distribution or resale of the original or modified skill requires written authorization. Valid rights granted under an earlier license are not automatically revoked by an update. See the full license for details. IBM Plex Sans is separately licensed under [SIL OFL 1.1](assets/fonts/IBMPlexSans-LICENSE.txt).
-
-Version 3.0.0 delivers the full v3 visual preset engine, multi-plane filtering, smart routing and clustering, 5 lossless dedicated projections, and the offline troubleshooting workbench while remaining 100% compatible with `schema_version: 2` (v2.0–v2.2) and legacy Python models. See the [changelog](CHANGELOG.md).

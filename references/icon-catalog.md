@@ -4,12 +4,16 @@ Use the most specific role supported by the supplied facts. The bundled symbols 
 
 ## Detailed family
 
-`assets/icon-system.json` maps **30 detailed bundled symbols** (12 classic v2 network/DC roles plus 18 calibrated P0 AI/Optical/SASE/Cloud-Native roles) in `assets/topology-icons.svg`, paired with 3 neutral outline roles (`wireless-ap`, `kubernetes`, `internet`) in `assets/device-icons.svg`, forming **33 canonical icon types** synchronized with `assets/topology-v3.schema.json`:
+All 33 workbench roles have A (shaded equipment) and B (two-tone linework) in `assets/topology-icons.svg`. The Python detailed renderer also reads 51 additional roles from `assets/legacy-icons.svg`. The explicit legacy neutral mode uses `assets/device-icons.svg`. The shared role map is in `assets/icon-system.json`.
 
-- **Classic network / security / compute / DC (12 detailed + 3 outline)**: `router`, `core-switch`, `virtual-switch`, `wireless-ap`, `firewall`, `zero-trust-gateway`, `server`, `virtual-machine`, `kubernetes`, `storage`, `rack`, `ups`, `internet`, `cloud`, `laptop`.
+- **Classic network / security / compute / DC (15 roles)**: `router`, `core-switch`, `virtual-switch`, `wireless-ap`, `firewall`, `zero-trust-gateway`, `server`, `virtual-machine`, `kubernetes`, `storage`, `rack`, `ups`, `internet`, `cloud`, `laptop`.
 - **P0 AI / Optical / SASE / Cloud-Native anti-homogenization roles (18 detailed)**: `ai-gpu-node`, `nvlink-switch`, `dpu-supernic`, `ai-pod-cluster`, `ocs-optical-switch`, `dwdm-roadm`, `sase-pop`, `ztna-broker`, `app-connector`, `derp-relay`, `waf-api-gw`, `k8s-cluster`, `service-mesh-proxy`, `ebpf-telemetry`, `sdwan-edge`, `cdn-edge-pop`, `object-storage`, `vector-db`.
 
-Do not invent a product identity to select an icon. Every detailed symbol carries measured `data-ink-bounds` and `data-ink-padding` calibrated against the 64×64 grid.
+Do not invent a product identity to select an icon. On the 64×64 grid each A symbol defines the measured ink bounds. B is scaled and centered to share the same slot. P0 symbols use an additional one-unit optical inset.
+
+Set `icon_style` to `A` or `B` on the scene or node. Omission inherits from the scene, with A as the fallback. The Python detailed renderer uses `canvas.icon_style` and `node.icon_style`.
+
+Workbench scene and node fields `icon_ink_light`, `icon_accent_light`, `icon_ink_dark`, `icon_accent_dark` accept `#RRGGBB`. A custom device palette uses its own colors. Explicit node colors take priority. Selecting a new palette clears that target’s custom colors for both themes. The reset button clears just the active theme. ISA-101 and risograph preserve their prescribed contrast rules.
 
 Ordinary circles are 84px in diameter, compact circles 64px, with 2.4px borders. Untagged visible ink is about 61.8% of diameter. A lower deployment pill reserves a separate slot: glyph ink is 41.5px / compact 26px, y=-14; pill inset 5px, height 28px / compact 26px. `tag-metrics.json` contains measured symbol and font bounds.
 

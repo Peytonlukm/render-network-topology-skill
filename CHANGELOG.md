@@ -1,5 +1,13 @@
 # Changelog
 
+Starting with 3.1.0, give every release a unique codename. Keep the numeric version in `VERSION` and the name in `CODENAME`. Use `vX.Y.Z` for the Git tag and `X.Y.Z Codename` in release titles, the skill metadata and the project pages.
+
+## 3.1.0 — Astra — 2026-12-31
+
+- Added A (shaded) and B (two-tone) SVG families for all 33 workbench roles and 51 additional legacy roles. Existing models default to A.
+- Added per-scene and per-device style and theme color controls, history, schema validation and export persistence. The legacy detailed renderer supports A/B and the six palettes.
+- Reused the embedded font sheet for standalone SVG and PNG exports to keep offline workbooks compact.
+
 ## 3.0.0 — 2026-12-30
 
 - **Phase 3.1 — Style Engine, Planes, Cross-Boundary, ISA-101 & P0 Icons (`U01–U05-lite`)**:

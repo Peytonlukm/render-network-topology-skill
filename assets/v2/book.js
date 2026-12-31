@@ -1,6 +1,8 @@
 (function(){
   'use strict';
   const data=JSON.parse(document.querySelector('#design-data').textContent), scenes=data.scenes, assets=data.assets;
+  // Save the fonts once in the document, while exposing them to standalone exports.
+  Object.defineProperty(assets,'fontCss',{value:document.querySelector('#topo-fonts').textContent,enumerable:false});
   const q=s=>document.querySelector(s), drawing=q('#drawing'), reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   const savedState=data.viewState||{};
   const params=new URLSearchParams(location.hash.slice(1)||new URLSearchParams({
@@ -228,6 +230,7 @@
     for(const format of ['svg','png'])q('#export-'+format).title='导出静态 '+format.toUpperCase()+' · '+scope+'（含细线对比度补偿）';
     q('#theme').textContent=state.theme==='light'?'深色主题':'浅色主题';q('#compare').setAttribute('aria-pressed',String(state.compare));
     q('#icon-palette').value=state.scene.icon_palette||TopologyScene.iconPalettes.default;
+    editor?.syncIconControls('scene',state.scene);
     q('#read').textContent=state.scene.read||'';q('#meaning').textContent=state.scene.meaning||'';q('#focus').textContent=state.scene.focus||'';
     const diagram=drawing.querySelector('svg.topology-v2');
     if(activeProjection()==='exploded-25d')state.focusLayer=diagram.dataset.focusLayer||'';
@@ -423,7 +426,7 @@
   });
   reduced.addEventListener?.('change',render);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMotion()});
-  editor=TopologyEditor.create({drawing,scene:()=>state.scene,view:()=>state.view,
+  editor=TopologyEditor.create({drawing,scene:()=>state.scene,view:()=>state.view,theme:()=>state.theme,assets,
     replace:scene=>{const index=scenes.findIndex(s=>s.id===scene.id);scenes[index]=scene;state.scene=scene;},
     filtered:()=>state.hiddenPlanes.size>0||state.flow!=='all'||activeRouting()!=='curated'||activeCluster()||activeProjection()!=='topology',
     filterKey:()=>[state.flow,state.planeMode,activeRouting(),activeCluster(),activeProjection(),state.focusLayer,...state.hiddenPlanes,...state.expandedClusters].join(','),

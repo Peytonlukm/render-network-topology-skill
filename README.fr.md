@@ -4,6 +4,10 @@
 
 Une compétence portable de topologie réseau pour les utilisateurs et les agents IA. Elle produit un fichier HTML autonome utilisable hors ligne, avec des icônes vectorielles, des thèmes clair et sombre, l'édition de la mise en page et l'export SVG, PNG et JSON. Le fichier HTML généré ne nécessite ni connexion réseau ni installation de paquets.
 
+**[3.1.0 Astra](https://github.com/Peytonlukm/render-network-topology-skill/releases/tag/v3.1.0)** · [Télécharger la compétence](https://github.com/Peytonlukm/render-network-topology-skill/releases/download/v3.1.0/render-network-topology-v3.1.0.zip) · [Atelier hors ligne](https://github.com/Peytonlukm/render-network-topology-skill/releases/download/v3.1.0/Topo-Workbench-v3.1.0.html) · [Palette d’icônes](https://github.com/Peytonlukm/render-network-topology-skill/releases/download/v3.1.0/Topo-Icons-v3.1.0.html) · [Notes de version](CHANGELOG.md)
+
+Les 33 types d’équipements de l’atelier sont proposés en relief (A) ou en deux tons (B). Modifiez les couleurs principales et d’accent du schéma ou d’un équipement en mode édition. Le moteur Python ajoute 51 types, soit 168 fichiers SVG au total.
+
 ![Réseau en anneau avec sites externes](examples/v2-mixed-ring-light.png)
 
 *Exemple de diagramme ; ses libellés sont en chinois.*
@@ -53,5 +57,3 @@ python scripts/render_topology.py examples/network-topology.json --output output
 ## Licence
 
 La [licence de la compétence](LICENSE) autorise l'utilisation, la modification et le partage gratuit des versions originale et modifiée, ainsi que la livraison commerciale de topologies et les services hébergés payants. La distribution payante ou la revente de la compétence originale ou modifiée nécessite une autorisation écrite. Les droits valides déjà accordés par une licence antérieure ne sont pas automatiquement révoqués lors d'une mise à jour. Consultez le texte intégral pour les détails. IBM Plex Sans est soumis séparément à la [SIL OFL 1.1](assets/fonts/IBMPlexSans-LICENSE.txt).
-
-La version 3.0.0 introduit 7 styles visuels, 33 icônes vectorielles, le filtrage multi-plans, le routage intelligent et le clustering hors ligne, 5 projections dédiées sans perte et un atelier interactif complet (tranches d'impact, Flows, Diff JSON, fil d'Ariane C4, MiniMap, éditeur structurel, instantané URL et schéma Draft 2020-12), tout en restant 100 % compatible avec les modèles v2 (`schema_version: 2`) et l'ancien moteur Python. Voir le [journal des modifications](CHANGELOG.md).

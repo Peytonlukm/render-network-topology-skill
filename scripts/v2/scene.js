@@ -413,6 +413,19 @@
     const m = resolve(scene, view), prefix = (options.prefix || `${scene.id}-${view}-${theme}`).replace(/[^a-zA-Z0-9_-]/g, '-');
     const assets = options.assets || {}, baseWidth = m.width || 1600, baseHeight = m.height || 1000;
     const baseIcon = iconPalette(options.iconPalette || scene.icon_palette, theme);
+    const symbolFamily = n => (n.icon_style || scene.icon_style) === 'B' ? 'line' : 'glyph';
+    function deviceColors(n) {
+      const category = assets.iconSystem?.categories[n.type] || CATEGORIES[n.type] || 'network';
+      const raw = iconPalette(n.icon_palette || baseIcon.id, theme);
+      const palette = Presets.resolveIconColors(raw, preset.id, theme, { isa101 });
+      const accent = palette.categories?.[category] || palette.accent;
+      if (isa101 || preset.id === 'risograph-duotone') return { palette, accent, ink: palette.ink };
+      const parent = n.icon_palette ? {} : scene;
+      const inkKey = 'icon_ink_' + theme, accentKey = 'icon_accent_' + theme;
+      const ink = n[inkKey] || parent[inkKey] || palette.ink;
+      const custom = n[accentKey] || (n.accent && (p[n.accent] || n.accent)) || parent[accentKey];
+      return { palette, ink, accent: custom || accent };
+    }
     const objects = new Map([...m.groups, ...m.nodes, ...m.junctions.map(j => ({ ...j, kind: 'junction' })), ...m.rings].map(n => [n.id, n]));
     const color = k => p[k] || k || p.line;
 
@@ -431,11 +444,11 @@
     const projectionMode = (options.projectionMode || scene.projection_mode || 'topology');
     if (V3Views && projectionMode !== 'topology' && V3Views.PROJECTION_MODES.includes(projectionMode)) {
       const projMeta = V3Views.PROJECTION_META[projectionMode] || { shortLabel: projectionMode };
-      const definitions = (assets.defs || '').replace(/id="([^"]+)"/g, (_, id) => `id="${prefix}-${id}"`).replace(/href="#([^"]+)"/g, (_, id) => `href="#${prefix}-${id}"`);
+      const definitions = (assets.defs || '').replace(/id="([^"]+)"/g, (_, id) => `id="${prefix}-${id}"`).replace(/href="#([^"]+)"/g, (_, id) => `href="#${prefix}-${id}"`).replaceAll('url(#device-gloss)', 'url(#'+prefix+'-device-gloss)');
       const proj = V3Views.renderProjection(projectionMode, {
         scene, m, visibleNodes, visibleEdges, visibleGroups, p, width:baseWidth, height:baseHeight,
         assets, prefix, theme, baseIcon, iconPalette, preset, isa101, exportSafe,
-        categories: CATEGORIES, options
+        categories: CATEGORIES, deviceColors, symbolFamily, options
       });
       const {width = baseWidth, height = baseHeight} = proj;
       let presetDefs = '', backdrop = '';
@@ -516,7 +529,7 @@
         })
       : null;
 
-    let definitions = (assets.defs || '').replace(/id="([^"]+)"/g, (_, id) => `id="${prefix}-${id}"`).replace(/href="#([^"]+)"/g, (_, id) => `href="#${prefix}-${id}"`);
+    let definitions = (assets.defs || '').replace(/id="([^"]+)"/g, (_, id) => `id="${prefix}-${id}"`).replace(/href="#([^"]+)"/g, (_, id) => `href="#${prefix}-${id}"`).replaceAll('url(#device-gloss)', 'url(#'+prefix+'-device-gloss)');
     let presetDefs = '', backdrop = '';
     if (preset.id === 'risograph-duotone') {
       presetDefs += `<pattern id="${prefix}-riso-dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.85" fill="#1D3557" opacity="${p.dotOpacity}"/></pattern>`;
@@ -688,13 +701,11 @@
         const {w:cw,h:ch} = nodeFootprint(n,preset.id), x0 = -cw / 2, y0 = -ch / 2;
         const isAbnormal = n.status === 'failure' || n.status === 'warning';
         const borderStroke = n.status === 'failure' ? p.failure : n.status === 'warning' ? p.amber : p.border;
-        const bounds = assets.bounds?.[n.type], category = assets.iconSystem?.categories[n.type] || CATEGORIES[n.type] || 'compute';
-        const rawPalette = iconPalette(n.icon_palette || baseIcon.id, theme);
-        const palette = Presets.resolveIconColors(rawPalette, preset.id, theme, { isa101 });
-        const accent = palette.categories?.[category] || palette.accent;
+        const bounds = assets.bounds?.[n.type];
+        const { palette, accent, ink } = deviceColors(n);
         const managedList = n.managedBy?.length ? ` · ${n.managedCount} 个成员托管于 ${n.managedBy.join(', ')}` : '';
         const faultSummary = n.faultNodes?.length ? ` · 异常节点：${n.faultNodes.map(fn => fn.label).join(', ')}` : '';
-        nodes += `<g class="node cluster-card" ${exportSafe?'':'role="button" tabindex="0"'} data-node-id="${esc(n.id)}" data-cluster-id="${esc(n.id)}" data-member-count="${n.memberCount}" data-member-ids="${esc(n.memberIds.join(','))}" data-node-shape="rect" ${isAbnormal ? 'data-force-label="true"' : ''} ${n.managedBy?.length ? `data-managed-by="${esc(n.managedBy.join(','))}"` : ''} transform="translate(${n.x} ${n.y})" style="--glyph-accent:${accent};--glyph-ink:${palette.ink};--glyph-muted:${palette.muted};--glyph-cut:${p.cardBg || palette.disc}"><title>${esc(n.label + ' (' + n.memberCount + ' 节点)' + faultSummary + managedList + (exportSafe?'':' · 点击展开'))}</title>`;
+        nodes += `<g class="node cluster-card" ${exportSafe?'':'role="button" tabindex="0"'} data-node-id="${esc(n.id)}" data-cluster-id="${esc(n.id)}" data-member-count="${n.memberCount}" data-member-ids="${esc(n.memberIds.join(','))}" data-node-shape="rect" ${isAbnormal ? 'data-force-label="true"' : ''} ${n.managedBy?.length ? `data-managed-by="${esc(n.managedBy.join(','))}"` : ''} transform="translate(${n.x} ${n.y})" style="--glyph-accent:${accent};--glyph-ink:${ink};--glyph-muted:${palette.muted};--glyph-cut:${p.cardBg || palette.disc}"><title>${esc(n.label + ' (' + n.memberCount + ' 节点)' + faultSummary + managedList + (exportSafe?'':' · 点击展开'))}</title>`;
         nodes += `<rect class="node-disc node-card" x="${f(x0)}" y="${f(y0)}" width="${cw}" height="${ch}" rx="12" fill="${p.cardBg || p.inner}" stroke="${borderStroke}" stroke-width="${Presets.exportStrokeWidth(isAbnormal ? 2.6 : 1.6, exportSafe)}"/>`;
         // Left circular icon framed by proportional circumferential health ring (Kentik OBS-09 + Datadog OBS-01)
         const ringCx = x0 + 34, ringCy = 0, ringR = 22;
@@ -702,7 +713,7 @@
         if (V3Cluster) nodes += V3Cluster.healthRingMarkup(n.healthCounts, ringCx, ringCy, ringR, p, 4);
         if (bounds) {
           const [bx, by, bw, bh] = bounds, side = Math.max(bw, bh) + 1, vx = bx + (bw - side) / 2, vy = by + (bh - side) / 2;
-          nodes += `<svg class="node-glyph" x="${f(ringCx - 12)}" y="${f(ringCy - 12)}" width="24" height="24" viewBox="${vx} ${vy} ${side} ${side}"><use href="#${prefix}-glyph-icon-${esc(n.type)}" width="64" height="64"/></svg>`;
+          nodes += `<svg class="node-glyph" x="${f(ringCx - 12)}" y="${f(ringCy - 12)}" width="24" height="24" viewBox="${vx} ${vy} ${side} ${side}"><use href="#${prefix}-${symbolFamily(n)}-icon-${esc(n.type)}" width="64" height="64"/></svg>`;
         }
         const tx=x0+70, counts=n.healthCounts;
         const summary=`正常 ${counts.normal} · 预警 ${counts.warning} · 故障 ${counts.failure}`;
@@ -719,10 +730,8 @@
       const hasMetrics = nodeHasMetrics(n);
       const fp = nodeFootprint(n, preset.id);
       const r = fp.shape === 'circle' ? fp.r : (n.compact ? 32 : 42);
-      const bounds = assets.bounds?.[n.type], category = assets.iconSystem?.categories[n.type] || CATEGORIES[n.type] || 'network';
-      const rawPalette = iconPalette(n.icon_palette || baseIcon.id, theme);
-      const palette = Presets.resolveIconColors(rawPalette, preset.id, theme, { isa101 });
-      const accent = n.accent && !isa101 && preset.id !== 'risograph-duotone' ? color(n.accent) : palette.categories?.[category] || palette.accent;
+      const bounds = assets.bounds?.[n.type];
+      const { palette, accent, ink } = deviceColors(n);
       const group = visibleGroups.find(g => g.id === n.group), framed = group && !['layer', 'collection', 'specimen'].includes(group.kind);
       const labelFill = group?.plane === 'control' ? p.controlZone : group?.kind === 'band' ? p.pipe : framed ? (group?.parent ? p.inner : p.zone) : p.paper;
       const isAbnormal = ['warning', 'alert', 'failure'].includes(n.status);
@@ -762,7 +771,7 @@
       const lines = Array.isArray(n.label) ? n.label : [n.label];
       const managedTooltip = managedEntries.length ? ` · 托管于 ${managedEntries.map(x => x.managerId).join(', ')}` : '';
       const slaTooltip = n.sla ? ` · SLA ${n.sla}` : '';
-      nodes += `<g class="node${dimCls}" data-node-id="${esc(n.id)}" data-icon-type="${esc(n.type)}" data-radius="${r}" data-icon-palette="${palette.id}" data-node-shape="${fp.shape}" ${n.plane ? `data-plane="${esc(n.plane)}"` : ''} ${n.boundary_mode ? `data-boundary-mode="${esc(n.boundary_mode)}"` : ''} ${n.pinned ? 'data-pinned="true"' : ''} ${uninstrumented ? 'data-instrumented="false"' : ''} ${isAbnormal ? 'data-force-label="true"' : ''} ${managedEntries.length ? `data-managed-by="${esc(managedEntries.map(x => x.managerId).join(','))}"` : ''} transform="translate(${n.x} ${n.y})" style="--glyph-accent:${accent};--glyph-ink:${palette.ink};--glyph-muted:${palette.muted};--glyph-cut:${fp.shape === 'rect' ? (p.cardBg || palette.disc) : palette.disc}"><title>${esc(n.full_label || n.label)}${n.meta ? ' · ' + esc(n.meta) : ''}${slaTooltip}${managedTooltip}</title>${boundaryDecor}`;
+      nodes += `<g class="node${dimCls}" data-node-id="${esc(n.id)}" data-icon-type="${esc(n.type)}" data-radius="${r}" data-icon-palette="${palette.id}" data-node-shape="${fp.shape}" ${n.plane ? `data-plane="${esc(n.plane)}"` : ''} ${n.boundary_mode ? `data-boundary-mode="${esc(n.boundary_mode)}"` : ''} ${n.pinned ? 'data-pinned="true"' : ''} ${uninstrumented ? 'data-instrumented="false"' : ''} ${isAbnormal ? 'data-force-label="true"' : ''} ${managedEntries.length ? `data-managed-by="${esc(managedEntries.map(x => x.managerId).join(','))}"` : ''} transform="translate(${n.x} ${n.y})" style="--glyph-accent:${accent};--glyph-ink:${ink};--glyph-muted:${palette.muted};--glyph-cut:${fp.shape === 'rect' ? (p.cardBg || palette.disc) : palette.disc}"><title>${esc(n.full_label || n.label)}${n.meta ? ' · ' + esc(n.meta) : ''}${slaTooltip}${managedTooltip}</title>${boundaryDecor}`;
 
       if (fp.shape === 'rect') {
         // Card presets (#05 high-density-card, #29 risograph-duotone, #34 spatial-glass, #37 cloud-native-quiet)
@@ -784,7 +793,7 @@
         const iconSize = n.compact ? 26 : 30, iconX = fp.stacked?-iconSize/2:x0 + 11, iconY = y0 + fp.header + (fp.stacked?7:(fp.body-iconSize)/2);
         if (bounds) {
           const [bx, by, bw, bh] = bounds, side = Math.max(bw, bh) + 1, vx = bx + (bw - side) / 2, vy = by + (bh - side) / 2;
-          nodes += `<svg class="node-glyph" x="${f(iconX)}" y="${f(iconY)}" width="${iconSize}" height="${iconSize}" viewBox="${vx} ${vy} ${side} ${side}"><use href="#${prefix}-glyph-icon-${esc(n.type)}" width="64" height="64"/></svg>`;
+          nodes += `<svg class="node-glyph" x="${f(iconX)}" y="${f(iconY)}" width="${iconSize}" height="${iconSize}" viewBox="${vx} ${vy} ${side} ${side}"><use href="#${prefix}-${symbolFamily(n)}-icon-${esc(n.type)}" width="64" height="64"/></svg>`;
         } else {
           nodes += `<svg class="node-glyph neutral" x="${f(iconX)}" y="${f(iconY)}" width="${iconSize}" height="${iconSize}" viewBox="0 0 64 64" fill="none" stroke="${palette.ink}" stroke-width="2.6"><use href="#${prefix}-icon-${esc(n.type)}"/></svg>`;
         }
@@ -803,7 +812,7 @@
         if (bounds) {
           const [x, y, w, h] = bounds, side = Math.max(w, h) + (assets.inkPadding?.[n.type] || 0), size = n.deployment ? (n.compact ? 26 : 41.5) : 2 * r * TOKENS.glyphRatio,
             centerY = n.deployment ? -14 : 0, vx = x + (w - side) / 2, vy = y + (h - side) / 2;
-          nodes += `<svg class="node-glyph" x="${-size / 2}" y="${centerY - size / 2}" width="${size}" height="${size}" viewBox="${vx} ${vy} ${side} ${side}"><use href="#${prefix}-glyph-icon-${esc(n.type)}" width="64" height="64"/></svg>`;
+          nodes += `<svg class="node-glyph" x="${-size / 2}" y="${centerY - size / 2}" width="${size}" height="${size}" viewBox="${vx} ${vy} ${side} ${side}"><use href="#${prefix}-${symbolFamily(n)}-icon-${esc(n.type)}" width="64" height="64"/></svg>`;
         } else nodes += `<svg class="node-glyph neutral" x="-23" y="-23" width="46" height="46" viewBox="0 0 64 64" fill="none" stroke="${palette.ink}" stroke-width="2.6"><use href="#${prefix}-icon-${esc(n.type)}"/></svg>`;
         const nameWidth = Math.max(...lines.map(l => textWidth(l, TYPE.node)), n.meta ? textWidth(n.meta, TYPE.meta) : 0) + 14;
         const labelH = lines.length * 19 + (n.meta ? 16 : 0);

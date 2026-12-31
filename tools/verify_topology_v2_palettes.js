@@ -37,4 +37,27 @@ test('Invalid palette imports and mutations are rejected, including markup-like 
 test('Unspecified legacy V2 palette remains importable without changing its facts',()=>{
  const s=Edit.clone(source);delete s.icon_palette;assert.deepEqual(Edit.validateImport(s),s);assert.equal(Scene.iconPalette(undefined).id,'ocean');
 });
+test('Both icon styles cover every role and preserve view-local colors',()=>{
+ const catalog=JSON.parse(fs.readFileSync(path.join(skill,'assets/icon-system.json'),'utf8'));
+ for(const [file,roles] of [['topology-icons.svg',catalog.categories],['legacy-icons.svg',catalog.legacy_categories]]){
+   const glyphs=fs.readFileSync(path.join(skill,'assets',file),'utf8');
+   for(const role of Object.keys(roles)){
+     for(const family of ['glyph','line'])assert.ok(glyphs.includes('id="'+family+'-icon-'+role+'"'),role);
+   }
+ }
+ const id=source.nodes[0].id;
+ const scene=Edit.apply(source,'overview',{kind:'icon-appearance',style:'B'});
+ const local=Edit.apply(scene,'overview',{kind:'icon-appearance',id,style:'A'});
+ const result=Edit.apply(local,'overview',{kind:'icon-appearance',id,theme:'dark',ink:'#ABCDEF',accent:'#FDE092'});
+ assert.deepEqual(Edit.validateImport(result),result);
+ const node=Scene.resolve(result,'overview').nodes.find(n=>n.id===id);
+ assert.equal(node.icon_style,'A');
+ assert.equal(node.icon_ink_dark,'#ABCDEF');
+ assert.equal(node.icon_accent_dark,'#FDE092');
+ assert.equal(Scene.resolve(result,'engineering').nodes.find(n=>n.id===id).icon_style,undefined);
+ assert.equal(result.icon_style,'B');
+ assert.throws(()=>Edit.validateImport({...source,icon_style:'C'}));
+ assert.throws(()=>Edit.validateImport({...source,icon_ink_dark:'red'}));
+ assert.equal(JSON.stringify(source),before);
+});
 const report={passed:true,checks,contrast_checks:ratios};const out=path.join(root,'outputs/Topology_V2_Design/verification');fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,'palette-model-checks.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({passed:true,checks:checks.length,contrast_checks:ratios.length}));

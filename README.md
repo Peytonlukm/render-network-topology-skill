@@ -4,6 +4,10 @@
 
 面向不同 agent 和用户的通用网络拓扑技能。生成自包含的离线 HTML，包含矢量图标、深浅主题、布局编辑和 SVG／PNG／JSON 导出，无需联网或安装依赖包。
 
+**[3.1.0 Astra](https://github.com/Peytonlukm/render-network-topology-skill/releases/tag/v3.1.0)** · [下载技能](https://github.com/Peytonlukm/render-network-topology-skill/releases/download/v3.1.0/render-network-topology-v3.1.0.zip) · [离线工作台](https://github.com/Peytonlukm/render-network-topology-skill/releases/download/v3.1.0/Topo-Workbench-v3.1.0.html) · [图标调色台](https://github.com/Peytonlukm/render-network-topology-skill/releases/download/v3.1.0/Topo-Icons-v3.1.0.html) · [发布说明](CHANGELOG.md)
+
+工作台的 33 类设备都可切换 A 轻立体和 B 双色线面风格。用工具栏设置整图的主体色与强调色，或进入编辑模式为单个设备调色。Python 详细模式另含 51 类设备，两套共 168 枚 SVG。
+
 ![环网与外接站点](examples/v2-mixed-ring-light.png)
 
 ## 直接使用
@@ -55,5 +59,3 @@ python scripts/render_topology.py examples/network-topology.json --output output
 ## 许可
 
 [技能许可](LICENSE)允许使用、修改和免费分享原版及修改版，也允许商业拓扑成品交付与收费在线服务；未经授权，不得有偿分发或转售原版或修改版技能。此前旧许可授予的有效权利不因许可更新而自动撤销。具体范围以许可全文为准。IBM Plex Sans 单独遵循 [SIL OFL 1.1](assets/fonts/IBMPlexSans-LICENSE.txt)。
-
-当前版本 3.0.0 全面升级视觉风格引擎、多平面、智能走线与聚类、五种同源无损投影视图及专业离线排障工作台，同时 100% 兼容 `schema_version: 2`（v2.0–v2.2）模型与旧版 Python 模型。详见[变更记录](CHANGELOG.md)。

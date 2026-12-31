@@ -1,17 +1,18 @@
 ---
 name: render-network-topology
-description: Create or revise offline network topology diagrams and interactive engineering workbooks with 33 bundled vector icons (6 palettes), 7 visual style presets, multi-plane filtering, built-in smart orthogonal/bus/octilinear routing, anti-hairball clustering, 5 lossless projections (hop-path, rack U-elevation, Sankey, chord, 2.5D exploded), and a browser troubleshooting workbench (path/blast slice, step flows, JSON diff, C4 zoom/MiniMap, structural inspector, URL snapshot, Draft 2020-12 JSON Schema, and SVG/PNG/JSON/HTML export). Use for network, AI cluster, optical, SASE/zero-trust, cloud-native, ring, data-center, rack, or path-analysis diagrams.
+description: Create or revise offline network topology diagrams and interactive engineering workbooks with 33 device roles in two recolorable SVG families (6 palettes), 7 visual style presets, multi-plane filtering, built-in smart orthogonal/bus/octilinear routing, anti-hairball clustering, 5 lossless projections (hop-path, rack U-elevation, Sankey, chord, 2.5D exploded), and a browser troubleshooting workbench (path/blast slice, step flows, JSON diff, C4 zoom/MiniMap, structural inspector, URL snapshot, Draft 2020-12 JSON Schema, and SVG/PNG/JSON/HTML export). Use for network, AI cluster, optical, SASE/zero-trust, cloud-native, ring, data-center, rack, or path-analysis diagrams.
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
+  codename: "Astra"
 ---
 
-# Render Network Topology (v3.0.0)
+# Render Network Topology (3.1.0 Astra)
 
 Create an accurate, zero-dependency offline network topology workbook as a single self-contained HTML file (under 1 MB, zero external CDN or runtime network requests). Use the bundled assets and [design standard](references/topology-design-standard.md); user requirements take precedence over visual defaults. The skill is independent of any company, vendor, agent, or workspace.
 
 ## Version & Compatibility Model
 
-- **Skill / Product Version**: `3.0.0` (`VERSION`).
+- **Skill / Product Version**: `3.1.0` (`VERSION`), codename `Astra` (`CODENAME`).
 - **Canonical JSON Model Version**: `schema_version: 2` — a strict backward-compatible superset so all existing v2.0–v2.2 JSON models load and render cleanly without migration, while unlocking v3 presets, planes, routing, clustering, projections, and step flows.
 - **Validation Boundary**: `assets/topology-v3.schema.json` (Draft 2020-12) defines the structural AI/MCP contract (`checkContract`), while `TopologyEdit.validateImport()` enforces runtime cross-object invariants (unique IDs, endpoint/group/rack references, C4 parent acyclicity, rack U-slot occupancy, ring rules, sequence edge existence, and resource caps).
 - **Fact-Honesty Invariant**: Never fabricate unmeasured latency, packet loss, bandwidth, utilization, rack U-slots, cable schedules, or telemetry sparklines. When optional fields are absent, dedicated projections and analysis panels degrade honestly (`measuredLatencyMs: null`, unracked staging tray, equal-width dashed Sankey ribbons). Demo specimens that include synthetic telemetry must explicitly flag `synthetic: true` and disclose it in UI/footers.
@@ -32,7 +33,8 @@ Create an accurate, zero-dependency offline network topology workbook as a singl
 6. Select a **lossless projection** (`projection_mode`, all driven by the exact same canonical JSON):
    - `topology` (default 2D canvas), `hop-path` (hop-by-hop ribbon with optional measured latency/loss pills), `rack` (EIA-310 bottom-up U-elevation + honest unracked fallback), `sankey` (bandwidth-weighted traffic corridor), `chord` (radial domain dependency matrix), or `exploded-25d` (single-axis Z-stack with interactive focus layer).
 7. Select an **icon role & palette**:
-   - 33 canonical icon types (30 detailed bundled symbols in `assets/topology-icons.svg` covering classic network/DC + 18 P0 AI/Optical/SASE/Cloud-Native roles, plus 3 neutral outline roles). See [icon catalog](references/icon-catalog.md).
+   - All 33 canonical roles have two styles. Set `icon_style` to `"A"` (default, shaded equipment) or `"B"` (two-tone outlines) on the scene or an individual node. Use B for dense diagrams when requested. See [icon catalog](references/icon-catalog.md).
+   - For custom colors set `icon_ink_light`, `icon_accent_light`, `icon_ink_dark` and/or `icon_accent_dark` to six-digit hex colors on scenes or nodes. Verify small sizes and both themes. The toolbar and selected-node controls edit these settings and support undo.
    - 6 icon palettes in `assets/icon-palettes.json`: `ocean` (default), `forest`, `violet`, `copper`, `graphite`, `categories`, supporting diagram-wide defaults and per-device overrides without altering connection/status semantics.
 8. Build, inspect, and verify. Use the [taste audit](references/topology-taste-audit.md) and [connector guidance](references/diagram-design-alignment.md). Inspect light/dark SVG/PNG (static exports automatically apply `exportSafe` thin-line/contrast compensation and strip all editor/workbench overlays), reopen saved HTML/JSON, and verify actual export bytes before claiming persistence.
 
@@ -80,11 +82,11 @@ For existing Python-model JSON, read [legacy format](references/topology-model.m
 python scripts/render_topology.py examples/network-topology.json --output outputs/legacy.html
 ```
 
-Python 3.10+ and its standard library suffice. `canvas.icon_set` is `detailed` (default) or `neutral`; `canvas.icon_palette` uses the same six palette IDs. Legacy editing and global palette selection remain available, but the Python model does not provide the V2/V3 composition, routing, projection, or workbench engine. Do not interchange the two schemas silently.
+Python 3.10+ and its standard library suffice. `canvas.icon_set` is `detailed` (default) or `neutral`; `canvas.icon_palette` uses the same six palette IDs. Detailed mode supports A/B on the canvas and per node, 84 device roles, and global palette selection, but the Python model does not provide the V2/V3 composition, routing, projection, or workbench engine. Do not interchange the two schemas silently.
 
 ## Resources and distribution
 
-- `assets/`: `topology-icons.svg` (30 detailed symbols), `device-icons.svg` (neutral outlines), `icon-system.json`, `icon-palettes.json` (6 palettes), `style-presets.json` (7 presets), `topology-v3.schema.json` (Draft 2020-12 contract), `tag-metrics.json`, `v2/` (CSS & browser controllers), and unmodified IBM Plex Sans WOFF2 + SIL OFL 1.1 notice in `assets/fonts/`.
+- `assets/`: `topology-icons.svg` (33 roles in two styles), `legacy-icons.svg` (51 more Python roles), `device-icons.svg` (neutral outlines), `icon-system.json`, `icon-palettes.json` (6 palettes), `style-presets.json` (7 presets), `topology-v3.schema.json` (Draft 2020-12 contract), `tag-metrics.json`, `v2/` (CSS & browser controllers), and unmodified IBM Plex Sans WOFF2 + SIL OFL 1.1 notice in `assets/fonts/`.
 - `scripts/v2/` & `scripts/v3/`: zero-dependency UMD rendering, cards, routing, optional build-time `elk-hook`, clustering, multi-projection views, graph analysis, editor model, and snapping logic.
 - `tools/`: portable workbook builder (`build_topology_v2_design.js`) and 18-suite verification suite (9 Node + `verify_generic_package.py` + 8 Chromium browser tests).
 - Skill distribution follows [LICENSE](LICENSE), including the prohibition on paid distribution of original or modified skill software. Preserve third-party notices. The license permits commercial topology deliverables; do not add visible attribution to a user's drawing unless required by its other assets.
